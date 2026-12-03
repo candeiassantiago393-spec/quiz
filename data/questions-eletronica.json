@@ -1,0 +1,976 @@
+{
+  "pack": "eletronica",
+  "title": "Eletrónica de Aprofundamento",
+  "version": 1,
+  "questions": [
+    {
+      "id": "eletronica-mosfet-comando-001",
+      "level": 1,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "MOSFET",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Em regime permanente, um MOSFET de potência é comandado pela tensão na gate e a corrente que entra nesse terminal é praticamente nula.",
+      "answer": true,
+      "explanation": "A gate está isolada do canal por uma camada de óxido, por isso em tensão contínua só circula uma fuga da ordem dos nanoamperes. Quem manda na condução é a tensão Vgs, que forma o canal, e não uma corrente de base como num transístor bipolar. Durante as comutações a situação muda: é preciso carregar e descarregar a capacidade de gate, e aí a corrente é elevada durante uns nanossegundos. É essa distinção, entre regime permanente e transição, que faz o MOSFET parecer um comando sem corrente até se medir o pico no instante de ligar.",
+      "tags": [
+        "MOSFET",
+        "gate",
+        "comando"
+      ]
+    },
+    {
+      "id": "eletronica-diodo-sentido-002",
+      "level": 1,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Díodo",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "No sentido direto, a corrente convencional de um díodo entra pelo cátodo e sai pelo ânodo.",
+      "answer": false,
+      "explanation": "A corrente convencional entra pelo ânodo e sai pelo cátodo, no sentido da seta do símbolo. O cátodo é o terminal da barra, identificado também pela marca no corpo do componente, e é por aí que a corrente sai. Invertir os nomes é a causa habitual de se montar uma ponte retificadora ao contrário ou de se polarizar um LED sem acender. Os eletrões, esses sim, circulam em sentido oposto ao da seta, o que aumenta a confusão se se misturarem as duas convenções.",
+      "tags": [
+        "díodo",
+        "ânodo",
+        "cátodo"
+      ]
+    },
+    {
+      "id": "eletronica-componente-003",
+      "level": 1,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Componentes",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Qual destes componentes deixa passar corrente apreciável apenas num sentido?",
+      "options": [
+        "Resistência",
+        "Condensador",
+        "Indutância",
+        "Díodo"
+      ],
+      "answer": 3,
+      "explanation": "O díodo de junção conduz quando a junção está polarizada diretamente e bloqueia no sentido inverso, até à tensão de rutura. Uma resistência conduz igual nos dois sentidos. Um condensador não conduz corrente contínua em nenhum sentido: limita-se a acumular carga. Uma indutância opõe-se às variações de corrente, mas em regime contínuo é praticamente um curto-circuito, também nos dois sentidos. Na bancada, o teste mais simples continua a ser medir o componente com o multímetro em modo de díodo e confirmar que só apita numa orientação.",
+      "tags": [
+        "díodo",
+        "polaridade"
+      ]
+    },
+    {
+      "id": "eletronica-queda-direta-004",
+      "level": 2,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Díodo",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Qual é a queda direta típica de um díodo retificador de silício de junção PN, a uma corrente moderada?",
+      "options": [
+        "Cerca de 0,7 V",
+        "Cerca de 0,3 V",
+        "Cerca de 3 V",
+        "Cerca de 12 V"
+      ],
+      "answer": 0,
+      "explanation": "Uma junção PN de silício entra em condução forte por volta de 0,6 a 0,8 V, e 0,7 V é o valor que se usa em contas de primeira ordem. Os 0,3 V descrevem antes um Schottky, cuja barreira metal-semicondutor é mais baixa. Cerca de 3 V é a queda de um LED azul ou branco, não a de um retificador, e 12 V já seria uma tensão de rutura controlada, como a de um Zener, no sentido inverso. A queda sobe ligeiramente com a corrente e desce cerca de 2 mV por cada grau Celsius, o que importa quando o díodo serve de sensor de temperatura.",
+      "tags": [
+        "queda direta",
+        "silício",
+        "0,7 V"
+      ]
+    },
+    {
+      "id": "eletronica-desacoplamento-005",
+      "level": 2,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Condensadores de desacoplamento",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "O condensador de desacoplamento deve ficar o mais perto possível dos pinos de alimentação do circuito integrado.",
+      "answer": true,
+      "explanation": "Cada milímetro de pista entre o condensador e o pino é indutância série, e essa indutância impede o condensador de fornecer os picos de corrente das comutações lógicas. O resultado é uma queda de tensão local, ruído na alimentação e emissão radiada pela malha grande que a corrente passou a percorrer. A regra prática é pôr o condensador no mesmo lado da placa, com vias curtas para os planos se não houver outro remédio, e nunca lá ao fundo junto do conector só porque calha espaço. O valor típico de 100 nF importa menos do que esta geometria.",
+      "tags": [
+        "desacoplamento",
+        "layout",
+        "indutância"
+      ]
+    },
+    {
+      "id": "eletronica-terminal-gate-006",
+      "level": 2,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "MOSFET",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "No símbolo do MOSFET de canal N representado, qual é o terminal que não toca no canal?",
+      "options": [
+        "A gate",
+        "O dreno",
+        "A fonte",
+        "O ânodo"
+      ],
+      "answer": 0,
+      "explanation": "A gate fica separada do canal pelo óxido de porta, e o símbolo desenha precisamente esse intervalo. O dreno e a fonte ligam às extremidades do canal e são, do ponto de vista do símbolo, os terminais por onde a corrente de carga entra e sai. Ânodo é nomenclatura de díodo, não de MOSFET. Num componente real de potência a identificação muda de cápsula para cápsula, mas o princípio mantém-se: o pino de gate é o que apresenta capacidade para a fonte e resistência quase infinita em contínua.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Símbolo simplificado de um MOSFET de canal N, com a gate separada do canal por um intervalo e os terminais de dreno e de fonte nas extremidades do canal",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M118 46 V144'/><path d='M136 58 H168 V40 H210'/><path d='M136 96 H168'/><path d='M136 132 H168 V150 H210'/><path d='M168 96 H210'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13'><text x='96' y='100'>G</text><text x='218' y='44'>D</text><text x='218' y='154'>S</text></g></svg>"
+      },
+      "tags": [
+        "símbolo",
+        "gate",
+        "canal N"
+      ]
+    },
+    {
+      "id": "eletronica-resistencia-gate-007",
+      "level": 3,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Comutação",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Aumentar a resistência em série com a gate de um MOSFET torna a comutação mais rápida.",
+      "answer": false,
+      "explanation": "A gate vê-se, durante a transição, como uma capacidade. Uma resistência maior forma com essa capacidade uma constante de tempo maior, pelo que Vgs sobe mais devagar e o MOSFET atravessa a região linear durante mais tempo. O efeito prático é o contrário do enunciado: mais perdas de comutação e menos perdas de EMI, porque os flancos ficam mais suaves. A resistência de gate escolhe-se precisamente neste compromisso, e não para acelerar. Zero ohms também não é o ideal, porque o circuito ressoa com a indutância do driver e a gate pode oscilar.",
+      "tags": [
+        "resistência de gate",
+        "tempo de comutação"
+      ]
+    },
+    {
+      "id": "eletronica-led-resistencia-008",
+      "level": 3,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Polarização",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "No circuito representado, o LED cai 2,0 V e deve ser percorrido por 10 mA. Qual o valor da resistência?",
+      "options": [
+        "500 Ω",
+        "200 Ω",
+        "150 Ω",
+        "300 Ω"
+      ],
+      "answer": 3,
+      "explanation": "A resistência só vê a diferença entre a fonte e a queda do LED: (5,0 − 2,0) / 0,010 = 300 Ω. Usar os 5 V todos, como se o LED não existisse, dá 500 Ω e o LED fica mais fraco do que o previsto. Usar apenas a queda do LED dá 200 Ω e excede a corrente. Os 150 Ω correspondem a dimensionar para 20 mA com a mesma conta certa, o dobro da corrente pedida. A potência na resistência é 3 V × 10 mA = 30 mW, pelo que até um componente de 1/8 W chega, mas o LED é que deve ser verificado no catálogo a 10 mA.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Fonte de 5 V, resistência em série e LED com a seta no sentido da corrente, regressando à massa",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M36 70 H96'/><rect x='96' y='56' width='40' height='28' rx='2'/><path d='M136 70 H190'/><path d='M190 70 L214 58 L214 82 Z'/><path d='M220 58 V82'/><path d='M220 70 H270'/><path d='M270 70 V140 H36 V110'/><path d='M36 70 V96'/><path d='M28 96 H44'/><path d='M32 104 H40'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13'><text x='36' y='58'>5 V</text><text x='116' y='48' text-anchor='middle'>R</text><text x='214' y='50' text-anchor='middle'>LED</text></g></svg>"
+      },
+      "tags": [
+        "LED",
+        "resistência",
+        "lei de Ohm"
+      ]
+    },
+    {
+      "id": "eletronica-beta-forcado-009",
+      "level": 3,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Transístor bipolar",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Um NPN comuta uma carga de 80 mA e quer-se saturado, com um ganho forçado de 10. Qual a corrente de base mínima?",
+      "options": [
+        "80 mA",
+        "0,8 mA",
+        "8 mA",
+        "8 µA"
+      ],
+      "answer": 2,
+      "explanation": "Em saturação não se conta com o β linear da folha de características, que pode ser 100 ou 300 e só é válido na região ativa. Força-se um β de 10, isto é Ib = Ic / 10 = 8 mA, para o Vce(sat) ficar baixo e a dissipação no transístor ser Ic × Vce(sat) e não Ic × Vcc. Os 0,8 mA seriam o cálculo linear com β = 100: o transístor ficaria na região ativa, com vários volts entre coletor e emissor, a aquecer. Igualar a base à corrente de coletor, ou descer aos microamperes, são os outros dois extremos e nenhum satura o dispositivo de forma controlada.",
+      "tags": [
+        "saturação",
+        "beta forçado",
+        "NPN"
+      ]
+    },
+    {
+      "id": "eletronica-schottky-010",
+      "level": 3,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Díodos",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Um díodo Schottky tem, em regra, menor queda direta do que um díodo de junção PN de silício comparável.",
+      "answer": true,
+      "explanation": "A barreira é entre um metal e o semicondutor, não entre duas regiões dopadas, e a tensão direta anda muitas vezes por 0,3 a 0,5 V em vez de 0,7 V. Não há também armazenamento de portadores minoritários, pelo que a recuperação inversa é muito mais rápida, o que o torna útil como díodo de roda livre em conversores de alta frequência. O preço é uma corrente inversa bastante maior e, em muitas séries, uma tensão inversa máxima mais baixa. Escolhe-se portanto pelo compromisso entre perdas de condução, fuga à temperatura alta e tensão de bloqueio, e não só pela queda que aparece no título do catálogo.",
+      "tags": [
+        "Schottky",
+        "queda direta",
+        "recuperação"
+      ]
+    },
+    {
+      "id": "eletronica-buck-duty-011",
+      "level": 4,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Conversores",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "O buck representado funciona em modo contínuo, com perdas desprezáveis. Para obter 5 V a partir de 12 V, qual é o duty cycle?",
+      "options": [
+        "58 %",
+        "21 %",
+        "83 %",
+        "42 %"
+      ],
+      "answer": 3,
+      "explanation": "Em modo contínuo e sem perdas, Vout / Vin = D, logo D = 5 / 12 ≈ 0,42, ou 42 %. Os 58 % são o tempo em que o interruptor está aberto, (Vin − Vout) / Vin, que se usa no cálculo da indutância mas não é o duty cycle. Os 21 % saem de dividir 5 por 24, e 83 % de dividir 5 por 6. Esta relação só vale em condução contínua: em condução descontínua, com carga fraca, o duty cycle necessário é menor para a mesma tensão, e é por isso que um conversor sem carga mínima pode subir a tensão de saída.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Conversor buck: interruptor no topo, díodo para a massa, indutância em série com a saída e condensador de saída para a massa",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M28 64 H92'/><path d='M108 64 H150'/><path d='M150 64 V96'/><path d='M138 108 H162'/><path d='M150 120 V148 H40 V96'/><path d='M40 96 V78'/><path d='M32 78 H48'/><path d='M36 86 H44'/><path d='M162 64 H188'/><path d='M188 64 q10 0 10 10 q0 10 10 10 q10 0 10 -10 q0 -10 10 -10'/><path d='M228 64 H292'/><path d='M260 64 V92'/><path d='M248 92 H272'/><path d='M260 104 V140 H40'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='28' y='54'>12 V</text><text x='292' y='54' text-anchor='end'>5 V</text><text x='92' y='86'>S</text></g></svg>"
+      },
+      "tags": [
+        "buck",
+        "duty cycle",
+        "modo contínuo"
+      ]
+    },
+    {
+      "id": "eletronica-buck-elevador-012",
+      "level": 4,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Conversores",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Um conversor buck ideal, em modo contínuo, produz uma tensão de saída superior à de entrada.",
+      "answer": false,
+      "explanation": "O buck é um redutor: a saída é a entrada multiplicada pelo duty cycle, que é no máximo 1, pelo que Vout não ultrapassa Vin. Quem eleva a tensão é o boost, em que Vout = Vin / (1 − D), ou um flyback, conforme a relação de espiras. Confundir os dois leva a escolher uma topologia que nunca consegue a tensão pedida, por muito que se aumente o duty cycle. No buck, tentar um duty cycle acima de 100 % não tem significado, e as perdas reais fazem a saída ficar ainda um pouco abaixo da conta ideal.",
+      "tags": [
+        "buck",
+        "boost",
+        "topologia"
+      ]
+    },
+    {
+      "id": "eletronica-ganho-opamp-013",
+      "level": 4,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Amplificadores operacionais",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia",
+        "automacao"
+      ],
+      "question": "Qual é o ganho em tensão do amplificador não inversor representado?",
+      "options": [
+        "6",
+        "5",
+        "11",
+        "0,2"
+      ],
+      "answer": 0,
+      "explanation": "No não inversor o ganho é 1 + Rf / Rg = 1 + 10 kΩ / 2 kΩ = 6. Os 5 esquecem o 1, que vem de a entrada estar aplicada diretamente na entrada não inversora, e seriam o módulo do ganho da montagem inversora com as mesmas resistências. Os 11 saem de somar os valores em quilohm como se a fórmula fosse Rf + Rg, e 0,2 é o inverso da razão entre as resistências. Este ganho de 6 também divide a banda: se o produto ganho-banda for 6 MHz, a malha fechada só se mantém plana até cerca de 1 MHz.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Amplificador operacional não inversor, com realimentação de 10 kiloohm da saída para a entrada inversora e 2 kiloohm dessa entrada para a massa",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M150 58 L196 84 L150 110 Z'/><path d='M46 70 H150'/><path d='M196 84 H286'/><path d='M230 84 V48 H168 V78'/><rect x='168' y='40' width='36' height='16' rx='2'/><path d='M168 100 V132'/><rect x='150' y='132' width='36' height='16' rx='2'/><path d='M168 148 V164'/><path d='M156 164 H180'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='186' y='36' text-anchor='middle'>10 kΩ</text><text x='168' y='128' text-anchor='middle'>2 kΩ</text><text x='46' y='62'>Vin</text><text x='286' y='76' text-anchor='end'>Vout</text></g></svg>"
+      },
+      "tags": [
+        "operacional",
+        "não inversor",
+        "ganho"
+      ]
+    },
+    {
+      "id": "eletronica-aliasing-014",
+      "level": 4,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Amostragem",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia",
+        "automacao"
+      ],
+      "question": "Amostrar um sinal a uma frequência inferior ao dobro da sua componente mais alta faz aparecer, no resultado, frequências que não existiam no sinal original.",
+      "answer": true,
+      "explanation": "É o teorema de Nyquist visto pelo lado da falha: uma componente acima de metade da frequência de amostragem dobra-se para dentro da banda e fica indistinguível de uma componente baixa verdadeira. Um sinal de 9 kHz amostrado a 10 kHz aparece como 1 kHz, e nenhum filtro digital posterior o separa, porque a informação já se perdeu no instante da amostra. Por isso se põe um filtro anti-aliasing analógico antes do conversor, com corte abaixo de metade da taxa de amostragem e folga para a banda de transição. A sobreamostragem relaxa esse filtro, mas não revoga o critério.",
+      "tags": [
+        "Nyquist",
+        "aliasing",
+        "amostragem"
+      ]
+    },
+    {
+      "id": "eletronica-corte-rc-015",
+      "level": 5,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Filtros",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia",
+        "automacao"
+      ],
+      "question": "Qual é a frequência de corte a −3 dB do filtro passa-baixo representado?",
+      "options": [
+        "15,9 kHz",
+        "159 Hz",
+        "10 kHz",
+        "1,59 kHz"
+      ],
+      "answer": 3,
+      "explanation": "Para um RC de primeira ordem, fc = 1 / (2πRC) = 1 / (2π × 10×10³ × 10×10⁻⁹) ≈ 1,59 kHz. Os 10 kHz são o erro clássico de calcular 1/(RC) e apresentar o resultado em hertz, quando 1/(RC) vale 10 000 rad/s. Os 159 Hz correspondem a usar 100 nF, e 15,9 kHz a usar 1 kΩ. Nesta frequência o ganho cai para 0,707 e a fase atrasa 45°. Acima dela a atenuação cresce apenas 20 dB por década, o que muitas vezes é pouco para um anti-aliasing e empurra o projeto para um filtro de ordem superior.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Filtro RC passa-baixo com resistência de 10 kiloohm em série e condensador de 10 nanofarad da saída para a massa",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M28 64 H96'/><rect x='96' y='50' width='44' height='28' rx='2'/><path d='M140 64 H286'/><path d='M200 64 V96'/><path d='M184 96 H216'/><path d='M184 108 H216'/><path d='M200 108 V140 H40 V120'/><path d='M40 120 V104'/><path d='M28 104 H52'/><path d='M34 112 H46'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='118' y='42' text-anchor='middle'>10 kΩ</text><text x='224' y='106'>10 nF</text><text x='28' y='52'>in</text><text x='286' y='52' text-anchor='end'>out</text></g></svg>"
+      },
+      "tags": [
+        "RC",
+        "frequência de corte",
+        "passa-baixo"
+      ]
+    },
+    {
+      "id": "eletronica-offset-016",
+      "level": 5,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Amplificadores operacionais",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "O offset de tensão de um amplificador operacional deixa de aparecer na saída quando o ganho em malha fechada é unitário.",
+      "answer": false,
+      "explanation": "O offset de entrada é uma tensão diferencial equivalente que o operacional precisa de ver anulada. Na montagem não inversora ela aparece à saída multiplicada pelo ganho de ruído, 1 + Rf / Rg, que vale pelo menos 1 mesmo com ganho de sinal unitário. Num seguidor, portanto, os 50 µV ou os 2 mV de offset, conforme a família, passam inteiros para a saída. Ganho unitário reduz o problema face a um ganho de 100, mas não o extingue. Para sinais de milivolts continua a ser preciso um operacional de baixo offset, ou uma fase de auto-zero, e não apenas baixar o ganho.",
+      "tags": [
+        "offset",
+        "operacional",
+        "ganho unitário"
+      ]
+    },
+    {
+      "id": "eletronica-wheatstone-017",
+      "level": 5,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Extensómetros",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "A ponte representada é alimentada a 5,00 V. Três ramos têm 1,00 kΩ e o quarto tem 1,01 kΩ. Qual é a tensão diferencial aproximada entre A e B?",
+      "options": [
+        "50 mV",
+        "0 mV",
+        "12,4 mV",
+        "25 mV"
+      ],
+      "answer": 2,
+      "explanation": "O divisor equilibrado põe o nó A a 2,500 V. O nó B fica a 5 × 1,00 / 2,01 = 2,4876 V, e a diferença é 12,4 mV. A aproximação de quarto de ponte, V × (ΔR/R) / 4, daria 12,5 mV, muito perto porque a variação é de apenas 1 %. Os 50 mV esquecem o fator 4, e 25 mV usa metade da excitação como se a variação aparecesse toda num só divisor. Zero seria o resultado com a ponte equilibrada, antes de o extensómetro deformar. Estes 12,4 mV são o motivo por que quase todas as células de carga levam um amplificador de instrumentação a seguir à ponte.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Ponte de Wheatstone alimentada a 5 V, com três resistências de 1 kiloohm e uma de 1,01 kiloohm, e a saída diferencial entre os nós A e B",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M160 28 V48'/><path d='M160 28 H160'/><rect x='92' y='58' width='36' height='16' rx='2' transform='rotate(-48 110 66)'/><path d='M160 48 L110 96'/><path d='M160 48 L210 96'/><path d='M110 96 L160 146'/><path d='M210 96 L160 146'/><path d='M160 146 V166'/><path d='M148 166 H172'/><path d='M110 96 H78'/><path d='M210 96 H242'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='160' y='22' text-anchor='middle'>5,00 V</text><text x='78' y='64'>1,00 kΩ</text><text x='214' y='64'>1,01 kΩ</text><text x='70' y='112'>A</text><text x='246' y='112'>B</text></g></svg>"
+      },
+      "tags": [
+        "Wheatstone",
+        "extensómetro",
+        "quarto de ponte"
+      ]
+    },
+    {
+      "id": "eletronica-rds-temperatura-018",
+      "level": 5,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "MOSFET",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "O Rds(on) de um MOSFET de potência, plenamente enriquecido, aumenta quando a temperatura da junção sobe.",
+      "answer": true,
+      "explanation": "Com a gate bem acima do limiar, a resistência do canal é dominada pela mobilidade dos portadores, que cai com a temperatura por causa da dispersão na rede cristalina. O coeficiente é positivo, tipicamente 0,5 a 1 % por grau Celsius, e é por isso que o Rds(on) a 125 °C pode ser o dobro do valor a 25 °C que encabeça o catálogo. Esse coeficiente positivo tem uma virtude: dois MOSFET em paralelo repartem corrente, porque o que aquece passa a conduzir pior. Não se deve confundir com a região linear de baixa corrente, em que o coeficiente da tensão de limiar pode inverter o comportamento.",
+      "tags": [
+        "Rds(on)",
+        "temperatura",
+        "paralelo"
+      ]
+    },
+    {
+      "id": "eletronica-indutancia-buck-019",
+      "level": 5,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Conversores",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Um buck desce de 12 V para 5 V a 200 kHz, em modo contínuo, com ondulação de corrente de 0,5 A na bobina. Qual a indutância necessária?",
+      "options": [
+        "290 µH",
+        "29 µH",
+        "21 µH",
+        "50 µH"
+      ],
+      "answer": 1,
+      "explanation": "Durante o tempo ligado, a tensão na bobina é Vin − Vout = 7 V e o duty cycle é 5/12. L = (Vin − Vout) × D / (f × ΔI) = 7 × (5/12) / (200×10³ × 0,5) ≈ 29 µH. Os 50 µH usam os 12 V de entrada em vez dos 7 V que realmente aparecem aos terminais da bobina. Os 21 µH usam os 5 V de saída. Os 290 µH correspondem a enganar uma década na frequência, fazendo a conta a 20 kHz. Esta ondulação de 0,5 A é uma escolha de projeto: mais pequena exige mais espiras e mais perdas no cobre, mais grande empurra o conversor para o modo descontínuo com carga fraca.",
+      "tags": [
+        "buck",
+        "indutância",
+        "ondulação"
+      ]
+    },
+    {
+      "id": "eletronica-shoot-through-020",
+      "level": 6,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Meia ponte",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "No meio-ponte representado, qual é o efeito direto de um tempo morto demasiado curto entre os dois comandos?",
+      "options": [
+        "O díodo de corpo do MOSFET de baixo fica polarizado diretamente em permanência",
+        "A gate do MOSFET de cima deixa de ter bootstrap",
+        "Condução cruzada dos dois MOSFET e um pico de corrente pela alimentação",
+        "A tensão do nó de comutação fica presa a meio de Vin"
+      ],
+      "answer": 2,
+      "explanation": "Se o MOSFET de cima ainda não desligou quando o de baixo liga, os dois oferecem um caminho de baixa impedância entre o barramento e a massa. A corrente fica limitada só pelas indutâncias parasitas e pelos Rds(on), e chega facilmente a dezenas de amperes durante nanossegundos, com picos de tensão e aquecimento local. Não é um problema de bootstrap nem uma polarização permanente do díodo de corpo; esses aparecem quando o tempo morto é excessivo, não quando é curto. O tempo morto tem de cobrir o pior atraso de desligação, incluindo temperatura e tolerância do driver.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Meia ponte com dois MOSFET em série entre o barramento e a massa, nó de comutação no ponto médio e díodo de roda livre implícito no de baixo",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M70 36 H230'/><path d='M150 36 V58'/><rect x='132' y='58' width='36' height='22' rx='2'/><path d='M150 80 V104'/><rect x='132' y='104' width='36' height='22' rx='2'/><path d='M150 126 V156 H70 V148'/><path d='M150 80 H214'/><path d='M118 69 H132'/><path d='M118 115 H132'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='70' y='28'>Vin</text><text x='222' y='76'>SW</text><text x='96' y='66'>HS</text><text x='96' y='112'>LS</text></g></svg>"
+      },
+      "tags": [
+        "tempo morto",
+        "shoot-through",
+        "meia ponte"
+      ]
+    },
+    {
+      "id": "eletronica-bootstrap-021",
+      "level": 6,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Drivers de gate",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "O condensador de bootstrap de um driver de meio-ponte recarrega-se nos intervalos em que o MOSFET de baixo está em condução.",
+      "answer": true,
+      "explanation": "Quando o MOSFET de baixo conduz, o nó de comutação fica perto da massa e o díodo de bootstrap polariza-se diretamente, carregando o condensador a partir da alimentação do driver. Quando o MOSFET de cima liga, esse nó sobe até Vin e o condensador, agora flutuante, fornece a tensão da gate, cerca de 10 a 12 V acima de Vin. Se o dever de condução do lado alto for de 100 % durante muito tempo, o condensador não se recarrega e a gate acaba por cair abaixo do limiar. Por isso um bootstrap puro não serve para deixar o lado alto ligado em contínuo, e nesses casos usa-se uma alimentação isolada ou uma bomba de carga.",
+      "tags": [
+        "bootstrap",
+        "driver",
+        "lado alto"
+      ]
+    },
+    {
+      "id": "eletronica-cmrr-022",
+      "level": 6,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Amplificador de instrumentação",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "eletrotecnia"
+      ],
+      "question": "Um amplificador de instrumentação tem ganho diferencial 1 e CMRR de 100 dB. Quanto aparece à saída de uma tensão de modo comum de 10 V?",
+      "options": [
+        "100 mV",
+        "10 mV",
+        "100 µV",
+        "1 mV"
+      ],
+      "answer": 2,
+      "explanation": "Cem decibéis correspondem a um fator de 10^(100/20) = 100 000. A tensão de modo comum é portanto atenuada por esse fator antes de ser tratada como diferencial: 10 V / 100 000 = 100 µV, e com ganho diferencial 1 esse é também o valor à saída. Cada 20 dB a menos multiplicam o erro por dez, e é assim que 80 dB dariam 1 mV, 60 dB dariam 10 mV e 40 dB dariam 100 mV. O CMRR do catálogo degrada-se com a frequência e com o desequilíbrio das resistências de ganho, por isso os 100 dB em contínua não se transportam para um sinal de 50 Hz mal adaptado nas duas linhas.",
+      "tags": [
+        "CMRR",
+        "modo comum",
+        "instrumentação"
+      ]
+    },
+    {
+      "id": "eletronica-bandgap-023",
+      "level": 6,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Referências de tensão",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Uma junção PN de silício, por si só, produz uma tensão independente da temperatura, e é isso que se chama uma referência de bandgap.",
+      "answer": false,
+      "explanation": "A queda de uma junção desce cerca de 2 mV/°C: é um termo CTAT, complementar à temperatura absoluta. Uma referência de bandgap soma-lhe um termo PTAT, proporcional à temperatura, obtido da diferença de Vbe entre duas junções a densidades de corrente diferentes, e os dois coeficientes anulam-se na primeira ordem. Sem essa soma a tensão depende fortemente da temperatura e não serve de referência. O nome vem de a tensão resultante ficar próxima da energia da banda proibida do silício, cerca de 1,2 V, e não de qualquer propriedade espontânea de um díodo isolado.",
+      "tags": [
+        "bandgap",
+        "PTAT",
+        "referência"
+      ]
+    },
+    {
+      "id": "eletronica-flyback-024",
+      "level": 6,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Conversores isolados",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Qual destes conversores dá isolamento galvânico usando um único interruptor controlado?",
+      "options": [
+        "Buck",
+        "Buck-boost não isolado",
+        "Flyback",
+        "Boost"
+      ],
+      "answer": 2,
+      "explanation": "O flyback guarda energia no entreferro do transformador enquanto o interruptor conduz e entrega-a ao secundário quando ele abre. Um só MOSFET chega, e o isolamento é o do transformador, o que o tornou a topologia dominante em fontes pequenas, carregadores e auxiliares. Buck, boost e buck-boost clássico partilham a massa entre entrada e saída e não isolam. Existem topologias isoladas com dois interruptores, como o forward de dois transístores, mas deixam de cumprir a condição de um único interruptor. O preço do flyback é a tensão de fuga que o MOSFET vê, soma da entrada com a tensão refletida do secundário.",
+      "tags": [
+        "flyback",
+        "isolamento",
+        "fontes"
+      ]
+    },
+    {
+      "id": "eletronica-perdas-comutacao-025",
+      "level": 7,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Perdas de comutação",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Um MOSFET comuta 48 V e 5 A, com subida e descida a somar 40 ns, a 100 kHz. Qual a perda de comutação, admitindo transições lineares?",
+      "options": [
+        "0,48 W",
+        "0,96 W",
+        "48 mW",
+        "4,8 W"
+      ],
+      "answer": 0,
+      "explanation": "Cada flanco dissipa uma energia igual à área do triângulo em que tensão e corrente coexistem, ½ × V × I × t. Nos dois flancos, P = ½ × 48 × 5 × 40×10⁻⁹ × 100×10³ = 0,48 W. Esquecer o fator ½ duplica o resultado para 0,96 W. Trocar 100 kHz por 10 kHz dá 48 mW, e por 1 MHz dá 4,8 W. A estas perdas somam-se ainda as de condução, I² × Rds(on), e as de recuperação do díodo. Subir a frequência reduz a bobina e os condensadores, mas cobra-se exatamente nesta parcela, que cresce de forma linear com f.",
+      "hint": "A energia de cada comutação é a área de um triângulo, e por ciclo há dois flancos.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Formas de onda de tensão e corrente na comutação, com sobreposição durante o flanco em que nenhuma das duas é ainda zero",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25'><path d='M40 150 H292'/><path d='M40 36 V150'/></g><path d='M56 52 H140 L168 132 H286' fill='none' stroke='var(--sv-accent,#4cc9f0)' stroke-width='2' stroke-linejoin='round'/><path d='M56 132 H140 L168 52 H286' fill='none' stroke='var(--sv-warn,#f4a261)' stroke-width='2' stroke-linejoin='round'/><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='44' y='30'>v, i</text><text x='286' y='166' text-anchor='end'>t</text><text x='96' y='46'>sobreposição</text></g></svg>"
+      },
+      "tags": [
+        "perdas de comutação",
+        "frequência",
+        "MOSFET"
+      ]
+    },
+    {
+      "id": "eletronica-tempo-morto-026",
+      "level": 7,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Meia ponte",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Alongar muito o tempo morto de um meio-ponte só tem vantagens, porque a única coisa que ele faz é evitar a condução cruzada.",
+      "answer": false,
+      "explanation": "Durante o tempo morto a corrente da carga, se for indutiva, não desaparece: passa a circular pelo díodo de corpo do MOSFET que está desligado. Esse díodo tem queda elevada e, no silício, uma recuperação inversa lenta, que se traduz num pico de corrente quando o outro MOSFET liga. Em pontes inversoras o tempo morto também distorce a tensão aplicada ao motor e cria uma zona morta em torno do zero. O valor certo cobre o pior desligamento e mais uma margem curta, e não se escolhe por excesso. Em GaN, onde a condução inversa é particularmente penalizadora, o tempo morto a mais custa quase tanto como o tempo morto a menos.",
+      "hint": "Durante esse intervalo a corrente da carga continua a ter de passar por algum lado.",
+      "tags": [
+        "tempo morto",
+        "díodo de corpo",
+        "recuperação inversa"
+      ]
+    },
+    {
+      "id": "eletronica-soa-027",
+      "level": 7,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Área de operação segura",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Na área de operação segura de um MOSFET, porque é que a 40 V se admite mais corrente num impulso de 100 µs do que em regime contínuo?",
+      "options": [
+        "A tensão de rutura do componente aumenta durante impulsos curtos",
+        "A carga de gate não chega a ser fornecida e o canal não dissipa",
+        "O Rds(on) cai para zero quando o impulso é inferior a 1 ms",
+        "A impedância térmica da junção ainda não atingiu o valor de regime permanente"
+      ],
+      "answer": 3,
+      "explanation": "O que limita é a temperatura da junção, e esta não segue a potência de imediato: a impedância térmica Zth é menor do que a resistência térmica Rth enquanto o calor ainda se está a difundir pelo silício e pelo encapsulamento. Um impulso de 100 µs pode portanto dissipar muito mais potência instantânea do que a potência contínua, para a mesma temperatura de pico. A tensão de rutura não sobe por o impulso ser curto, o Rds(on) não se anula, e a gate, essa, carrega-se em nanossegundos, não em cem microssegundos. Ler a curva contínua quando o regime é pulsado leva a sobredimensionar; o inverso leva a furar.",
+      "hint": "O limite é térmico, e o calor não atravessa o encapsulamento de forma instantânea.",
+      "tags": [
+        "SOA",
+        "impedância térmica",
+        "impulso"
+      ]
+    },
+    {
+      "id": "eletronica-gan-diodo-028",
+      "level": 7,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Semicondutores de banda larga",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Um HEMT de GaN em modo de enriquecimento tem um díodo de corpo de junção PN, como um MOSFET de silício.",
+      "answer": false,
+      "explanation": "O GaN lateral de modo de enriquecimento não tem junção PN parasita entre dreno e fonte. Em inversa conduz pelo próprio canal, mas só quando a tensão dreno-fonte desce o suficiente para tornar a gate positiva em relação ao dreno, e a queda fica da ordem de Vth mais a queda resistiva, muitas vezes 2 a 3 V. Não há recuperação de portadores minoritários, o que é uma vantagem, mas essa queda alta torna o tempo morto especialmente caro em perdas. Tratar o GaN como um MOSFET de silício com díodo de corpo leva a escolher tempos mortos e circuitos de roda livre inadequados.",
+      "hint": "A estrutura lateral do HEMT não inclui a junção parasita que o MOSFET vertical herda do substrato.",
+      "tags": [
+        "GaN",
+        "díodo de corpo",
+        "HEMT"
+      ]
+    },
+    {
+      "id": "eletronica-ranhura-029",
+      "level": 8,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Integridade de sinal",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "A pista do diagrama cruza uma ranhura no plano de massa. Qual é a consequência para a corrente de retorno acima de alguns megahertz?",
+      "options": [
+        "Continua por baixo da pista, porque o plano é equipotencial a qualquer frequência",
+        "É obrigada a contornar a ranhura, aumenta a área da malha e cresce a emissão",
+        "Passa a regressar pelo plano de alimentação, sem qualquer efeito no ruído",
+        "Deixa de existir, porque a ranhura isola a massa"
+      ],
+      "answer": 1,
+      "explanation": "A alta frequência a corrente de retorno concentra-se debaixo da pista de ida, que é o caminho de menor indutância. Uma ranhura corta esse caminho e empurra o retorno à volta do obstáculo, muitas vezes vários centímetros fora. A malha grande que daí resulta radia, capta interferência e aumenta a indutância série do sinal, com overshoot e diafonia. O plano não é equipotencial em radiofrequência, e o regresso pelo plano de alimentação só acontece se houver condensadores a fechá-lo, com a sua própria indutância. A regra é simples: não se corta o plano por baixo de um sinal rápido, nem para passar uma pista de alimentação.",
+      "hint": "A alta frequência o retorno procura a menor indutância, não o caminho mais curto em contínua.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Plano de massa com uma ranhura vertical e uma pista horizontal a cruzá-la, com a corrente de retorno obrigada a contornar o corte",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><rect x='46' y='36' width='228' height='120' rx='6' fill='var(--sv-fill,#172230)' stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25'/><rect x='148' y='36' width='18' height='120' fill='var(--bg,#0b1016)' stroke='none'/><path d='M46 96 H274' fill='none' stroke='var(--sv-accent,#4cc9f0)' stroke-width='2'/><path d='M70 118 H146' fill='none' stroke='var(--sv-warn,#f4a261)' stroke-width='1.25' stroke-dasharray='4 3'/><path d='M174 118 H250' fill='none' stroke='var(--sv-warn,#f4a261)' stroke-width='1.25' stroke-dasharray='4 3'/><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='160' y='28' text-anchor='middle'>ranhura</text><text x='70' y='84'>sinal</text></g></svg>"
+      },
+      "tags": [
+        "plano de massa",
+        "corrente de retorno",
+        "EMI"
+      ]
+    },
+    {
+      "id": "eletronica-autorressonancia-030",
+      "level": 8,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Desacoplamento",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Acima da sua frequência de autorressonância, um condensador de desacoplamento passa a comportar-se como uma indutância.",
+      "answer": true,
+      "explanation": "O condensador real tem capacidade, resistência série e uma indutância parasita da ordem do nanohenry, vinda das armaduras, dos terminais e das vias. A impedância desce com a frequência até a ressonância entre C e L, e a partir daí quem manda é a indutância, pelo que a impedância volta a subir. Um cerâmico de 10 µF numa caixa grande pode ressoar a poucas centenas de quilohertz e ser inútil a 50 MHz, onde um 100 nF de caixa pequena, com menos indutância, desacopla melhor. É por isso que se põem vários valores em paralelo, cada um a cobrir uma década, em vez de um único condensador grande.",
+      "hint": "Além da capacidade, o componente real traz uma indutância série que não se vê no esquema.",
+      "tags": [
+        "ESR",
+        "ESL",
+        "autorressonância"
+      ]
+    },
+    {
+      "id": "eletronica-esr-ripple-031",
+      "level": 8,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Ondulação de saída",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "A corrente na bobina do buck tem 1,0 A de ondulação pico a pico e o condensador de saída tem 20 mΩ de ESR. Qual a parcela de ondulação de tensão devida só ao ESR?",
+      "options": [
+        "20 mV",
+        "11 mV",
+        "200 mV",
+        "2 mV"
+      ],
+      "answer": 0,
+      "explanation": "A componente resistiva da ondulação é o produto direto da ondulação de corrente pelo ESR: 1,0 A × 20 mΩ = 20 mV. A esta parcela soma-se a que vem de carregar e descarregar a capacidade, ΔI / (8 × f × C), que num cerâmico de baixo ESR pode ser da mesma ordem ou menor. Os 200 mV correspondem a ler 20 mΩ como 200 mΩ, e 2 mV ao erro inverso. Os 11 mV seriam, por exemplo, a parcela capacitiva de um caso concreto, não a do ESR. Em condensadores eletrolíticos o ESR domina e é a primeira coisa a verificar quando a ondulação medida é maior do que a conta da capacidade previa.",
+      "hint": "Para a parte resistiva não é precisa a frequência nem a capacidade.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Condensador de saída de um buck desenhado com a resistência série equivalente de 20 miliohm explícita e uma ondulação de corrente de 1 ampere",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M40 78 H110'/><rect x='110' y='64' width='44' height='28' rx='2'/><path d='M154 78 H230'/><path d='M190 78 V104'/><path d='M174 104 H206'/><path d='M174 116 H206'/><path d='M190 116 V150 H40 V110'/><path d='M40 110 V96'/><path d='M28 96 H52'/><path d='M34 104 H46'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='132' y='56' text-anchor='middle'>20 mΩ</text><text x='214' y='112'>C</text><text x='40' y='68'>ΔI = 1 A</text></g></svg>"
+      },
+      "tags": [
+        "ESR",
+        "ondulação",
+        "buck"
+      ]
+    },
+    {
+      "id": "eletronica-retorno-plano-032",
+      "level": 8,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Integridade de sinal",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "A corrente de retorno de um sinal rápido reparte-se uniformemente por todo o plano de massa, qualquer que seja o caminho da pista de ida.",
+      "answer": false,
+      "explanation": "Em contínua a corrente espalha-se pelo plano, seguindo a resistência. À medida que a frequência sobe, a indutância da malha passa a dominar, e a malha de menor indutância é a que cola o retorno à pista de ida, numa faixa estreita por baixo dela. O retorno de um sinal de centenas de megahertz não atravessa o plano todo: concentra-se. É por isso que afastar o retorno, com um corte ou com uma mudança de camada sem via de costura ao lado, aumenta a indutância e a radiação mesmo que o plano pareça, no esquema, um único símbolo de massa. O esquema não mostra este caminho, e o layout é que o decide.",
+      "hint": "O critério deixa de ser a resistência e passa a ser a indutância da malha.",
+      "tags": [
+        "plano de massa",
+        "retorno",
+        "indutância"
+      ]
+    },
+    {
+      "id": "eletronica-enob-033",
+      "level": 9,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Conversores analógico-digitais",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia",
+        "automacao"
+      ],
+      "question": "Um ADC anuncia 12 bits, mas o SINAD medido é de 62 dB. Qual é o número efetivo de bits?",
+      "options": [
+        "12 bits",
+        "10,0 bits",
+        "8,0 bits",
+        "10,3 bits"
+      ],
+      "answer": 1,
+      "explanation": "ENOB = (SINAD − 1,76) / 6,02 = (62 − 1,76) / 6,02 ≈ 10,0 bits. Os 1,76 dB são o desconto da quantização sinusoidal ideal, e cada bit efetivo vale cerca de 6,02 dB. Dividir 62 por 6,02 sem esse desconto dá 10,3 bits, otimista. Os 12 bits são a resolução nominal, que conta níveis mas não o ruído, a distorção nem o jitter. Oito bits corresponderiam a um SINAD perto de 50 dB. Para um sensor lento, estes 10 bits efetivos é que dimensionam a relação sinal-ruído que o resto da cadeia tem de respeitar.",
+      "hint": "Tira 1,76 dB ao SINAD e divide por 6,02.",
+      "tags": [
+        "ENOB",
+        "SINAD",
+        "ADC"
+      ],
+      "ref": "IEEE 1241"
+    },
+    {
+      "id": "eletronica-sigma-delta-034",
+      "level": 9,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Conversores analógico-digitais",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia",
+        "automacao"
+      ],
+      "question": "Um conversor sigma-delta obtém alta resolução à custa de sobreamostragem e modelação do ruído, e por isso é preferido a um SAR em medições lentas de precisão.",
+      "answer": true,
+      "explanation": "O modulador amostra muito acima da banda útil e empurra o ruído de quantização para fora dessa banda, onde um filtro digital o remove. O que se ganha em resolução paga-se em latência e em taxa útil, exatamente o compromisso certo para temperatura, pontes de extensómetros ou áudio. Um SAR, pelo contrário, entrega uma amostra por conversão, com latência de microssegundos, e é melhor quando há vários canais multiplexados ou um acontecimento único a capturar. Nenhum dos dois substitui o outro em todos os regimes: a escolha é entre banda e profundidade, não entre um conversor moderno e um antigo.",
+      "hint": "O que o sigma-delta gasta a mais é amostras, para poder deitar fora ruído fora da banda.",
+      "tags": [
+        "sigma-delta",
+        "SAR",
+        "sobreamostragem"
+      ]
+    },
+    {
+      "id": "eletronica-transimpedancia-035",
+      "level": 9,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Fotodíodos",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia",
+        "biomedica"
+      ],
+      "question": "No amplificador de transimpedância representado, o fotodíodo debita 20 µA e a realimentação é de 50 kΩ. Qual a tensão de saída?",
+      "options": [
+        "−10 V",
+        "−1,0 V",
+        "+1,0 V",
+        "−100 mV"
+      ],
+      "answer": 1,
+      "explanation": "A corrente do fotodíodo entra no nó inversor, que está à massa virtual, e sai toda pela resistência de realimentação. Vout = −I × Rf = −20×10⁻⁶ × 50×10³ = −1,0 V. O sinal positivo esqueceria que a montagem é inversora: a saída tem de descer para roubar a corrente que o fotodíodo, com o cátodo à massa virtual e o ânodo referido de forma a injetar corrente nesse nó, está a entregar. Cem milivolts corresponderiam a 2 kΩ, e −10 V a 500 kΩ. Na prática junta-se um condensador pequeno em paralelo com Rf para compensar a capacidade do fotodíodo, senão a malha oscila.",
+      "hint": "A massa virtual obriga toda a corrente do fotodíodo a passar pela resistência de realimentação.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Amplificador de transimpedância: fotodíodo ligado à entrada inversora, entrada não inversora à massa e resistência de 50 kiloohm na realimentação",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M132 70 L176 96 L132 122 Z'/><path d='M70 78 H132'/><path d='M86 66 L104 78 L86 90'/><path d='M108 66 V90'/><path d='M176 96 H286'/><path d='M230 96 V52 H150 V86'/><rect x='168' y='44' width='40' height='16' rx='2'/><path d='M132 112 V150'/><path d='M120 150 H144'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='188' y='40' text-anchor='middle'>50 kΩ</text><text x='64' y='60'>20 µA</text><text x='286' y='88' text-anchor='end'>Vout</text></g></svg>"
+      },
+      "tags": [
+        "transimpedância",
+        "fotodíodo",
+        "massa virtual"
+      ]
+    },
+    {
+      "id": "eletronica-jitter-adc-036",
+      "level": 9,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Amostragem",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "O ruído de fase do relógio de amostragem não afeta o resultado de um ADC, porque o relógio apenas marca o instante e não se mistura com o sinal.",
+      "answer": false,
+      "explanation": "Uma incerteza no instante de amostragem, perante um sinal que está a variar, traduz-se numa incerteza de amplitude. O limite aproximado é SNR = −20 log(2π × fin × σj), e degrada-se tanto com a frequência do sinal como com o jitter eficaz do relógio. A 100 MHz, 1 ps eficaz já limita o SNR a cerca de 64 dB, pouco mais de 10 bits, por melhor que seja o conversor. O relógio não aparece somado ao sinal como uma interferência clássica, mas o erro de abertura é indistinguível de ruído na amostra. Por isso relógios de ADC rápidos levam osciladores dedicados e cadeias de alimentação limpas, longe dos relógios digitais ruidosos da mesma placa.",
+      "hint": "Se o sinal está a mudar, amostrar mais cedo ou mais tarde é o mesmo que amostrar outro valor.",
+      "tags": [
+        "jitter",
+        "abertura",
+        "SNR"
+      ]
+    },
+    {
+      "id": "eletronica-snr-jitter-037",
+      "level": 10,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Amostragem",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Um ADC amostra uma sinusoidal de 100 MHz com um relógio de 1 ps eficaz de jitter. Qual o limite de SNR imposto só por esse jitter?",
+      "options": [
+        "84 dB",
+        "64 dB",
+        "44 dB",
+        "70 dB"
+      ],
+      "answer": 1,
+      "explanation": "O limite é SNR = −20 log10(2π × fin × σj). O argumento vale 2π × 10⁸ × 10⁻¹² ≈ 6,28×10⁻⁴, cujo logaritmo decimal é −3,20, e −20 × (−3,20) ≈ 64 dB. Usar π em vez de 2π reduz o argumento a metade e soma 6 dB, dando os 70 dB. Dez picossegundos em vez de um pioram 20 dB e ficam-se pelos 44 dB. Oitenta e quatro decibéis corresponderiam a um jitter cerca de dez vezes menor. Sessenta e quatro decibéis são pouco mais de 10 bits efetivos: acima desta frequência de entrada, de nada serve um ADC de 14 bits se o relógio não acompanhar.",
+      "hint": "A fórmula é −20 log(2π f σj); cada década de jitter vale 20 dB.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Sinusoidal de entrada e um instante de amostragem com uma incerteza horizontal, que se projeta numa incerteza de amplitude",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25'><path d='M36 100 H292'/><path d='M150 40 V160' stroke-dasharray='3 3'/><path d='M138 40 V160' stroke-dasharray='3 3'/></g><path d='M36 100 C 70 36, 96 36, 130 100 C 164 164, 190 164, 224 100 C 258 36, 284 36, 300 78' fill='none' stroke='var(--sv-accent,#4cc9f0)' stroke-width='2'/><path d='M138 78 H150' stroke='var(--sv-warn,#f4a261)' stroke-width='2'/><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='156' y='34'>incerteza do instante</text><text x='44' y='28'>v(t)</text></g></svg>"
+      },
+      "tags": [
+        "jitter",
+        "SNR",
+        "abertura"
+      ]
+    },
+    {
+      "id": "eletronica-indutancia-via-038",
+      "level": 10,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Layout de desacoplamento",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Duas vias finas e longas entre o condensador de desacoplamento e os planos aumentam a indutância série e pioram o desacoplamento acima de algumas dezenas de megahertz.",
+      "answer": true,
+      "explanation": "Uma via típica contribui cerca de 0,5 a 1 nH, conforme o comprimento e o diâmetro, e duas vias no caminho do condensador somam-se a essa conta. A 100 MHz, 1 nH já são 0,63 Ω, comparáveis ou superiores à impedância que se pedia ao condensador, pelo que a corrente rápida deixa de passar por ele e vai buscar carga mais longe. Vias curtas, aos pares, junto de cada terminal do condensador, e de preferência o condensador no mesmo lado do integrado, baixam esta indutância. Trocar o condensador por outro de mais capacidade não corrige um caminho indutivo: acima da ressonância é a indutância, e não a capacidade, que fixa a impedância.",
+      "hint": "A impedância de uma indutância cresce com a frequência, ao contrário da de um condensador.",
+      "tags": [
+        "via",
+        "indutância parasita",
+        "desacoplamento"
+      ]
+    },
+    {
+      "id": "eletronica-carga-gate-039",
+      "level": 10,
+      "type": "mc",
+      "topic": "eletronica",
+      "subtopic": "Comando de gate",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "A gate de um MOSFET tem 25 nC de carga total e é comandada a 12 V e a 400 kHz. Que potência média o driver fornece a essa gate?",
+      "options": [
+        "120 mW",
+        "12 mW",
+        "1,2 W",
+        "30 mW"
+      ],
+      "answer": 0,
+      "explanation": "Cada ciclo carrega a gate com Qg × V e essa energia dissipa-se no driver e na resistência de gate, não se devolve à alimentação. P = Qg × V × f = 25×10⁻⁹ × 12 × 400×10³ = 0,12 W, ou 120 mW. Uma década a menos na frequência daria 12 mW, e ler 250 nC daria 1,2 W. Os 30 mW esquecem o fator da tensão de comando e ficam-se pelo produto da carga pela frequência tratado como potência. Esta parcela aquece o driver, não o MOSFET, e é o motivo pelo qual a 400 kHz um driver pequeno, sem dissipação suficiente, entra em proteção térmica mesmo com o MOSFET frio.",
+      "hint": "A energia por ciclo é a carga de gate vezes a tensão de comando, e não regressa à fonte.",
+      "tags": [
+        "Qg",
+        "driver",
+        "potência de gate"
+      ]
+    },
+    {
+      "id": "eletronica-anel-gan-040",
+      "level": 10,
+      "type": "tf",
+      "topic": "eletronica",
+      "subtopic": "Layout de potência",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Num meio-ponte com GaN, o anel de comutação pode ser largo, porque a comutação mais rápida torna a indutância parasita menos importante.",
+      "answer": false,
+      "explanation": "A tensão parasita é L × di/dt. O GaN comuta em poucos nanossegundos, pelo que di/dt é várias vezes maior do que no silício e a mesma indutância produz picos de tensão que furam o transístor ou fazem oscilar a gate. A comutação rápida torna a indutância mais importante, não menos. O anel formado pelo condensador de barramento e pelos dois transístores tem de ser da ordem dos milímetros, com o condensador encostado e vias múltiplas, e a indutância de fonte comum, que realimenta a gate, trata-se à parte com uma ligação de Kelvin. Reutilizar um layout feito para um MOSFET de silício a 50 kHz é a forma habitual de um primeiro protótipo de GaN falhar.",
+      "hint": "A sobretensão parasita depende de di/dt, e é precisamente isso que o GaN aumenta.",
+      "tags": [
+        "GaN",
+        "anel de comutação",
+        "indutância parasita"
+      ]
+    }
+  ]
+}
