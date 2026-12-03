@@ -199,7 +199,15 @@ p { margin: 0; }
   transition: transform .12s;
 }
 .general-card:active { transform: scale(.985); }
-.general-card.on { background: linear-gradient(110deg, rgba(34,211,238,.15), rgba(139,92,246,.12)) padding-box, linear-gradient(110deg, var(--accent), #8b5cf6) border-box; }
+/* A camada padding-box tem de ser opaca, senão o gradiente da borda atravessa o cartão. */
+.general-card.on {
+  background:
+    linear-gradient(110deg,
+      color-mix(in srgb, var(--accent) 16%, var(--surface)),
+      color-mix(in srgb, #8b5cf6 16%, var(--surface))) padding-box,
+    linear-gradient(110deg, var(--accent), #8b5cf6) border-box;
+}
+.general-card.on .general-txt small { color: var(--txt-dim); }
 .general-ico { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 10px; background: rgba(34,211,238,.13); color: var(--accent); }
 .general-ico svg { width: 20px; height: 20px; }
 .general-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
