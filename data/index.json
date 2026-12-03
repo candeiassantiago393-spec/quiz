@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "appVersion": "1.0.0",
+  "levels": [
+    { "n": 1, "name": "Curioso", "desc": "Conceitos básicos e intuitivos do dia a dia" },
+    { "n": 2, "name": "Iniciante", "desc": "Primeiros passos teóricos e vocabulário técnico" },
+    { "n": 3, "name": "Aprendiz", "desc": "Raciocínio lógico fundamental" },
+    { "n": 4, "name": "Praticante", "desc": "Aplicação direta de fórmulas e leis básicas" },
+    { "n": 5, "name": "Técnico", "desc": "Análise de circuitos, blocos funcionais e código padrão" },
+    { "n": 6, "name": "Especialista", "desc": "Problemas práticos e arquitetura intermédia" },
+    { "n": 7, "name": "Engenheiro Júnior", "desc": "Dimensionamento, otimização e falhas comuns" },
+    { "n": 8, "name": "Engenheiro Sénior", "desc": "Casos de estudo complexos e integração de sistemas" },
+    { "n": 9, "name": "Mestre", "desc": "Sensores específicos, fenómenos físicos complexos, baixo nível" },
+    { "n": 10, "name": "Ultra-Aprofundado", "desc": "Fabrico, edge cases de hardware, micro-arquitetura, debugging" }
+  ],
+  "topics": [
+    {
+      "id": "fundamentos",
+      "title": "Fundamentos & Base Académica",
+      "short": "Fundamentos",
+      "blurb": "Eletricidade, eletrónica, Kirchhoff, Ohm, teoria de circuitos, sinais e sistemas",
+      "icon": "bolt",
+      "accent": "#22d3ee",
+      "file": "questions-fundamentos.json"
+    },
+    {
+      "id": "perfis",
+      "title": "Perfis de Engenharia",
+      "short": "Perfis",
+      "blurb": "Eletrotecnia, Automação, Controlo e Instrumentação, Robótica, Biomédica, Mecânica",
+      "icon": "cap",
+      "accent": "#b084f5",
+      "file": "questions-perfis.json"
+    },
+    {
+      "id": "energia",
+      "title": "Energia & Renováveis",
+      "short": "Energia",
+      "blurb": "Solar, eólica, smart grids, armazenamento e rede elétrica",
+      "icon": "sun",
+      "accent": "#ffd166",
+      "file": "questions-energia.json"
+    },
+    {
+      "id": "telecom",
+      "title": "Telecomunicações & Redes",
+      "short": "Telecom",
+      "blurb": "5G/6G, fibra ótica, Modbus, protocolos industriais e propagação",
+      "icon": "wave",
+      "accent": "#2dd4bf",
+      "file": "questions-telecom.json"
+    },
+    {
+      "id": "eletronica",
+      "title": "Eletrónica de Aprofundamento",
+      "short": "Eletrónica",
+      "blurb": "MOSFETs, semicondutores, PCB, sensores e condicionamento de sinal",
+      "icon": "chip",
+      "accent": "#ef476f",
+      "file": "questions-eletronica.json"
+    },
+    {
+      "id": "ia-hardware",
+      "title": "IA, Embarcados & Arquitetura",
+      "short": "IA & Hardware",
+      "blurb": "Edge AI, sistemas embutidos, ESP32/Arduino, arquitetura de computadores",
+      "icon": "brain",
+      "accent": "#818cf8",
+      "file": "questions-ia-hardware.json"
+    },
+    {
+      "id": "aero-auto",
+      "title": "Aeroespacial & Automóvel",
+      "short": "Aero & Auto",
+      "blurb": "Aerodinâmica, propulsão, veículos elétricos, baterias e powertrain",
+      "icon": "plane",
+      "accent": "#fb923c",
+      "file": "questions-aero-auto.json"
+    },
+    {
+      "id": "materiais",
+      "title": "Materiais & Nanotecnologia",
+      "short": "Materiais",
+      "blurb": "Grafeno, ligas metálicas, tratamentos térmicos, compósitos e ensaios",
+      "icon": "flask",
+      "accent": "#a3e635",
+      "file": "questions-materiais.json"
+    },
+    {
+      "id": "fluidos",
+      "title": "Pneumática & Hidráulica",
+      "short": "Pneumática",
+      "blurb": "Atuadores, válvulas, circuitos de potência fluida e automação pneumática",
+      "icon": "drop",
+      "accent": "#60a5fa",
+      "file": "questions-fluidos.json"
+    },
+    {
+      "id": "programacao",
+      "title": "Programação & Software",
+      "short": "Programação",
+      "blurb": "Algoritmos, estruturas de dados, clean code, arquitetura, HTTP/TCP, Git",
+      "icon": "code",
+      "accent": "#f472b6",
+      "file": "questions-programacao.json"
+    },
+    {
+      "id": "empresas",
+      "title": "Ecossistema Empresarial & Industrial",
+      "short": "Empresas",
+      "blurb": "Empresas de referência em Portugal e no mundo: tecnologias, projetos e prática",
+      "icon": "factory",
+      "accent": "#facc15",
+      "file": "questions-empresas.json"
+    }
+  ],
+  "facts": [
+    "O valor eficaz de 230 V da rede europeia corresponde a um pico de cerca de 325 V — é esse o valor que um condensador de filtragem vê, e a razão pela qual se usam condensadores de 400 V.",
+    "A barragem do Alqueva tem um grupo reversível que bombeia água para o reservatório superior nas horas de excedente renovável, funcionando como uma bateria com dezenas de GWh de capacidade.",
+    "Um cabo de fibra ótica monomodo transporta luz num núcleo com cerca de 9 µm de diâmetro — aproximadamente um décimo da espessura de um cabelo humano.",
+    "O primeiro transístor, apresentado nos Bell Labs em 1947, media cerca de um centímetro. Hoje cabem mais de 100 milhões de transístores na área que ele ocupava.",
+    "A Lei de Moore nunca foi uma lei física: foi uma observação empírica de Gordon Moore em 1965 sobre a duplicação do número de transístores por circuito integrado.",
+    "O protocolo Modbus foi criado em 1979 pela Modicon para PLCs e continua a ser um dos protocolos industriais mais usados no mundo, mais de quatro décadas depois.",
+    "Um painel fotovoltaico perde tipicamente 0,3 a 0,45% de potência por cada grau Celsius acima dos 25 °C — por isso um dia de céu limpo e fresco produz mais do que um dia tórrido.",
+    "O grafeno tem uma resistência à tração cerca de 200 vezes superior à do aço, mas uma folha monoatómica é transparente a 97,7% da luz visível.",
+    "Numa turbina eólica, duplicar a velocidade do vento multiplica a potência disponível por oito, porque a potência varia com o cubo da velocidade.",
+    "O limite de Betz demonstra que nenhuma turbina eólica pode extrair mais de 59,3% da energia cinética do vento que a atravessa.",
+    "Um atuador pneumático de 50 mm de diâmetro alimentado a 6 bar produz cerca de 1 180 N de força — aproximadamente o peso de 120 kg.",
+    "O ESP32 integra dois núcleos Xtensa LX6, Wi-Fi, Bluetooth e um coprocessador ULP que consome microamperes enquanto o resto do chip dorme.",
+    "O efeito pelicular faz com que, a 1 GHz, a corrente num condutor de cobre circule praticamente apenas nos 2 µm mais exteriores.",
+    "Um motor de indução trifásico arranca com uma corrente 5 a 8 vezes superior à nominal — é isso que justifica arrancadores estrela-triângulo e variadores de frequência.",
+    "A EDP opera centrais hidroelétricas em Portugal cujos grupos conseguem passar de zero à potência nominal em poucos minutos, o que as torna essenciais à regulação da rede.",
+    "O protocolo CAN bus, criado pela Bosch em 1986, usa dois fios entrançados e deteta colisões por arbitragem bit a bit — por isso está em praticamente todos os automóveis.",
+    "Uma bateria de iões de lítio de um veículo elétrico opera tipicamente entre 350 e 800 V; a migração para 800 V permite carregar à mesma potência com metade da corrente e menos perdas.",
+    "A liga de alumínio 7075, usada em estruturas aeronáuticas, atinge resistências comparáveis a alguns aços com cerca de um terço da densidade.",
+    "Um sensor Hall não precisa de contacto mecânico, o que lhe dá uma vida útil praticamente ilimitada — é a razão pela qual substituiu os contactos de platinado na ignição automóvel.",
+    "A latência de um acesso à memória DRAM ronda os 60 a 100 ns; nesse tempo um processador a 3 GHz poderia executar mais de 200 instruções, e é por isso que existem caches.",
+    "O CERN desenvolveu a World Wide Web em 1989 como ferramenta interna para partilhar documentação científica entre físicos.",
+    "Uma ponte de Wheatstone com extensómetros consegue detetar deformações relativas da ordem de 10⁻⁶, ou seja um micrómetro por metro.",
+    "A Siemens, a ABB e a Schneider Electric dominam o mercado mundial de automação industrial, mas o protocolo que as faz comunicar entre si, o OPC UA, é um padrão aberto.",
+    "O algoritmo de ordenação quicksort tem complexidade média O(n log n) mas pior caso O(n²) — é por isso que implementações reais recorrem a estratégias híbridas como o Timsort.",
+    "O aço inoxidável não é imune à corrosão: resiste porque forma uma camada passiva de óxido de crómio com poucos nanómetros de espessura, que se regenera na presença de oxigénio."
+  ]
+}

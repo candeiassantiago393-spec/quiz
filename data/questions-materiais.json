@@ -1,0 +1,713 @@
+{
+  "pack": "materiais",
+  "title": "Materiais & Nanotecnologia",
+  "version": 1,
+  "questions": [
+    {
+      "id": "materiais-grafeno-001",
+      "level": 1,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Grafeno",
+      "mode": "teorico",
+      "profiles": ["eletrotecnia", "mecanica"],
+      "question": "Uma folha monoatómica de grafeno, organizada na rede hexagonal representada, é praticamente transparente à luz visível apesar de ser excelente condutora elétrica.",
+      "answer": true,
+      "explanation": "Cada camada de grafeno tem apenas um átomo de espessura e absorve cerca de 2,3% da luz visível, transmitindo 97,7% apesar da elevada mobilidade dos seus eletrões π deslocalizados. Esta combinação invulgar de transparência ótica e condução elétrica despertou interesse para elétrodos transparentes flexíveis. A condução ocorre ao longo do plano das ligações covalentes sp², enquanto a espessura atómica limita a interação com os fotões incidentes.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Rede hexagonal plana do grafeno com átomos de carbono nos vértices e comprimento de ligação de 0,142 nm indicado",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M98 62 L119 50 L140 62 L140 86 L119 98 L98 86 Z\"/><path d=\"M140 62 L161 50 L182 62 L182 86 L161 98 L140 86\"/><path d=\"M182 62 L203 50 L224 62 L224 86 L203 98 L182 86\"/><path d=\"M119 98 L119 122 L140 134 L161 122 L161 98\"/><path d=\"M161 122 L182 134 L203 122 L203 98\"/><path d=\"M77 98 L98 86 M77 98 L77 122 L98 134 L119 122\"/><path d=\"M224 86 L245 98 L245 122 L224 134 L203 122\"/></g><g fill=\"var(--sv-accent,#4cc9f0)\" stroke=\"none\"><circle cx=\"98\" cy=\"62\" r=\"3.5\"/><circle cx=\"119\" cy=\"50\" r=\"3.5\"/><circle cx=\"140\" cy=\"62\" r=\"3.5\"/><circle cx=\"161\" cy=\"50\" r=\"3.5\"/><circle cx=\"182\" cy=\"62\" r=\"3.5\"/><circle cx=\"203\" cy=\"50\" r=\"3.5\"/><circle cx=\"224\" cy=\"62\" r=\"3.5\"/><circle cx=\"98\" cy=\"86\" r=\"3.5\"/><circle cx=\"140\" cy=\"86\" r=\"3.5\"/><circle cx=\"182\" cy=\"86\" r=\"3.5\"/><circle cx=\"224\" cy=\"86\" r=\"3.5\"/><circle cx=\"119\" cy=\"98\" r=\"3.5\"/><circle cx=\"161\" cy=\"98\" r=\"3.5\"/><circle cx=\"203\" cy=\"98\" r=\"3.5\"/><circle cx=\"119\" cy=\"122\" r=\"3.5\"/><circle cx=\"161\" cy=\"122\" r=\"3.5\"/><circle cx=\"203\" cy=\"122\" r=\"3.5\"/><circle cx=\"140\" cy=\"134\" r=\"3.5\"/><circle cx=\"182\" cy=\"134\" r=\"3.5\"/></g><path d=\"M119 42 L140 54\" fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-dasharray=\"3 3\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"160\" y=\"28\" text-anchor=\"middle\">Rede hexagonal de carbono (sp²)</text><text x=\"160\" y=\"166\" text-anchor=\"middle\">Ligação C-C = 0,142 nm</text></g></svg>"
+      },
+      "tags": ["grafeno", "nanomateriais", "transparência", "sp2"]
+    },
+    {
+      "id": "materiais-inox-passiva-002",
+      "level": 1,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Aços inoxidáveis",
+      "mode": "pratico",
+      "profiles": ["mecanica", "biomedica"],
+      "question": "Qual é o principal mecanismo que protege um aço inoxidável contra a ferrugem em ambientes oxidantes?",
+      "options": [
+        "Uma pintura industrial aplicada após a laminagem",
+        "A ausência total de ferro na composição da liga",
+        "Uma camada passiva finíssima e autorregenerável de óxido de crómio",
+        "Um revestimento espesso de zinco fundido à superfície"
+      ],
+      "answer": 2,
+      "explanation": "O aço inoxidável contém ferro como elemento maioritário e pelo menos cerca de 10,5% de crómio em solução sólida. Em contacto com o oxigénio, o crómio forma espontaneamente uma película aderente de Cr2O3 com apenas alguns nanómetros de espessura que bloqueia a oxidação do ferro subjacente e se regenera se for riscada. Um revestimento de zinco corresponde ao aço galvanizado, não ao inoxidável, e nenhuma pintura está envolvida na resistência intrínseca da liga.",
+      "tags": ["aço inoxidável", "camada passiva", "crómio", "corrosão"]
+    },
+    {
+      "id": "materiais-composito-matriz-003",
+      "level": 1,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Materiais compósitos",
+      "mode": "teorico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "Num compósito estrutural de fibra de carbono com matriz epóxi, é a resina epóxi que suporta a maior parte da carga de tração ao longo das fibras.",
+      "answer": false,
+      "explanation": "Num compósito reforçado com fibras contínuas, o papel principal de suportar a carga de tração e garantir a rigidez pertence às fibras, cujo módulo de elasticidade é dezenas de vezes superior ao da resina. A matriz polimérica tem funções complementares essenciais: mantém as fibras alinhadas, protege-as do ambiente e de abrasão e transfere os esforços por corte entre fibras vizinhas. Se a matriz tivesse de suportar a tração principal, o material comportar-se-ia pouco melhor do que um polímero não reforçado.",
+      "tags": ["compósitos", "fibra de carbono", "matriz", "epóxi"]
+    },
+    {
+      "id": "materiais-carbono-aco-004",
+      "level": 2,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Aços ao carbono",
+      "mode": "teorico",
+      "profiles": ["mecanica"],
+      "question": "Ao aumentar o teor de carbono num aço ao carbono recozido de 0,15% C para 0,75% C, qual é a tendência geral das suas propriedades?",
+      "options": [
+        "Aumentam a ductilidade e a facilidade de soldadura",
+        "Aumentam a dureza e a resistência, mas diminuem a ductilidade e a soldabilidade",
+        "Diminui a dureza porque o carbono amolece a rede de ferro",
+        "Mantêm-se iguais, alterando-se apenas a densidade do aço"
+      ],
+      "answer": 1,
+      "explanation": "O aumento do teor de carbono incrementa a fração de cementite (Fe3C), um carboneto muito duro e frágil presente na perlite, elevando a resistência à tração e a dureza do aço. Em contrapartida, a capacidade de deformação plástica antes da rotura diminui e o risco de formação de martensite frágil na zona termicamente afetada torna a soldadura mais exigente. A densidade do aço praticamente não varia neste intervalo de composições, mantendo-se perto de 7,85 g/cm³.",
+      "tags": ["aços ao carbono", "cementite", "ductilidade", "soldabilidade"]
+    },
+    {
+      "id": "materiais-curva-tensao-005",
+      "level": 2,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Ensaio de tração",
+      "mode": "teorico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "Na curva tensão-deformação típica de um aço dúctil representada, o declive da Região I corresponde a que propriedade mecânica?",
+      "options": [
+        "Módulo de elasticidade (módulo de Young)",
+        "Tensão de rotura à tração",
+        "Tenacidade ao impacto",
+        "Dureza superficial"
+      ],
+      "answer": 0,
+      "explanation": "Na Região I o material comporta-se em regime elástico linear, obedecendo à lei de Hooke (σ = E · ε), pelo que o declive dσ/dε é exatamente o módulo de Young E, que mede a rigidez intrínseca do material. A tensão de rotura à tração (σu) corresponde ao ponto máximo da curva, já muito dentro do domínio plástico. A tenacidade relaciona-se com a área total sob a curva (ou com a energia absorvida no ensaio Charpy) e a dureza mede a resistência à penetração localizada.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Curva tensão-deformação de um aço dúctil mostrando a Região I linear inicial destacada, seguida de escoamento, pico de tensão máxima e ponto de rotura",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M44 156 H298\"/><path d=\"M44 24 V156\"/><path d=\"M92 66 V156\" stroke-dasharray=\"4 4\"/><path d=\"M44 42 H208\" stroke-dasharray=\"4 4\"/></g><path d=\"M44 156 L92 66\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M92 66 C104 66, 112 72, 126 68 C154 60, 178 42, 208 42 C240 42, 264 56, 282 74\" fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\"/><g stroke=\"var(--sv-warn,#f4a261)\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M277 69 L287 79\"/><path d=\"M287 69 L277 79\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"36\" y=\"32\" text-anchor=\"end\">σ</text><text x=\"296\" y=\"174\" text-anchor=\"end\">ε</text><text x=\"68\" y=\"138\" fill=\"var(--sv-accent,#4cc9f0)\" text-anchor=\"middle\">Região I</text><text x=\"208\" y=\"34\" text-anchor=\"middle\">σu</text><text x=\"282\" y=\"96\" text-anchor=\"middle\">rotura</text></g></svg>"
+      },
+      "tags": ["tração", "módulo de young", "lei de hooke", "rigidez"]
+    },
+    {
+      "id": "materiais-anodizacao-006",
+      "level": 2,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Proteção superficial",
+      "mode": "pratico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "A anodização de peças de alumínio consiste num processo eletroquímico que espessa de forma controlada a camada natural de óxido de alumínio à superfície.",
+      "answer": true,
+      "explanation": "Na anodização, a peça de alumínio funciona como ânodo num banho eletrolítico ácido (tipicamente ácido sulfúrico), convertendo a superfície metálica numa camada aderente e porosa de Al2O3 com espessura entre alguns micrómetros e mais de 50 µm na anodização dura. Os poros podem ser tingidos e são depois fechados numa etapa de selagem a quente, melhorando drasticamente a resistência à corrosão e ao desgaste. Ao contrário de uma pintura ou galvanização, a camada cresce a partir do próprio substrato, pelo que não descasca facilmente.",
+      "tags": ["anodização", "alumínio", "óxido", "proteção"]
+    },
+    {
+      "id": "materiais-redes-cfc-ccc-007",
+      "level": 3,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Estruturas cristalinas",
+      "mode": "teorico",
+      "profiles": ["mecanica"],
+      "question": "Observando as duas células unitárias cúbicas representadas, quantos átomos pertencem efetivamente a uma única célula CFC?",
+      "options": ["14 átomos", "6 átomos", "2 átomos", "4 átomos"],
+      "answer": 3,
+      "explanation": "Na rede cúbica de faces centradas (CFC), cada um dos 8 átomos nos vértices é partilhado por 8 células adjacentes (8 × 1/8 = 1) e cada um dos 6 átomos nos centros das faces é partilhado por 2 células (6 × 1/2 = 3), perfazendo exatamente 4 átomos por célula. O distrator 14 resulta de contar todos os centros visíveis sem aplicar os fatores de partilha, e 2 átomos corresponde à célula cúbica de corpo centrado (CCC), onde há 8 × 1/8 + 1 = 2. Esta maior compacidade da rede CFC (fator de empacotamento 0,74 face a 0,68 na CCC) influencia diretamente a ductilidade de metais como o alumínio, o cobre e a austenite.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Comparação em perspetiva de duas células cristalinas cúbicas: CCC à esquerda com um átomo no centro do cubo, e CFC à direita com seis átomos nos centros das faces",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-dasharray=\"4 4\"><path d=\"M58 42 V114 H130 M58 114 L34 136\"/><path d=\"M212 42 V114 H284 M212 114 L188 136\"/></g><g fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"1.75\" stroke-linejoin=\"round\"><path d=\"M34 64 H106 V136 H34 Z M34 64 L58 42 H130 V114 L106 136 M106 64 L130 42\"/><path d=\"M188 64 H260 V136 H188 Z M188 64 L212 42 H284 V114 L260 136 M260 64 L284 42\"/></g><g fill=\"var(--sv-line,#e8eef5)\" stroke=\"none\"><circle cx=\"34\" cy=\"64\" r=\"4\"/><circle cx=\"106\" cy=\"64\" r=\"4\"/><circle cx=\"34\" cy=\"136\" r=\"4\"/><circle cx=\"106\" cy=\"136\" r=\"4\"/><circle cx=\"58\" cy=\"42\" r=\"3.5\"/><circle cx=\"130\" cy=\"42\" r=\"4\"/><circle cx=\"58\" cy=\"114\" r=\"3.5\"/><circle cx=\"130\" cy=\"114\" r=\"4\"/><circle cx=\"188\" cy=\"64\" r=\"4\"/><circle cx=\"260\" cy=\"64\" r=\"4\"/><circle cx=\"188\" cy=\"136\" r=\"4\"/><circle cx=\"260\" cy=\"136\" r=\"4\"/><circle cx=\"212\" cy=\"42\" r=\"3.5\"/><circle cx=\"284\" cy=\"42\" r=\"4\"/><circle cx=\"212\" cy=\"114\" r=\"3.5\"/><circle cx=\"284\" cy=\"114\" r=\"4\"/></g><g fill=\"var(--sv-accent,#4cc9f0)\" stroke=\"none\"><circle cx=\"82\" cy=\"89\" r=\"5.5\"/><circle cx=\"224\" cy=\"100\" r=\"4.5\"/><circle cx=\"248\" cy=\"78\" r=\"4\"/><circle cx=\"236\" cy=\"53\" r=\"4.5\"/><circle cx=\"236\" cy=\"125\" r=\"4.5\"/><circle cx=\"200\" cy=\"89\" r=\"4.5\"/><circle cx=\"272\" cy=\"89\" r=\"4.5\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"13\"><text x=\"82\" y=\"166\" text-anchor=\"middle\">CCC</text><text x=\"236\" y=\"166\" text-anchor=\"middle\">CFC</text></g></svg>"
+      },
+      "tags": ["cristalografia", "cfc", "ccc", "célula unitária"]
+    },
+    {
+      "id": "materiais-tempera-revenido-008",
+      "level": 3,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Tratamentos térmicos",
+      "mode": "pratico",
+      "profiles": ["mecanica"],
+      "question": "Após a têmpera de um aço de médio carbono, o revenido tem como objetivo aumentar ainda mais a dureza da martensite obtida.",
+      "answer": false,
+      "explanation": "A martensite recém-temperada é extremamente dura, mas também muito frágil e carregada de tensões internas, o que a torna inutilizável na maioria dos componentes estruturais. O revenido consiste em reaquecer a peça abaixo da temperatura crítica A1 (tipicamente entre 180 °C e 600 °C) para precipitar carbonetos finos, aliviar tensões e aumentar significativamente a tenacidade, aceitando uma redução controlada da dureza. Já o recozimento e a normalização aquecem o aço acima da zona austenítica para amaciar ou refinar o grão antes da maquinação, não sendo tratamentos de acabamento pós-têmpera.",
+      "tags": ["têmpera", "revenido", "martensite", "tenacidade"]
+    },
+    {
+      "id": "materiais-fibra-vidro-carbono-009",
+      "level": 3,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Fibras de reforço",
+      "mode": "pratico",
+      "profiles": ["mecanica", "aeroespacial", "eletrotecnia"],
+      "question": "Num projeto estrutural que compara compósitos de fibra de carbono com compósitos de fibra de vidro, qual afirmação descreve corretamente o compromisso entre ambos?",
+      "options": [
+        "A fibra de carbono é mais barata e excelente isolante elétrico",
+        "A fibra de carbono tem maior rigidez específica, mas custa mais e conduz corrente",
+        "A fibra de vidro tem módulo de elasticidade muito superior ao da fibra de carbono",
+        "A fibra de vidro não pode ser combinada com resinas epóxi nem poliéster"
+      ],
+      "answer": 1,
+      "explanation": "As fibras de carbono comuns atingem módulos de Young de 230 a 400 GPa com densidade em torno de 1,8 g/cm³, face a cerca de 70 GPa e 2,5 g/cm³ na fibra de vidro E, garantindo rigidez específica muito superior. Em contrapartida, a fibra de carbono custa substancialmente mais, tem menor deformação à rotura e conduz eletricidade, podendo provocar corrosão galvânica em contacto com ligas de alumínio. A fibra de vidro continua dominante em pás eólicas, cascos náuticos e placas de circuito impresso (FR-4) precisamente pelo custo, isolamento elétrico e compatibilidade com resinas epóxi e poliéster.",
+      "tags": ["fibra de carbono", "fibra de vidro", "rigidez específica", "compósitos"]
+    },
+    {
+      "id": "materiais-galvanica-catodica-010",
+      "level": 3,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Proteção catódica",
+      "mode": "pratico",
+      "profiles": ["mecanica", "eletrotecnia"],
+      "question": "Fixar blocos de zinco eletricamente ligados ao casco de aço de um navio reduz a corrosão do aço porque o zinco tem potencial mais anódico e corrói-se preferencialmente.",
+      "answer": true,
+      "explanation": "Na água do mar, o zinco possui um potencial eletroquímico mais negativo do que o aço, pelo que ao ser ligado eletricamente ao casco assume o papel de ânodo sacrificial e fornece eletrões que mantêm o aço em regime catódico. O mesmo princípio fundamenta a galvanização a quente de estruturas de aço: mesmo que o revestimento de zinco sofra um risco expondo o aço, o zinco adjacente continua a protegê-lo catodicamente. Os blocos sacrificiais (de zinco, alumínio ou magnésio consoante o eletrólito) são dimensionados para serem substituídos periodicamente em manutenção.",
+      "tags": ["proteção catódica", "ânodo sacrificial", "zinco", "galvanização"]
+    },
+    {
+      "id": "materiais-hooke-young-011",
+      "level": 4,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Elasticidade linear",
+      "mode": "teorico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "Um tirante de aço de alta resistência (E = 210 GPa), com 2,0 m de comprimento e 100 mm² de secção, suporta 42 kN em regime elástico. Qual é o seu alongamento?",
+      "options": ["0,4 mm", "2,0 mm", "4,0 mm", "8,4 mm"],
+      "answer": 2,
+      "explanation": "A tensão axial é σ = F / A = 42 000 N / (100 × 10⁻⁶ m²) = 420 MPa. Pela lei de Hooke, a deformação elástica é ε = σ / E = 420 MPa / 210 000 MPa = 0,002 (0,2%), logo o alongamento vale ΔL = ε · L = 0,002 × 2 000 mm = 4,0 mm. O valor 2,0 mm surge de esquecer o comprimento de 2 m na multiplicação final, enquanto 0,4 mm resulta de um erro de uma ordem de grandeza na conversão de mm² para m².",
+      "tags": ["lei de hooke", "alongamento", "tensão", "cálculo"]
+    },
+    {
+      "id": "materiais-eutetoide-fec-012",
+      "level": 4,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Diagrama ferro-carbono",
+      "mode": "teorico",
+      "profiles": ["mecanica"],
+      "question": "Num aço com composição eutetóide (0,77% C) arrefecido lentamente através da temperatura de 727 °C, que transformação de fase ocorre?",
+      "options": [
+        "A austenite transforma-se em perlite (lamelas alternadas de ferrite e cementite)",
+        "O aço líquido solidifica diretamente em martensite",
+        "A ferrite dissolve toda a cementite formando grafite pura",
+        "A austenite transforma-se integralmente em cementite maciça"
+      ],
+      "answer": 0,
+      "explanation": "A reação eutetóide no sistema Fe-Fe3C ocorre a 727 °C e 0,77% C em massa: a solução sólida austenítica (γ, rede CFC) decompõe-se por difusão em perlite, uma microestrutura lamelar de ferrite (α, quase pura em ferro, até 0,022% C) e cementite (Fe3C, 6,67% C). A martensite nunca resulta de solidificação nem de arrefecimento lento, exigindo arrefecimento rápido que impeça a difusão do carbono. A formação de grafite é típica dos ferros fundidos com teor elevado de carbono e silício, não de um aço ao carbono eutetóide.",
+      "tags": ["diagrama fe-c", "eutetóide", "perlite", "austenite"]
+    },
+    {
+      "id": "materiais-celula-galvanica-013",
+      "level": 4,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Corrosão galvânica",
+      "mode": "pratico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "No par galvânico representado, imerso em água salgada, qual metal se corrói aceleradamente e que relação de áreas agrava mais esse ataque?",
+      "options": [
+        "O aço inoxidável, sobretudo quando tem área muito menor que o alumínio",
+        "O alumínio, sobretudo quando tem área muito maior que o aço inoxidável",
+        "Ambos corroem à mesma taxa, independentemente das áreas relativas",
+        "O alumínio, sobretudo quando tem área pequena face a um cátodo grande de inox"
+      ],
+      "answer": 3,
+      "explanation": "Na série galvânica em água do mar, o alumínio é significativamente menos nobre do que o aço inoxidável passivado, atuando como ânodo enquanto o aço inoxidável funciona como cátodo onde ocorre a redução de oxigénio. Quando uma grande área catódica alimenta uma área anódica pequena (por exemplo, um rebite de alumínio numa chapa de aço inox), toda a corrente galvânica concentra-se no pequeno ânodo, multiplicando a densidade de corrente de corrosão e perfurando-o rapidamente. O caso inverso (parafuso de inox numa grande chapa de alumínio) distribui a corrente anódica por uma área vasta e é muito menos severo.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Duas chapas metálicas, alumínio à esquerda e aço inoxidável à direita, ligadas eletricamente no topo e parcialmente imersas num banho com eletrólito de NaCl",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><rect x=\"48\" y=\"92\" width=\"224\" height=\"68\" fill=\"var(--sv-fill,#172230)\" stroke=\"none\"/><g fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M48 74 V160 H272 V74\"/><rect x=\"84\" y=\"52\" width=\"34\" height=\"90\" rx=\"3\" fill=\"var(--sv-fill,#172230)\"/><rect x=\"202\" y=\"52\" width=\"34\" height=\"90\" rx=\"3\" fill=\"var(--sv-fill,#172230)\"/></g><path d=\"M48 92 H272\" fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-dasharray=\"5 4\"/><path d=\"M101 52 V32 H219 V52\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"160\" y=\"24\" text-anchor=\"middle\" fill=\"var(--sv-accent,#4cc9f0)\">Contacto elétrico</text><text x=\"101\" y=\"176\" text-anchor=\"middle\">Alumínio</text><text x=\"219\" y=\"176\" text-anchor=\"middle\">Aço inox</text><text x=\"160\" y=\"130\" text-anchor=\"middle\">Eletrólito (NaCl)</text></g></svg>"
+      },
+      "tags": ["corrosão galvânica", "série eletroquímica", "razão de áreas", "alumínio"]
+    },
+    {
+      "id": "materiais-nanoparticulas-fusao-014",
+      "level": 4,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Efeito de superfície",
+      "mode": "teorico",
+      "profiles": ["mecanica", "biomedica", "eletrotecnia"],
+      "question": "Nanopartículas metálicas com diâmetro inferior a 10 nm apresentam uma temperatura de fusão sensivelmente menor do que o mesmo metal em volume maciço.",
+      "answer": true,
+      "explanation": "A razão área superficial sobre volume de uma esfera varia com 6/d, crescendo drasticamente na escala nanométrica. Abaixo de 10 nm, uma fração expressiva dos átomos situa-se na superfície com menos vizinhos coordenados e maior energia livre, o que facilita a destabilização da rede cristalina a temperaturas bem inferiores à fusão maciça (efeito Gibbs-Thomson). No ouro, por exemplo, a fusão desce de 1 064 °C no metal maciço para menos de 500 °C em partículas de cerca de 3 nm, fenómeno explorado em tintas condutoras sinterizáveis a baixa temperatura sobre substratos poliméricos.",
+      "tags": ["nanopartículas", "área superficial", "ponto de fusão", "gibbs-thomson"]
+    },
+    {
+      "id": "materiais-wohler-fadiga-015",
+      "level": 5,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Fadiga mecânica",
+      "mode": "teorico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "No diagrama de Wöhler (S-N) representado em escala semilogarítmica, qual interpretação distingue corretamente o comportamento da Curva A e da Curva B?",
+      "options": [
+        "A Curva B tem vida infinita garantida para qualquer tensão abaixo de 10⁶ ciclos",
+        "A Curva A tem limite de fadiga (aço); a B cai sem patamar (liga de alumínio)",
+        "A Curva A representa tração estática e a Curva B representa fluência térmica",
+        "Abaixo de 10⁴ ciclos não há fadiga porque as tensões são sempre elásticas"
+      ],
+      "answer": 1,
+      "explanation": "Muitos aços ferríticos apresentam um patamar horizontal (limite de fadiga ou de resistência à fadiga) em torno de 10⁶ a 10⁷ ciclos, abaixo do qual o componente suporta teoricamente um número indefinido de ciclos sem fissurar, em parte devido ao bloqueio de deslocações por átomos intersticiais. Pelo contrário, as ligas de alumínio (rede CFC) não possuem limite de fadiga verdadeiro: a curva S-N continua a descer, pelo que o projeto aeronáutico especifica sempre uma vida finita (por exemplo, a 10⁷ ou 5×10⁸ ciclos) e inspeções periódicas. Acima de tensões próximas do limite elástico (menos de 10⁴ ciclos) ocorre fadiga oligocíclica com plasticidade macroscópica, pelo que a quarta opção é falsa.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Diagrama de Wöhler S-N com amplitude de tensão nas ordenadas e número de ciclos em escala logarítmica nas abcissas: Curva A estabiliza num patamar horizontal e Curva B decresce continuamente",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M46 22 V142 H296\"/><path d=\"M104 138 V146 M192 138 V146 M280 138 V146\"/><path d=\"M46 96 H192\" stroke-dasharray=\"4 4\"/></g><path d=\"M58 38 C104 56, 148 88, 192 96 H288\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M58 54 C122 76, 200 106, 288 132\" fill=\"none\" stroke=\"var(--sv-warn,#f4a261)\" stroke-width=\"2\" stroke-linecap=\"round\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"38\" y=\"30\" text-anchor=\"end\">σa</text><text x=\"104\" y=\"160\" text-anchor=\"middle\">10⁴</text><text x=\"192\" y=\"160\" text-anchor=\"middle\">10⁶</text><text x=\"280\" y=\"160\" text-anchor=\"middle\">10⁸</text><text x=\"170\" y=\"176\" text-anchor=\"middle\">Ciclos N (log)</text><text x=\"246\" y=\"86\" fill=\"var(--sv-accent,#4cc9f0)\">Curva A</text><text x=\"236\" y=\"138\" fill=\"var(--sv-warn,#f4a261)\">Curva B</text></g></svg>"
+      },
+      "tags": ["fadiga", "curva de wöhler", "limite de fadiga", "alumínio", "aço"]
+    },
+    {
+      "id": "materiais-laminado-orientacao-016",
+      "level": 5,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Laminação e anisotropia",
+      "mode": "pratico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "Por que razão se empilham camadas a 0°, +45°, −45° e 90° de forma simétrica em torno do plano médio num laminado de fibra de carbono?",
+      "options": [
+        "Para impedir a cura térmica da resina epóxi na direção da espessura",
+        "Para eliminar completamente a diferença de propriedades entre o plano e a espessura",
+        "Para resistir a cargas multiaxiais (tração, corte) e evitar empeno após a cura",
+        "Porque as máquinas de laminação não conseguem colocar duas camadas paralelas seguidas"
+      ],
+      "answer": 2,
+      "explanation": "Uma lâmina unidirecional é fortemente anisotrópica: excelente ao longo das fibras (0°), mas fraca transversalmente (90°) e ao corte no plano. Combinar camadas a 0° e 90° absorve esforços normais em duas direções, enquanto as camadas a ±45° conferem rigidez e resistência ao corte e à torção; a simetria em relação ao plano médio anula o acoplamento tração-flexão e impede que o painel empene ao arrefecer desde a temperatura de cura. Mesmo um laminado quasi-isotrópico no plano continua a ser fraco na direção da espessura, onde não há fibras a atravessar as camadas.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Vista explodida de quatro camadas de um laminado compósito empilhadas com fibras orientadas a 0 graus, +45 graus, -45 graus e 90 graus",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"1.75\" stroke-linejoin=\"round\"><path d=\"M68 164 H196 L232 144 H104 Z\"/><path d=\"M68 128 H196 L232 108 H104 Z\"/><path d=\"M68 92 H196 L232 72 H104 Z\"/><path d=\"M68 56 H196 L232 36 H104 Z\"/></g><g fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M86 50 H198 M96 44 H208 M106 39 H218\"/><path d=\"M98 90 L146 74 M130 90 L178 74 M162 90 L210 74\"/><path d=\"M114 110 L146 126 M146 110 L178 126 M178 110 L210 126\"/><path d=\"M102 162 L134 146 M134 162 L166 146 M166 162 L198 146\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"244\" y=\"50\">0°</text><text x=\"244\" y=\"86\">+45°</text><text x=\"244\" y=\"122\">−45°</text><text x=\"244\" y=\"158\">90°</text></g></svg>"
+      },
+      "tags": ["compósitos", "laminado", "anisotropia", "orientação de fibras"]
+    },
+    {
+      "id": "materiais-end-penetrantes-017",
+      "level": 5,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Ensaios não destrutivos",
+      "mode": "pratico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "O ensaio não destrutivo por líquidos penetrantes permite detetar porosidades e fissuras internas completamente fechadas no interior de uma soldadura metálica.",
+      "answer": false,
+      "explanation": "O ensaio por líquidos penetrantes baseia-se na ação capilar: o líquido colorido ou fluorescente tem de entrar fisicamente na descontinuidade e ser depois puxado de volta pelo revelador, pelo que apenas deteta defeitos abertos à superfície. Para inspecionar defeitos volumétricos ou planos no interior de soldaduras e fundidos recorre-se a ultrassons (reflexão de ondas acústicas nas interfaces internas) ou a radiografia industrial (atenuação diferencial de raios X ou gama). Os líquidos penetrantes destacam-se, contudo, pela simplicidade, baixo custo e aplicabilidade a materiais não ferromagnéticos como alumínio, titânio e cerâmicos.",
+      "tags": ["end", "líquidos penetrantes", "ultrassons", "radiografia"]
+    },
+    {
+      "id": "materiais-aluminio-series-018",
+      "level": 5,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Ligas de alumínio",
+      "mode": "pratico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "Qual destas séries de ligas de alumínio forjado NÃO é endurecível por precipitação (tratamento térmico T6), sendo reforçada sobretudo por solução sólida e encruamento?",
+      "options": [
+        "Série 5xxx (Al-Mg, como a 5083)",
+        "Série 2xxx (Al-Cu, como a 2024)",
+        "Série 6xxx (Al-Mg-Si, como a 6061)",
+        "Série 7xxx (Al-Zn-Mg, como a 7075)"
+      ],
+      "answer": 0,
+      "explanation": "As séries 2xxx, 6xxx e 7xxx apresentam solubilidade decrescente dos elementos de liga com a temperatura, permitindo solubilização, têmpera e envelhecimento para formar precipitados coerentes que travam as deslocações (por exemplo, Mg2Si na 6061-T6 ou fases MgZn2 na 7075-T6). Já a série 5xxx (Al-Mg) não responde ao endurecimento por precipitação, atingindo resistência por solução sólida de magnésio e deformação a frio (têmperas H), o que lhe confere excelente soldabilidade e resistência à corrosão marinha. Por isso, a 5083 é padrão em construção naval, enquanto a 2024 e a 7075 dominam estruturas aeronáuticas rebitadas.",
+      "tags": ["alumínio", "endurecimento por precipitação", "5083", "7075", "6061"]
+    },
+    {
+      "id": "materiais-silicio-dopagem-019",
+      "level": 5,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Semicondutores e dopagem",
+      "mode": "teorico",
+      "profiles": ["eletrotecnia", "telecom"],
+      "question": "Substituir uma pequena fração de átomos de silício puro por fósforo (grupo 15) produz um semicondutor tipo n porque o quinto eletrão de valência é facilmente libertado para a banda de condução.",
+      "answer": true,
+      "explanation": "O silício tem quatro eletrões de valência e forma quatro ligações covalentes na rede tipo diamante; quando um átomo de fósforo ocupa uma posição substitucional, quatro eletrões completam as ligações e o quinto fica ligado com energia da ordem de 0,045 eV abaixo da banda de condução. À temperatura ambiente (kT ≈ 0,026 eV), praticamente todos estes dadores estão ionizados, elevando a condutividade em várias ordens de grandeza mesmo com concentrações de dopante inferiores a uma parte por milhão. Se o dopante fosse do grupo 13, como o boro, faltaria um eletrão nas ligações e obter-se-ia um semicondutor tipo p com lacunas como portadores maioritários.",
+      "tags": ["silício", "dopagem", "tipo n", "fósforo", "semicondutores"]
+    },
+    {
+      "id": "materiais-grafeno-bandgap-020",
+      "level": 6,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Limitações do grafeno",
+      "mode": "teorico",
+      "profiles": ["eletrotecnia", "telecom"],
+      "question": "Apesar da mobilidade eletrónica muito superior à do silício, por que razão o grafeno monocamada puro não substituiu o silício em transístores lógicos digitais (CMOS)?",
+      "options": [
+        "Porque o grafeno é um isolante perfeito à temperatura ambiente",
+        "Porque o grafeno funde abaixo de 150 °C durante a soldadura",
+        "Porque não pode ser depositado sobre substratos de óxido de silício",
+        "Porque tem hiato energético nulo, impedindo cortar a corrente no estado desligado"
+      ],
+      "answer": 3,
+      "explanation": "No grafeno monocamada, as bandas de valência e de condução tocam-se nos pontos de Dirac, tornando-o um semimetal de hiato energético nulo. Num transístor lógico digital isso impede atingir uma razão Ion/Ioff elevada (necessária da ordem de 10⁴ a 10⁷), gerando fugas estáticas inaceitáveis no estado desligado. Por esse motivo, as aplicações industriais reais do grafeno concentram-se hoje em aditivos condutores para baterias, películas de dissipação térmica, revestimentos barreira e sensores analógicos ou de radiofrequência, e não na substituição direta de processadores CMOS de silício.",
+      "tags": ["grafeno", "bandgap", "cmos", "aplicações industriais"]
+    },
+    {
+      "id": "materiais-dureza-ensaios-021",
+      "level": 6,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Ensaios de dureza",
+      "mode": "pratico",
+      "profiles": ["mecanica"],
+      "question": "Para medir o perfil de dureza ao longo de uma camada nitrurada com apenas 0,25 mm de espessura num aço de ferramentas, qual ensaio é tecnicamente adequado?",
+      "options": [
+        "Dureza Brinell com esfera de 10 mm e carga de 3 000 kgf",
+        "Microdureza Vickers com penetrador de diamante e carga baixa (HV 0,1 a HV 0,5)",
+        "Dureza Rockwell C (150 kgf) diretamente no topo da camada",
+        "Ensaio Charpy com entalhe em V"
+      ],
+      "answer": 1,
+      "explanation": "Para evitar que o substrato mais macio distorça a leitura, a espessura analisada deve ser pelo menos cerca de dez vezes a profundidade da impressão. A microdureza Vickers com cargas de 0,1 a 0,5 kgf produz indentações com diagonais de apenas dezenas de micrómetros, permitindo traçar pontos sucessivos ao longo de uma secção metalográfica da camada de 0,25 mm. Os ensaios Brinell (10 mm / 3 000 kgf) e Rockwell C (150 kgf) geram impressões demasiado profundas que atravessariam ou colapsariam a camada fina, e o ensaio Charpy mede tenacidade ao impacto, não dureza.",
+      "tags": ["dureza", "vickers", "rockwell", "brinell", "nitruração"],
+      "ref": "ISO 6507"
+    },
+    {
+      "id": "materiais-cementacao-perfil-022",
+      "level": 6,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Endurecimento superficial",
+      "mode": "pratico",
+      "profiles": ["mecanica", "automacao"],
+      "question": "O perfil de dureza representado pertence a um dente de engrenagem em aço de baixo carbono após cementação e têmpera. Que combinação funcional se pretende obter com este gradiente?",
+      "options": [
+        "Superfície dúctil para choques e núcleo extremamente duro contra desgaste",
+        "Dureza uniforme de 750 HV em toda a secção para evitar tratamentos adicionais",
+        "Aumento da condutividade elétrica superficial para dissipar cargas estáticas",
+        "Superfície muito dura resistente ao desgaste apoiada num núcleo tenaz"
+      ],
+      "answer": 3,
+      "explanation": "Na cementação difunde-se carbono para a periferia de um aço de baixo carbono (≈ 0,15–0,20% C) a cerca de 900–930 °C, seguindo-se têmpera e revenido a baixa temperatura. A casca enriquecida em carbono (~0,8% C) forma martensite dura (~700–750 HV) com tensões residuais compressivas favoráveis contra desgaste e fadiga de contacto, enquanto o núcleo de baixo carbono permanece tenaz (~300 HV) para suportar impactos na raiz do dente sem fraturar. A profundidade efetiva de cementação define-se normativamente pela distância até ao ponto onde a dureza desce para 550 HV (aqui cerca de 0,8 mm).",
+      "visual": {
+        "kind": "svg",
+        "alt": "Gráfico de dureza Vickers em função da profundidade numa peça cementada: começa em 750 HV à superfície, cruza a linha tracejada dos 550 HV a 0,8 mm e estabiliza num núcleo a 300 HV",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M52 24 V152 H296\"/><path d=\"M52 84 H164 V152\" stroke-dasharray=\"4 4\"/></g><path d=\"M52 40 C98 42, 134 58, 164 84 C196 112, 226 132, 288 134\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"164\" cy=\"84\" r=\"3.5\" fill=\"var(--sv-warn,#f4a261)\" stroke=\"none\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"46\" y=\"28\" text-anchor=\"end\">HV</text><text x=\"46\" y=\"44\" text-anchor=\"end\">750</text><text x=\"46\" y=\"88\" text-anchor=\"end\">550</text><text x=\"46\" y=\"138\" text-anchor=\"end\">300</text><text x=\"52\" y=\"168\" text-anchor=\"middle\">0</text><text x=\"164\" y=\"168\" text-anchor=\"middle\">0,8 mm</text><text x=\"276\" y=\"168\" text-anchor=\"end\">Profundidade</text><text x=\"112\" y=\"34\" fill=\"var(--sv-accent,#4cc9f0)\">Superfície</text><text x=\"248\" y=\"124\">Núcleo</text></g></svg>"
+      },
+      "tags": ["cementação", "engrenagens", "perfil de dureza", "550 hv"],
+      "ref": "ISO 2639"
+    },
+    {
+      "id": "materiais-frestas-corrosao-023",
+      "level": 6,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Corrosão localizada",
+      "mode": "pratico",
+      "profiles": ["mecanica", "biomedica"],
+      "question": "Na corrosão por frestas de um aço inoxidável imerso em água com cloretos, o interior estagnado e pobre em oxigénio torna-se anódico e acidifica-se progressivamente.",
+      "answer": true,
+      "explanation": "Dentro de uma fresta estreita (sob uma anilha, junta ou depósito), o oxigénio dissolvido é consumido e não se renova por difusão, pelo que a redução catódica de oxigénio se desloca para a superfície exterior bem arejada. No interior da fresta acumulam-se catiões metálicos (Fe²⁺, Cr³⁺) que atraem iões cloreto (Cl⁻) para manter a eletroneutralidade e sofrem hidrólise libertando H⁺, baixando o pH e destruindo a camada passiva. O ataque torna-se autocatalítico e pode perfurar rapidamente aços como o 304 em água salobra, motivo pelo qual se evita o desenho com frestas e se recorre a ligas com molibdénio (316L ou duplex).",
+      "tags": ["corrosão por frestas", "cloretos", "arejamento diferencial", "inox"]
+    },
+    {
+      "id": "materiais-sic-potencia-024",
+      "level": 6,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Semicondutores de potência",
+      "mode": "teorico",
+      "profiles": ["eletrotecnia", "automacao"],
+      "question": "Em comparação com o silício, o carboneto de silício (SiC) possui um hiato energético menor, o que reduz o campo elétrico crítico de rutura nos dispositivos de potência.",
+      "answer": false,
+      "explanation": "O carboneto de silício (polítipo 4H-SiC) é um semicondutor de hiato energético largo, com cerca de 3,26 eV face a 1,12 eV no silício. Esse hiato quase três vezes maior confere-lhe um campo elétrico crítico de rutura cerca de dez vezes superior (~2,8 MV/cm vs ~0,3 MV/cm), permitindo fabricar regiões de deriva muito mais finas e mais dopadas para a mesma tensão de bloqueio, com menor resistência em condução (Rds(on)). Acresce uma condutividade térmica cerca de três vezes superior à do silício, o que explica a adoção acelerada de MOSFETs de SiC em inversores de veículos elétricos e carregadores rápidos.",
+      "tags": ["sic", "bandgap largo", "silício", "eletrónica de potência"]
+    },
+    {
+      "id": "materiais-ttt-martensite-025",
+      "level": 7,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Curvas TTT e têmpera",
+      "mode": "teorico",
+      "profiles": ["mecanica"],
+      "question": "No diagrama TTT simplificado de um aço eutetóide, qual microestrutura se obtém ao seguir a trajetória de arrefecimento A desde o campo austenítico até abaixo de Mf?",
+      "options": [
+        "Martensite, formada por transformação adifusional sem cruzar o nariz perlítico",
+        "Perlite grosseira, porque o arrefecimento rápido favorece a difusão do carbono",
+        "Ferrite pura com grafite nodular",
+        "Austenite integralmente estável à temperatura ambiente"
+      ],
+      "answer": 0,
+      "explanation": "A trajetória A ultrapassa a velocidade crítica de arrefecimento e passa à esquerda do nariz das curvas C, impedindo a nucleação e o crescimento difusional de perlite ou bainite. Ao cruzar Ms (início da martensite) e atingir Mf, a austenite CFC transforma-se quase instantaneamente por cisalhamento coletivo sem difusão em martensite tetragonal de corpo centrado (TCC), supersaturada em carbono. A trajetória B, mais lenta, atravessa o nariz e produz perlite (ou bainite a temperaturas intermédias); já a retenção de 100% de austenite abaixo de Mf é impossível por definição desta fronteira térmica.",
+      "hint": "Observa se a trajetória A interseta ou contorna a região delimitada pelas curvas C antes de chegar a Ms.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Diagrama TTT simplificado com temperatura nas ordenadas e log do tempo nas abcissas, mostrando A1, curvas C com nariz, linhas Ms e Mf, trajetória rápida A à esquerda do nariz e trajetória lenta B que atravessa as curvas C",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M44 22 V156 H298\"/><path d=\"M44 38 H292\" stroke-dasharray=\"4 4\"/><path d=\"M44 124 H292\" stroke-dasharray=\"4 4\"/><path d=\"M44 144 H292\" stroke-dasharray=\"4 4\"/></g><g fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M184 42 C116 58, 116 88, 174 118\"/><path d=\"M236 42 C172 60, 172 90, 224 118\"/></g><path d=\"M54 28 C82 52, 96 92, 104 152\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M54 28 C126 48, 210 78, 266 152\" fill=\"none\" stroke=\"var(--sv-warn,#f4a261)\" stroke-width=\"2\" stroke-linecap=\"round\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"36\" y=\"28\" text-anchor=\"end\">T</text><text x=\"296\" y=\"174\" text-anchor=\"end\">log t</text><text x=\"38\" y=\"42\" text-anchor=\"end\">A1</text><text x=\"38\" y=\"128\" text-anchor=\"end\">Ms</text><text x=\"38\" y=\"148\" text-anchor=\"end\">Mf</text><text x=\"164\" y=\"84\" text-anchor=\"middle\">Nariz</text><text x=\"86\" y=\"108\" fill=\"var(--sv-accent,#4cc9f0)\">A</text><text x=\"246\" y=\"108\" fill=\"var(--sv-warn,#f4a261)\">B</text></g></svg>"
+      },
+      "tags": ["curvas ttt", "martensite", "têmpera", "velocidade crítica"]
+    },
+    {
+      "id": "materiais-charpy-tdf-026",
+      "level": 7,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Transição dúctil-frágil",
+      "mode": "pratico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "Tal como os aços ao carbono ferríticos, os aços inoxidáveis austeníticos apresentam uma transição dúctil-frágil acentuada no ensaio Charpy a baixas temperaturas, inviabilizando o seu uso em tanques criogénicos.",
+      "answer": false,
+      "explanation": "A transição dúctil-frágil (TDF) brusca é característica dos metais de estrutura cúbica de corpo centrado (CCC), como os aços ferríticos, cuja tensão de escoamento sobe fortemente ao arrefecer até ultrapassar a tensão de clivagem, provocando fratura frágil com energia Charpy mínima. Pelo contrário, os aços inoxidáveis austeníticos (como o 304L) e as ligas de alumínio possuem rede cúbica de faces centradas (CFC), com planos compactos de deslizamento fáceis de ativar mesmo a temperaturas criogénicas, mantendo elevada tenacidade até −196 °C ou menos. É precisamente por não sofrerem TDF que os aços austeníticos e o alumínio 5083 são selecionados para depósitos de gás natural liquefeito (−162 °C) e oxigénio líquido.",
+      "hint": "Compara a estrutura cristalina da ferrite (CCC) com a da austenite (CFC) quanto ao movimento de deslocações a frio.",
+      "tags": ["charpy", "transição dúctil-frágil", "criogenia", "cfc", "ccc"]
+    },
+    {
+      "id": "materiais-sensibilizacao-inox-027",
+      "level": 7,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Sensibilização em inoxidáveis",
+      "mode": "pratico",
+      "profiles": ["mecanica"],
+      "question": "Durante a soldadura de um aço inoxidável austenítico AISI 304 normal, a permanência da zona termicamente afetada entre 450 °C e 850 °C pode provocar corrosão intergranular. Qual é a causa metalúrgica?",
+      "options": [
+        "Evaporação do níquel na poça de fusão, deixando a zona porosa",
+        "Precipitação de Cr23C6 nos contornos de grão, empobrecendo o Cr adjacente",
+        "Transformação completa da austenite em martensite de alta dureza",
+        "Formação de uma camada espessa de óxido de crómio que lasca ao arrefecer"
+      ],
+      "answer": 1,
+      "explanation": "Na gama de 450 °C a 850 °C, o carbono difunde rapidamente para os contornos de grão e combina-se com o crómio formando Cr23C6; como o crómio difunde muito mais devagar, cria-se uma faixa contígua empobrecida abaixo dos ~10,5% necessários à passivação. Em serviço corrosivo, esses contornos de grão despassivados sofrem ataque preferencial (sensibilização). A prevenção industrial consiste em usar graus de baixo carbono (304L ou 316L, com ≤ 0,03% C), ligas estabilizadas com titânio ou nióbio (321 ou 347) que capturam o carbono, ou solubilização pós-soldadura seguida de arrefecimento rápido.",
+      "hint": "Pensa em que elemento essencial à passivação fica retido quando o carbono precipita nos contornos de grão.",
+      "tags": ["sensibilização", "aço inoxidável", "corrosão intergranular", "304l", "soldadura"]
+    },
+    {
+      "id": "materiais-autoclave-reciclagem-028",
+      "level": 7,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Cura e reciclabilidade",
+      "mode": "pratico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "Peças aeronáuticas em fibra de carbono com matriz epóxi curada em autoclave podem ser recicladas por simples refusão e remoldagem térmica, à semelhança dos compósitos de matriz termoplástica.",
+      "answer": false,
+      "explanation": "A resina epóxi é um polímero termoendurecível: durante a cura em autoclave (que combina calor e pressão de vários bar para consolidar as camadas e reduzir a porosidade abaixo de 1–2%), formam-se ligações covalentes cruzadas irreversíveis numa rede tridimensional. Se for reaquecida, a matriz decompõe-se termicamente em vez de fundir, pelo que a reciclagem exige processos como pirólise ou solvólise para recuperar fibras curtas de menor valor ou trituração mecânica. Os compósitos de matriz termoplástica (como PEEK ou PPS), pelo contrário, permitem reconformação térmica e soldadura, embora exijam temperaturas e pressões de processamento mais elevadas.",
+      "hint": "Distingue a arquitetura molecular das cadeias poliméricas numa resina termoendurecível face a um termoplástico.",
+      "tags": ["autoclave", "epóxi", "termoendurecível", "reciclabilidade", "compósitos"]
+    },
+    {
+      "id": "materiais-cte-junta-029",
+      "level": 8,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Expansão térmica em eletrónica",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia", "mecanica"],
+      "question": "No empilhamento representado (L = 10 mm), se a pastilha de silício (α = 2,6×10⁻⁶ K⁻¹) e a base de cobre (α = 17,0×10⁻⁶ K⁻¹) aquecerem livremente em ΔT = 100 K, qual é a diferença de dilatação linear entre ambas?",
+      "options": ["1,44 µm", "19,6 µm", "14,4 µm", "144 µm"],
+      "answer": 2,
+      "explanation": "A diferença de dilatação livre é ΔL = (αCu − αSi) · L · ΔT = (17,0 − 2,6)×10⁻⁶ × 10 mm × 100 K = 14,4×10⁻³ mm = 14,4 µm. O distrator 19,6 µm resulta de somar os coeficientes em vez de os subtrair, enquanto 1,44 µm e 144 µm correspondem a erros de fator 10 na conversão de unidades. Na prática, este desajuste de CTE induz fadiga termomecânica por corte na junta de solda, motivo pelo qual módulos de potência interpõem substratos cerâmicos isolantes de alta condutividade térmica e CTE intermédio (como AlN, ≈ 4,5 ppm/K, ou Al2O3) e recorrem a pastas térmicas deformáveis na interface com o dissipador.",
+      "hint": "A tensão na junta nasce da diferença entre os dois coeficientes de expansão multiplicada pelo comprimento e por ΔT.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Corte esquemático de um módulo de potência com pastilha de silício no topo, camada fina de solda ao meio e base de cobre em baixo, comprimento L = 10 mm e variação térmica ΔT = 100 K",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><rect x=\"68\" y=\"40\" width=\"164\" height=\"30\" rx=\"4\" fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\"/><rect x=\"68\" y=\"76\" width=\"164\" height=\"12\" rx=\"2\" fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-warn,#f4a261)\" stroke-width=\"1.75\"/><rect x=\"68\" y=\"94\" width=\"164\" height=\"38\" rx=\"4\" fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\"><path d=\"M68 144 V156 M232 144 V156 M68 150 H232\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"150\" y=\"59\" text-anchor=\"middle\" fill=\"var(--sv-accent,#4cc9f0)\">Si (α = 2,6 ppm/K)</text><text x=\"242\" y=\"86\" fill=\"var(--sv-warn,#f4a261)\">Solda</text><text x=\"150\" y=\"117\" text-anchor=\"middle\">Cu (α = 17,0 ppm/K)</text><text x=\"150\" y=\"170\" text-anchor=\"middle\">L = 10 mm</text><text x=\"242\" y=\"32\">ΔT = 100 K</text></g></svg>"
+      },
+      "tags": ["cte", "expansão térmica", "substratos cerâmicos", "pastas térmicas", "eletrónica"]
+    },
+    {
+      "id": "materiais-creep-homologa-030",
+      "level": 8,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Fluência (creep)",
+      "mode": "teorico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "Uma componente em liga de níquel com temperatura de fusão de 1 350 °C opera continuamente sob carga a 850 °C. Qual é a sua temperatura homóloga aproximada?",
+      "options": ["0,69", "0,63", "0,52", "0,37"],
+      "answer": 0,
+      "explanation": "A temperatura homóloga define-se sempre em temperatura absoluta (Kelvin): Th = T / Tm = (850 + 273) / (1 350 + 273) = 1 123 / 1 623 ≈ 0,69. O erro clássico é dividir diretamente em graus Celsius (850 / 1 350 ≈ 0,63), o que subestima sistematicamente a severidade térmica do serviço. Como a fluência (deformação plástica lenta dependente do tempo, controlada por difusão e escalada de deslocações) se torna relevante nos metais acima de Th ≈ 0,4, operar a Th = 0,69 exige superligas especificamente projetadas para minimizar a taxa de fluência secundária.",
+      "hint": "Os mecanismos difusionais da fluência regem-se pela equação de Arrhenius, que exige escala termodinâmica absoluta.",
+      "tags": ["fluência", "creep", "temperatura homóloga", "alta temperatura"]
+    },
+    {
+      "id": "materiais-cnt-quiralidade-031",
+      "level": 8,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Nanotubos de carbono",
+      "mode": "teorico",
+      "profiles": ["eletrotecnia", "mecanica"],
+      "question": "Um nanotubo de carbono de parede simples (SWCNT) pode comportar-se como condutor metálico ou como semicondutor dependendo exclusivamente do seu vetor quiral (n, m), isto é, da direção de enrolamento da rede de grafeno.",
+      "answer": true,
+      "explanation": "Enrolar uma folha de grafeno num cilindro nanométrico impõe condições de fronteira periódicas circunferenciais que quantizam o vetor de onda dos eletrões em sub-bandas discretas. Quando (n − m) é múltiplo de 3, as sub-bandas intersetam os pontos de Dirac e o nanotubo comporta-se como metálico (incluindo todos os nanotubos armchair com n = m); nos restantes casos abre-se um hiato energético inversamente proporcional ao diâmetro, gerando um semicondutor. Na síntese química convencional obtém-se tipicamente uma mistura (~1/3 metálicos e ~2/3 semicondutores), o que torna a separação por quiralidade um dos grandes entraves ao fabrico em massa de circuitos integrados com SWCNTs.",
+      "hint": "Pensa no efeito da quantização circunferencial sobre os cones de Dirac do grafeno.",
+      "tags": ["nanotubos de carbono", "swcnt", "quiralidade", "semicondutor"]
+    },
+    {
+      "id": "materiais-titanio-maquinacao-032",
+      "level": 8,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Ligas de titânio",
+      "mode": "pratico",
+      "profiles": ["mecanica", "aeroespacial", "biomedica"],
+      "question": "A liga Ti-6Al-4V é difícil de maquinar em grande parte porque a sua baixa condutividade térmica concentra o calor na aresta de corte e a elevada reatividade química acelera o desgaste da ferramenta.",
+      "answer": true,
+      "explanation": "A Ti-6Al-4V (liga bifásica α+β) combina excelente resistência específica, resistência à corrosão e biocompatibilidade, mas possui condutividade térmica muito reduzida (≈ 6,7 W/(m·K), menos de um sexto da de um aço ao carbono), impedindo que a apara e a peça dissipem rapidamente o calor gerado no corte. A temperatura eleva-se drasticamente numa zona muito estreita da aresta da ferramenta, onde o titânio reage quimicamente com o carboneto de tungsténio e adere ao gume; além disso, o seu módulo de Young relativamente baixo (≈ 114 GPa) favorece vibrações e deflexão da peça. Por isso, a maquinação de titânio exige velocidades de corte baixas, arestas muito vivas, fixação rígida e refrigeração abundante a alta pressão.",
+      "hint": "Analisa para onde vai o calor gerado no corte quando a condutividade térmica da peça é muito baixa.",
+      "tags": ["titânio", "ti-6al-4v", "maquinação", "condutividade térmica"]
+    },
+    {
+      "id": "materiais-superliga-monocristal-033",
+      "level": 9,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Superligas de níquel",
+      "mode": "pratico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Por que razão as pás da primeira fase de turbinas a gás aeronáuticas em superligas de níquel são fundidas por solidificação direcional como monocristais?",
+      "options": [
+        "Para baixar o ponto de fusão da liga e facilitar a fundição em areia",
+        "Para eliminar contornos de grão transversais que aceleram a fluência a alta T",
+        "Para impedir a formação da fase precipitada γ' (Ni3Al) no arrefecimento",
+        "Para tornar a pá eletricamente isolante face às correntes induzidas"
+      ],
+      "answer": 1,
+      "explanation": "Sob força centrífuga elevada e temperaturas de gases que excedem 1 400 °C (com arrefecimento interno e revestimento barreira térmica), os contornos de grão transversais à direção da tensão são locais privilegiados de difusão rápida, deslizamento intergranular e nucleação de vazios de fluência. Eliminar todos os contornos de grão numa pá monocristalina (crescendo na orientação cristalográfica <001> de menor módulo elástico, o que também reduz tensões térmicas) permite retirar elementos fortalecedores de contorno como boro e zircónio que baixavam a temperatura de fusão incipiente. Ao contrário do que afirma o terceiro distrator, a resistência destas superligas depende crucialmente de uma elevada fração volumétrica (60–70%) de precipitados cúbicos coerentes γ' (Ni3Al/Ti) na matriz γ.",
+      "hint": "Pensa em qual defeito microestrutural atua como caminho rápido de difusão e iniciação de fissuras em fluência a alta temperatura.",
+      "tags": ["superligas", "níquel", "monocristal", "fluência", "turbina"]
+    },
+    {
+      "id": "materiais-delaminacao-bvid-034",
+      "level": 9,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Danos em compósitos",
+      "mode": "pratico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Num laminado estrutural de fibra de carbono que sofreu um impacto de baixa energia (como a queda de uma ferramenta), a ausência de danos visíveis à superfície garante que a resistência à compressão residual não foi significativamente reduzida.",
+      "answer": false,
+      "explanation": "Os laminados CFRP são particularmente vulneráveis a impactos transversais de baixa energia, que geram delaminações extensas entre camadas no interior do laminado deixando apenas uma mossa quase impercetível à superfície — o chamado dano de impacto pouco visível (BVID). Sob compressão no plano, as subcamadas separadas perdem apoio lateral e sofrem encurvadura local (instabilidade) a cargas que podem cair para metade da resistência intacta do laminado. Por essa razão, a certificação aeronáutica impõe o critério de tolerância ao dano com ensaios de compressão após impacto (CAI) e inspeção por ultrassons em vez de confiar apenas na inspeção visual.",
+      "hint": "Considera o que acontece às camadas interiores sob esforços de corte interlaminar durante um impacto e como essas subcamadas reagem depois à compressão.",
+      "tags": ["delaminação", "bvid", "compósitos", "cfrp", "compressão"]
+    },
+    {
+      "id": "materiais-rayleigh-litografia-035",
+      "level": 9,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Fotolitografia",
+      "mode": "teorico",
+      "profiles": ["eletrotecnia"],
+      "question": "Pelo critério de Rayleigh (CD = k1 · λ / NA), qual é a dimensão crítica mínima aproximada num sistema de fotolitografia EUV representado, com k1 = 0,30?",
+      "options": ["40,9 nm", "4,5 nm", "1,34 nm", "12,3 nm"],
+      "answer": 3,
+      "explanation": "Substituindo os parâmetros do sistema EUV (λ = 13,5 nm, NA = 0,33) e o fator de processo k1 = 0,30 na equação de Rayleigh obtém-se CD = 0,30 × 13,5 / 0,33 = 4,05 / 0,33 ≈ 12,3 nm. O distrator 40,9 nm resulta de omitir k1 (calculando apenas λ/NA), e 1,34 nm advém de multiplicar pela abertura numérica em vez de dividir. O fator k1 tem limite físico teórico de 0,25 para exposição simples; para continuar a reduzir dimensões além desta barreira a indústria desenvolve sistemas High-NA EUV (NA = 0,55) e técnicas de padronização múltipla.",
+      "hint": "Aplica diretamente CD = k1 · λ / NA e verifica se aumentar NA melhora (diminui) ou piora a resolução.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Esquema ótico simplificado de projeção fotolitográfica EUV: fonte de 13,5 nm no topo, máscara com abertura, lente de projeção com abertura numérica NA = 0,33 e feixe convergente sobre o wafer com fotorresiste",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><path d=\"M160 30 V168\" fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-dasharray=\"4 4\"/><g fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M86 54 H136 M184 54 H234\"/><path d=\"M104 102 Q160 80 216 102 Q160 124 104 102 Z\" fill=\"var(--sv-fill,#172230)\"/></g><path d=\"M136 54 L112 102 L156 150 M184 54 L208 102 L164 150\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"1.75\" stroke-linecap=\"round\"/><rect x=\"84\" y=\"150\" width=\"152\" height=\"8\" rx=\"1\" fill=\"var(--sv-warn,#f4a261)\" stroke=\"none\"/><rect x=\"84\" y=\"158\" width=\"152\" height=\"12\" rx=\"2\" fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"1.75\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"160\" y=\"24\" text-anchor=\"middle\" fill=\"var(--sv-accent,#4cc9f0)\">EUV (λ = 13,5 nm)</text><text x=\"244\" y=\"58\">Máscara</text><text x=\"226\" y=\"106\">NA = 0,33</text><text x=\"244\" y=\"164\">Wafer</text></g></svg>"
+      },
+      "tags": ["fotolitografia", "euv", "rayleigh", "semicondutores"]
+    },
+    {
+      "id": "materiais-scc-corrosao-tensao-036",
+      "level": 9,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Corrosão sob tensão",
+      "mode": "pratico",
+      "profiles": ["mecanica", "aeroespacial"],
+      "question": "A corrosão sob tensão (SCC) pode provocar fratura frágil repentina num componente de aço inoxidável austenítico apenas sob tensões residuais de tração abaixo do limite elástico, sem perda de massa apreciável.",
+      "answer": true,
+      "explanation": "A corrosão sob tensão exige a ação simultânea de três fatores: um material suscetível, um ambiente específico (como cloretos a temperatura acima de ~50–60 °C para aços austeníticos 304/316) e tensão de tração sustentada. Mesmo sem carga externa elevada, tensões residuais de soldadura ou conformação a frio bastam para iniciar e propagar fissuras ramificadas finas através da espessura enquanto o resto da superfície permanece brilhante e sem corrosão generalizada. A mitigação passa por aliviar tensões residuais, introduzir tensões compressivas superficiais (shot peening), controlar o teor de cloretos ou migrar para ligas mais resistentes como aços duplex ou ligas de níquel.",
+      "hint": "Recorda os três vértices do triângulo da corrosão sob tensão e o papel das tensões residuais de fabrico.",
+      "tags": ["corrosão sob tensão", "scc", "cloretos", "tensões residuais"]
+    },
+    {
+      "id": "materiais-cvd-esfoliacao-037",
+      "level": 10,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Síntese de grafeno por CVD",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia", "mecanica"],
+      "question": "Na síntese de grafeno de grande área por CVD térmico sobre folha de cobre a ~1 000 °C (esquema), que propriedade físico-química torna o crescimento praticamente autolimitado a uma monocamada?",
+      "options": [
+        "O cobre funde a 950 °C e expele o grafeno à superfície por densidade",
+        "O metano só se decompõe em atmosfera de oxigénio puro dentro do tubo",
+        "Baixíssima solubilidade do C no Cu; a catálise cessa após cobrir a superfície",
+        "O hidrogénio impede fisicamente a ligação covalente entre átomos de carbono"
+      ],
+      "answer": 2,
+      "explanation": "A cerca de 1 000 °C (abaixo do ponto de fusão do cobre, 1 085 °C), a solubilidade do carbono no cobre é desprezável (< 0,001% at.), pelo que o metano decompõe-se por catálise superficial sobre o cobre exposto e os átomos de carbono nucleiam uma folha contínua. Assim que a monocamada de grafeno cobre a folha metálica, o substrato catalítico fica isolado do gás e o crescimento praticamente cessa — ao contrário do níquel, onde o carbono se dissolve em volume e precipita em multicamadas irregulares durante o arrefecimento. Embora a esfoliação mecânica produza flocos monocristalinos de qualidade eletrónica superior para investigação, a deposição CVD sobre cobre seguida de transferência em rolo é a via escalável para filmes contínuos.",
+      "hint": "Compara o comportamento do carbono no interior do cobre com o que sucede no níquel a 1 000 °C.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Esquema de reator CVD tubular a 1 000 graus Celsius com entrada de metano e hidrogénio à esquerda, folha catalítica de cobre ao centro e exaustão à direita",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><rect x=\"54\" y=\"64\" width=\"212\" height=\"62\" rx=\"10\" fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"var(--sv-warn,#f4a261)\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M104 52 H216 M104 138 H216\"/></g><rect x=\"122\" y=\"96\" width=\"76\" height=\"12\" rx=\"2\" fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M24 95 H68 M60 89 L68 95 L60 101\"/><path d=\"M252 95 H296 M288 89 L296 95 L288 101\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"160\" y=\"38\" text-anchor=\"middle\" fill=\"var(--sv-warn,#f4a261)\">Forno ~1 000 °C</text><text x=\"160\" y=\"88\" text-anchor=\"middle\" fill=\"var(--sv-accent,#4cc9f0)\">Folha de Cu</text><text x=\"42\" y=\"52\" text-anchor=\"middle\">CH4 + H2</text><text x=\"282\" y=\"52\" text-anchor=\"middle\">Saída</text><text x=\"160\" y=\"164\" text-anchor=\"middle\">Tubo de quartzo (CVD)</text></g></svg>"
+      },
+      "tags": ["cvd", "grafeno", "cobre", "esfoliação", "síntese"]
+    },
+    {
+      "id": "materiais-implantacao-annealing-038",
+      "level": 10,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Fabrico de semicondutores",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia"],
+      "question": "Após a implantação iónica de dopantes num wafer de silício, os átomos implantados já ocupam posições substitucionais eletricamente ativas na rede cristalina, dispensando qualquer tratamento térmico posterior.",
+      "answer": false,
+      "explanation": "O bombardeamento com iões energéticos (de keV a MeV) permite controlar com precisão a dose e a profundidade de dopagem, mas cria uma densa cascata de defeitos cristalinos (chegando a amorfizar o silício superficial) e deixa grande parte dos dopantes em posições intersticiais eletricamente inativas. É obrigatório realizar um recozimento térmico rápido (RTA, tipicamente a 950–1 050 °C durante segundos ou milissegundos com laser) para recristalizar epitaxialmente a rede e mover os dopantes para sítios substitucionais. O tempo é mantido o mais curto possível precisamente para minimizar a difusão térmica indesejada que alargaria junções ultrarrasas em nós CMOS avançados.",
+      "hint": "Pensa nos danos provocados na rede cristalina do silício por um feixe de iões de alta energia e no sítio onde esses iões ficam inicialmente retidos.",
+      "tags": ["implantação iónica", "rta", "dopagem", "wafers", "difusão"]
+    },
+    {
+      "id": "materiais-jominy-temperabilidade-039",
+      "level": 10,
+      "type": "mc",
+      "topic": "materiais",
+      "subtopic": "Temperabilidade e ensaio Jominy",
+      "mode": "teorico",
+      "profiles": ["mecanica"],
+      "question": "As curvas Jominy representam dois aços com igual teor de carbono (0,40% C): Aço X (ao carbono) e Aço Y (ligado com Cr e Mo). O que explica a igual dureza em x = 0 mm e a divergência em profundidade?",
+      "options": [
+        "O teor de C fixa a dureza máxima; Cr e Mo atrasam perlite/bainite (temperabilidade)",
+        "Cr e Mo elevam a dureza intrínseca da martensite acima de 70 HRC em profundidade",
+        "O Aço X não forma martensite em nenhum ponto por ter menos de 0,77% C",
+        "A diferença vem apenas da menor condutividade térmica do Aço Y junto à água"
+      ],
+      "answer": 0,
+      "explanation": "Na extremidade arrefecida por jato de água (x = 0 mm), ambos os aços arrefecem acima da sua velocidade crítica e formam praticamente 100% de martensite; como a dureza máxima da martensite depende essencialmente do teor de carbono (≈ 56 HRC para 0,40% C), as duas curvas partem do mesmo ponto. À medida que a distância aumenta, a taxa de arrefecimento cai: no Aço X (tipo 1040) cruza rapidamente o nariz TTT formando perlite macia, enquanto no Aço Y (tipo 4140) o Cr e o Mo deslocam o nariz TTT para tempos muito maiores, mantendo estrutura martensítica e alta dureza em secções espessas. Confundir dureza máxima com temperabilidade (profundidade de endurecimento) é um dos erros concetuais mais comuns em seleção de aços.",
+      "hint": "Separa o fator que fixa a dureza de 100% de martensite do fator que determina a velocidade mínima de arrefecimento para a obter.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Curvas de temperabilidade Jominy com dureza HRC nas ordenadas e distância à extremidade temperada em mm nas abcissas: Aço X e Aço Y partem de 56 HRC em 0 mm, mas Aço X cai rapidamente enquanto Aço Y mantém elevada dureza",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M48 24 V152 H296\"/><path d=\"M168 148 V156 M288 148 V156\"/></g><path d=\"M48 44 C118 46, 196 54, 288 74\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M48 44 C88 64, 118 118, 168 126 C214 132, 250 134, 288 135\" fill=\"none\" stroke=\"var(--sv-warn,#f4a261)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"48\" cy=\"44\" r=\"3.5\" fill=\"var(--sv-line,#e8eef5)\" stroke=\"none\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"42\" y=\"28\" text-anchor=\"end\">HRC</text><text x=\"42\" y=\"48\" text-anchor=\"end\">56</text><text x=\"42\" y=\"138\" text-anchor=\"end\">20</text><text x=\"48\" y=\"168\" text-anchor=\"middle\">0</text><text x=\"168\" y=\"168\" text-anchor=\"middle\">15</text><text x=\"288\" y=\"168\" text-anchor=\"end\">30 mm</text><text x=\"232\" y=\"54\" fill=\"var(--sv-accent,#4cc9f0)\">Aço Y (Cr-Mo)</text><text x=\"196\" y=\"120\" fill=\"var(--sv-warn,#f4a261)\">Aço X (C)</text></g></svg>"
+      },
+      "tags": ["jominy", "temperabilidade", "4140", "1040", "martensite"],
+      "ref": "ASTM A255 / ISO 642"
+    },
+    {
+      "id": "materiais-tensoes-residuais-040",
+      "level": 10,
+      "type": "tf",
+      "topic": "materiais",
+      "subtopic": "Tensões residuais e distorção",
+      "mode": "pratico",
+      "profiles": ["mecanica"],
+      "question": "Durante a têmpera drástica em água de um veio maciço de aço de médio carbono, a expansão volumétrica da transformação austenite→martensite ocorre em simultâneo em toda a secção, eliminando o risco de tensões residuais e fissuração.",
+      "answer": false,
+      "explanation": "A transformação de austenite (CFC mais compacta) em martensite (TCC menos densa) envolve uma expansão volumétrica de cerca de 3 a 4% e nunca ocorre em simultâneo numa secção espessa devido ao gradiente térmico entre a periferia e o centro. Primeiro a superfície arrefece e endurece em martensite rígida; depois, quando o núcleo ainda quente finalmente cruza Ms e se expande, empurra de dentro para fora contra a casca já frágil, gerando elevadas tensões residuais de tração à superfície que podem causar empeno ou fissuras de têmpera. Na prática industrial mitiga-se este efeito usando meios de arrefecimento menos severos (óleo, polímero), aços mais temperáveis ou têmpera escalonada (martêmpera) que uniformiza a temperatura antes da formação da martensite.",
+      "hint": "Considera a diferença de densidade entre austenite e martensite e a sequência temporal em que superfície e núcleo atravessam Ms.",
+      "tags": ["tensões residuais", "distorção", "têmpera", "martêmpera", "fissuração"]
+    }
+  ]
+}

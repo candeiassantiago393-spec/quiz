@@ -1,0 +1,743 @@
+{
+  "pack": "aero-auto",
+  "title": "Aeroespacial & Automóvel",
+  "version": 1,
+  "questions": [
+    {
+      "id": "aero-auto-sustentacao-001",
+      "level": 1,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Origem da sustentação",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "A sustentação de uma asa deve-se ao facto de duas partículas de ar separadas no bordo de ataque terem obrigatoriamente de voltar a encontrar-se no bordo de fuga no mesmo instante.",
+      "answer": false,
+      "explanation": "A hipótese da igual duração de percurso é um erro clássico de divulgação e viola o que se observa em túnel de vento: o escoamento sobre o extradorso acelera tanto que chega ao bordo de fuga significativamente antes do escoamento do intradorso. A sustentação resulta da circulação gerada em torno do perfil alar (condição de Kutta no bordo de fuga), que cria um gradiente de pressão com menor pressão no extradorso e maior no intradorso. Equivalentemente, pela terceira lei de Newton, a asa imprime uma deflexão descendente contínua (downwash) à massa de ar que atravessa.",
+      "tags": ["aerodinâmica", "sustentação", "bernoulli", "circulação"]
+    },
+    {
+      "id": "aero-auto-powertrain-002",
+      "level": 1,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Arquitetura de veículos elétricos",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia", "mecanica", "automacao"],
+      "question": "No diagrama de blocos simplificado de um veículo elétrico a bateria, que subsistema substitui o ponto de interrogação entre a bateria DC e o motor de tração trifásico?",
+      "options": [
+        "Carregador de bordo (OBC)",
+        "Inversor de tração",
+        "Conversor DC-DC auxiliar de 12 V",
+        "Sistema de gestão de bateria (BMS)"
+      ],
+      "answer": 1,
+      "explanation": "A bateria armazena energia em corrente contínua (DC), enquanto os motores de tração automotivos modernos (síncronos de ímanes permanentes ou de indução) funcionam com corrente alternada trifásica de frequência e amplitude variáveis. Cabe ao inversor de tração efetuar essa conversão DC-AC controlada em tempo real e também o caminho inverso (AC-DC) durante a travagem regenerativa. O carregador de bordo (OBC) liga-se apenas à tomada AC externa, o conversor DC-DC alimenta a rede auxiliar de 12 V e o BMS monitoriza e protege as células sem comutar a potência trifásica do motor.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Diagrama de blocos de powertrain elétrico: Bateria HV (DC) ligada a um bloco destacado com ponto de interrogação, que alimenta em AC trifásico o Motor Elétrico ligado ao Redutor e Rodas",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"16\" y=\"68\" width=\"62\" height=\"54\" rx=\"6\"/><rect x=\"190\" y=\"68\" width=\"58\" height=\"54\" rx=\"6\"/><rect x=\"266\" y=\"76\" width=\"38\" height=\"38\" rx=\"6\"/></g><rect x=\"102\" y=\"64\" width=\"62\" height=\"62\" rx=\"6\" fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M78 95 H102\"/><path d=\"M164 95 H190\"/><path d=\"M248 95 H266\"/></g><g fill=\"var(--sv-accent,#4cc9f0)\" stroke=\"none\"><path d=\"M100 95 L93 91 L93 99 Z\"/><path d=\"M188 95 L181 91 L181 99 Z\"/><path d=\"M264 95 L258 91 L258 99 Z\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\" text-anchor=\"middle\"><text x=\"47\" y=\"92\">Bateria</text><text x=\"47\" y=\"108\">HV</text><text x=\"133\" y=\"101\" font-size=\"15\" fill=\"var(--sv-accent,#4cc9f0)\">?</text><text x=\"219\" y=\"92\">Motor</text><text x=\"219\" y=\"108\">3~</text><text x=\"285\" y=\"99\">Rodas</text><text x=\"90\" y=\"83\" font-size=\"11\">DC</text><text x=\"177\" y=\"83\" font-size=\"11\">AC</text><text x=\"160\" y=\"158\" font-size=\"11\">Fluxo bidirecional em regeneração</text></g></svg>"
+      },
+      "tags": ["veículos elétricos", "inversor", "powertrain"]
+    },
+    {
+      "id": "aero-auto-turbofan-003",
+      "level": 1,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Motores turbofan",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Nos aviões comerciais modernos, a maior parte do impulso de um motor turbofan de alta razão de diluição é produzida pelo ar frio acelerado pela ventoinha frontal, e não pelos gases quentes que atravessam o núcleo.",
+      "answer": true,
+      "explanation": "Num turbofan moderno de alta razão de diluição (bypass ratio entre 8:1 e 12:1), o caudal de ar que contorna o núcleo é oito a doze vezes superior ao que passa na câmara de combustão. Acelerar uma grande massa de ar a uma velocidade moderada produz o mesmo impulso com muito menor consumo de combustível e menos ruído acústico do que acelerar pouco ar a velocidade muito alta. O núcleo térmico (compressor de alta pressão, câmara de combustão e turbina) serve essencialmente para extrair potência mecânica destinada a acionar a ventoinha frontal, gerando apenas cerca de 15% a 20% do impulso total.",
+      "tags": ["turbofan", "propulsão", "razão de diluição"]
+    },
+    {
+      "id": "aero-auto-ataque-004",
+      "level": 2,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Geometria do perfil alar",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "No diagrama do perfil alar em voo ascendente, como se designa o ângulo destacado (?) formado entre a linha de corda do perfil e a direção do vento relativo?",
+      "options": [
+        "Ângulo de arfagem (pitch)",
+        "Ângulo de incidência da asa",
+        "Ângulo de ataque (AoA)",
+        "Ângulo de trajetória de voo"
+      ],
+      "answer": 2,
+      "explanation": "O ângulo de ataque (α ou AoA) define-se exatamente como o ângulo entre a linha de corda do perfil alar e o vetor do escoamento incidente (vento relativo), sendo a variável determinante da sustentação e da entrada em perda. O ângulo de arfagem (pitch) mede a inclinação do eixo longitudinal da aeronave face ao horizonte local, enquanto o ângulo de trajetória mede a inclinação do vetor velocidade face ao horizonte. O ângulo de incidência, por sua vez, é uma grandeza geométrica fixa de fabrico entre a corda da asa e o eixo longitudinal da fuselagem.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Perfil alar inclinado em subida com linha de corda tracejada, linha horizontal de referência e seta do vento relativo; o ângulo entre a corda e o vento relativo está destacado com um ponto de interrogação",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M30 132 H286\" stroke-dasharray=\"5 5\"/><path d=\"M52 74 L268 126\" stroke-dasharray=\"4 4\"/></g><path d=\"M94 84 C 118 60, 178 68, 250 122 C 204 114, 146 106, 94 84 Z\" fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linejoin=\"round\"/><g fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M28 118 L92 104\"/><path d=\"M58 98 A 40 40 0 0 1 62 110\"/></g><path d=\"M94 103 L83 101 L86 109 Z\" fill=\"var(--sv-accent,#4cc9f0)\" stroke=\"none\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"24\" y=\"100\" fill=\"var(--sv-accent,#4cc9f0)\">Vento relativo</text><text x=\"42\" y=\"108\" font-size=\"14\" fill=\"var(--sv-warn,#f4a261)\">?</text><text x=\"216\" y=\"96\">Linha de corda</text><text x=\"284\" y=\"148\" text-anchor=\"end\">Horizonte</text></g></svg>"
+      },
+      "tags": ["aerodinâmica", "ângulo de ataque", "perfil alar"]
+    },
+    {
+      "id": "aero-auto-lambda-005",
+      "level": 2,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Combustão e emissões",
+      "mode": "pratico",
+      "profiles": ["mecanica", "automacao"],
+      "question": "Num motor a gasolina com catalisador de três vias, um fator lambda (λ) igual a 1,2 indica uma mistura rica com excesso de combustível.",
+      "answer": false,
+      "explanation": "O fator lambda é a razão entre a massa de ar realmente admitida e a massa de ar estequiométrica necessária para a combustão completa (cerca de 14,7 kg de ar por 1 kg de gasolina). Assim, λ = 1,2 significa 20% de excesso de ar, ou seja, uma mistura pobre, enquanto valores inferiores a 1 correspondem a misturas ricas. Os catalisadores de três vias exigem que a ECU oscile a mistura muito perto de λ = 1,00 (com base no sinal da sonda lambda) para reduzir simultaneamente óxidos de azoto (NOx) e oxidar CO e hidrocarbonetos.",
+      "tags": ["sonda lambda", "emissões", "catalisador", "combustão"]
+    },
+    {
+      "id": "aero-auto-regenerativa-006",
+      "level": 2,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Travagem regenerativa",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia", "mecanica"],
+      "question": "Durante a travagem regenerativa de um veículo elétrico, o motor de tração opera como gerador elétrico, convertendo parte da energia cinética do veículo em energia elétrica devolvida à bateria através do inversor.",
+      "answer": true,
+      "explanation": "As máquinas elétricas de tração são reversíveis: quando o inversor aplica um binário eletromagnético oposto ao sentido de rotação, o motor gera uma força eletromotriz que impulsiona corrente de volta para o barramento DC da bateria. Este processo desacelera o automóvel e recupera tipicamente 60% a 75% da energia disponível na desaceleração urbana, reduzindo ainda drasticamente o desgaste das pastilhas de travão. O rendimento nunca atinge 100% devido às perdas no cobre e no ferro do motor, às perdas de comutação no inversor, à resistência interna da bateria e ao arrasto aerodinâmico e de rolamento.",
+      "tags": ["travagem regenerativa", "veículos elétricos", "eficiência"]
+    },
+    {
+      "id": "aero-auto-stall-007",
+      "level": 3,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Curva CL e perda (stall)",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Na curva do coeficiente de sustentação CL em função do ângulo de ataque α representada, o que ocorre fisicamente quando a asa ultrapassa o ângulo crítico α_crit?",
+      "options": [
+        "O escoamento passa a supersónico no bordo de fuga e anula o arrasto",
+        "A camada limite torna-se puramente laminar ao longo de toda a corda",
+        "A massa específica do ar junto à asa cai por expansão térmica súbita",
+        "O escoamento descola do extradorso, fazendo cair CL e disparar CD"
+      ],
+      "answer": 3,
+      "explanation": "Abaixo de α_crit, CL cresce de forma quase linear com α (cerca de 2π por radiano em perfis finos), porque o escoamento permanece aderente ao extradorso. Ao ultrapassar α_crit, o gradiente de pressão adverso no extradorso torna-se demasiado intenso para a energia cinética da camada limite, causando o seu descolamento em larga escala — o fenómeno de perda (stall). Forma-se uma esteira turbulenta de baixa pressão atrás da asa que faz cair bruscamente a sustentação e disparar o arrasto de pressão; note-se que a perda depende do ângulo de ataque e pode ocorrer a qualquer velocidade se o fator de carga for elevado.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Gráfico do coeficiente de sustentação CL no eixo vertical em função do ângulo de ataque alfa no eixo horizontal, com crescimento linear até um pico assinalado em alfa crit e queda abrupta na zona seguinte",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M46 154 H296\"/><path d=\"M68 24 V166\"/><path d=\"M210 42 V154\" stroke-dasharray=\"4 4\"/><path d=\"M68 42 H210\" stroke-dasharray=\"4 4\"/></g><path d=\"M52 162 L182 54 C 195 44, 203 42, 210 42 C 224 42, 232 66, 248 92 C 260 110, 274 114, 290 116\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"210\" cy=\"42\" r=\"4\" fill=\"var(--sv-warn,#f4a261)\" stroke=\"none\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"58\" y=\"34\" text-anchor=\"end\">CL</text><text x=\"296\" y=\"172\" text-anchor=\"end\">α</text><text x=\"62\" y=\"46\" text-anchor=\"end\">CLmax</text><text x=\"210\" y=\"172\" text-anchor=\"middle\" fill=\"var(--sv-warn,#f4a261)\">α_crit</text><text x=\"122\" y=\"122\">Região linear</text><text x=\"264\" y=\"62\" text-anchor=\"middle\" fill=\"var(--sv-warn,#f4a261)\">Região?</text></g></svg>"
+      },
+      "tags": ["stall", "perda", "coeficiente de sustentação", "aerodinâmica"]
+    },
+    {
+      "id": "aero-auto-isp-vacuo-008",
+      "level": 3,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Impulso específico de foguetes",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "O impulso específico (Isp) de um motor de foguete químico é superior no vácuo espacial em comparação com a operação ao nível do mar, para o mesmo caudal mássico e pressão de câmara.",
+      "answer": true,
+      "explanation": "O impulso de um motor de foguete é dado por F = ṁ·ve + (pe − pa)·Ae, onde pa é a pressão atmosférica ambiente e Ae a área da secção de saída da tubeira. No vácuo (pa = 0), desaparece a contrapressão atmosférica sobre a área de saída, o que aumenta tanto o impulso F como o impulso específico Isp = F/(ṁ·g0). Além disso, motores otimizados para vácuo utilizam tubeiras com razão de expansão muito maior sem risco de separação de escoamento, elevando ainda mais ve. O foguete não precisa de ar para se empurrar; o impulso decorre exclusivamente da conservação da quantidade de movimento dos gases ejetados.",
+      "tags": ["foguete", "impulso específico", "propulsão", "tubeira"]
+    },
+    {
+      "id": "aero-auto-can-terminacao-009",
+      "level": 3,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Barramento CAN",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia", "automacao", "software"],
+      "question": "Num barramento CAN de alta velocidade (ISO 11898-2) com topologia linear como a representada, qual é o valor normalizado de cada resistência de terminação R e a resistência total medida entre CAN_H e CAN_L com a rede desenergizada?",
+      "options": [
+        "60 Ω em cada extremidade; 120 Ω no total",
+        "120 Ω em cada extremidade; 60 Ω no total",
+        "100 Ω em cada extremidade; 200 Ω no total",
+        "240 Ω em cada extremidade; 120 Ω no total"
+      ],
+      "answer": 1,
+      "explanation": "A norma ISO 11898-2 especifica um par entrançado com impedância característica de 120 Ω, exigindo uma resistência de terminação de 120 Ω em cada extremidade do tronco para absorver reflexões de sinal e garantir o retorno rápido do estado dominante ao estado recessivo. Como as duas resistências ficam eletricamente em paralelo entre CAN_H e CAN_L, a medição com multímetro em circuito desligado deve indicar cerca de 60 Ω. Na oficina, ler 120 Ω revela um cabo partido ou uma terminação ausente, enquanto ler valores próximos de 40 Ω indica uma terceira terminação indevida no barramento.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Barramento CAN linear com fios CAN_H e CAN_L, duas resistências de terminação R nas extremidades, três unidades eletrónicas ligadas em derivação e forma de onda diferencial de estado recessivo e dominante",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M38 42 H282\"/><path d=\"M38 74 H282\"/><path d=\"M38 42 V48\"/><rect x=\"30\" y=\"48\" width=\"16\" height=\"20\" rx=\"2\"/><path d=\"M38 68 V74\"/><path d=\"M282 42 V48\"/><rect x=\"274\" y=\"48\" width=\"16\" height=\"20\" rx=\"2\"/><path d=\"M282 68 V74\"/><path d=\"M98 42 V94\"/><path d=\"M112 74 V94\"/><path d=\"M154 42 V94\"/><path d=\"M168 74 V94\"/><path d=\"M210 42 V94\"/><path d=\"M224 74 V94\"/></g><g fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\"><rect x=\"84\" y=\"94\" width=\"42\" height=\"24\" rx=\"4\"/><rect x=\"140\" y=\"94\" width=\"42\" height=\"24\" rx=\"4\"/><rect x=\"196\" y=\"94\" width=\"42\" height=\"24\" rx=\"4\"/></g><path d=\"M72 152 H122 L130 136 H184 L192 152 H248\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\"/><path d=\"M72 152 H122 L130 168 H184 L192 152 H248\" fill=\"none\" stroke=\"var(--sv-warn,#f4a261)\" stroke-width=\"2\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"11\"><text x=\"38\" y=\"32\" text-anchor=\"middle\">R</text><text x=\"282\" y=\"32\" text-anchor=\"middle\">R</text><text x=\"66\" y=\"36\">CAN_H</text><text x=\"66\" y=\"88\">CAN_L</text><text x=\"105\" y=\"110\" text-anchor=\"middle\">ECU</text><text x=\"161\" y=\"110\" text-anchor=\"middle\">ABS</text><text x=\"217\" y=\"110\" text-anchor=\"middle\">BMS</text><text x=\"66\" y=\"155\" text-anchor=\"end\">2,5 V</text><text x=\"157\" y=\"156\" text-anchor=\"middle\">Dom.</text><text x=\"254\" y=\"155\">Rec.</text></g></svg>"
+      },
+      "tags": ["can", "iso 11898", "terminação", "automóvel"],
+      "ref": "ISO 11898-2"
+    },
+    {
+      "id": "aero-auto-compostos-010",
+      "level": 3,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Materiais compostos em fuselagens",
+      "mode": "pratico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "As estruturas aeronáuticas em polímero reforçado com fibra de carbono (CFRP) possuem propriedades mecânicas idênticas em todas as direções, tal como as ligas de alumínio isotrópicas.",
+      "answer": false,
+      "explanation": "Os compósitos de fibra de carbono são fortemente anisotrópicos: uma lâmina unidirecional apresenta elevada rigidez e resistência à tração ao longo das fibras, mas resistência muito inferior na direção transversal e ao corte interlaminar, onde domina a matriz polimérica. Por isso, o projetista empilha camadas com orientações específicas (como 0°, ±45° e 90°) para alinhar a rigidez exatamente com os caminhos de carga da fuselagem ou da asa. Além de reduzirem a massa e resistirem à corrosão, os compósitos exigem atenção especial a danos por impacto pouco visíveis (BVID) que podem causar delaminação interna.",
+      "tags": ["compósitos", "cfrp", "anisotropia", "estruturas"]
+    },
+    {
+      "id": "aero-auto-cl-calculo-011",
+      "level": 4,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Coeficiente de sustentação",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Uma aeronave com peso de 12 000 N voa nivelada a 50 m/s num ar de massa específica 1,2 kg/m³, dispondo de uma área alar de 20 m². Qual é o coeficiente de sustentação CL necessário?",
+      "options": [
+        "0,20",
+        "0,80",
+        "0,40",
+        "2,50"
+      ],
+      "answer": 2,
+      "explanation": "Em voo nivelado e uniforme, a sustentação iguala o peso: L = W = 12 000 N. A pressão dinâmica é q = ½·ρ·v² = 0,5 × 1,2 × 50² = 1 500 Pa, pelo que CL = L / (q·S) = 12 000 / (1 500 × 20) = 12 000 / 30 000 = 0,40. O distrator 0,20 resulta de omitir o fator ½ na pressão dinâmica, enquanto 0,80 provém de duplicar incorretamente esse fator e 2,50 de inverter a fração q·S / L. Este valor de CL = 0,40 é típico de um regime de cruzeiro eficiente, bem abaixo de CLmax.",
+      "tags": ["sustentação", "pressão dinâmica", "cálculo", "aerodinâmica"]
+    },
+    {
+      "id": "aero-auto-800v-012",
+      "level": 4,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Arquiteturas de 400 V vs 800 V",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia", "mecanica"],
+      "question": "Para transferir 240 kW num carregamento rápido DC, passar de uma arquitetura de bateria de 400 V para 800 V reduz a corrente de 600 A para 300 A. Mantendo a mesma resistência nos cabos, o que acontece às perdas por efeito de Joule?",
+      "options": [
+        "Reduzem-se para um quarto (redução de 75%)",
+        "Reduzem-se para metade (redução de 50%)",
+        "Mantêm-se iguais porque a potência transferida é idêntica",
+        "Duplicam devido ao aumento de tensão entre condutores"
+      ],
+      "answer": 0,
+      "explanation": "As perdas térmicas num condutor variam com o quadrado da corrente: P_Joule = I²·R. Ao duplicar a tensão nominal para a mesma potência de 240 kW, a corrente cai para metade (de 600 A para 300 A), pelo que I² cai por um fator de (1/2)² = 1/4, isto é, menos 75% de calor dissipado. Na prática industrial, esta vantagem permite reduzir a secção de cobre das cablagens e aligeirar o veículo, ou sustentar potências de pico acima de 300 kW sem sobreaquecer a ficha CCS. Em contrapartida, os semicondutores de potência passam a exigir dispositivos de 1 200 V (frequentemente em carboneto de silício, SiC) em vez de 650 V.",
+      "tags": ["800 V", "400 V", "efeito de joule", "carregamento rápido"]
+    },
+    {
+      "id": "aero-auto-flaps-013",
+      "level": 4,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Dispositivos hipersustentadores",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "A extensão de flaps no bordo de fuga e de slats no bordo de ataque durante a aterragem aumenta o coeficiente de sustentação máximo CLmax da asa, permitindo reduzir a velocidade de aproximação à custa de um aumento do arrasto.",
+      "answer": true,
+      "explanation": "Os flaps aumentam a curvatura efetiva do perfil (e, no caso dos flaps Fowler, também a área alar), deslocando a curva CL(α) para cima, enquanto os slats abrem uma fenda no bordo de ataque que reenergiza a camada limite no extradorso e adia o ângulo de perda. Em conjunto, podem duplicar CLmax e baixar significativamente a velocidade mínima de sustentação (que varia com 1/√CLmax), encurtando a distância de pista necessária. Na aterragem, o aumento simultâneo do arrasto é até benéfico, pois permite uma trajetória de descida mais íngreme sem acelerar excessivamente e com os motores num regime que assegura resposta rápida em caso de borrego.",
+      "tags": ["hipersustentadores", "flaps", "slats", "aerodinâmica"]
+    },
+    {
+      "id": "aero-auto-carga-dc-014",
+      "level": 4,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Carregamento rápido DC",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia", "automacao"],
+      "question": "Na curva típica de carregamento rápido DC representada, por que razão o BMS reduz acentuadamente a potência de carga à medida que o estado de carga (SoC) se aproxima dos 80% a 100%?",
+      "options": [
+        "O carregador de bordo (OBC) entra em proteção térmica acima de 80%",
+        "Para limitar a tensão das células e evitar deposição de lítio no ânodo",
+        "A resistência do cabo do posto DC dispara perto da carga completa",
+        "Para comutar o carregamento de corrente contínua para alternada"
+      ],
+      "answer": 1,
+      "explanation": "À medida que o ânodo de grafite fica preenchido com iões de lítio, a tensão de circuito aberto sobe e a cinética de intercalação abranda; manter correntes elevadas faria a tensão terminal ultrapassar o limite máximo da célula (~4,2 V em químicas NMC) e baixaria o potencial local do ânodo abaixo de 0 V vs Li/Li⁺, provocando deposição de lítio metálico (lithium plating), que degrada irreversivelmente a bateria e gera riscos de segurança. Por isso, o BMS solicita ao posto DC reduções escalonadas ou contínuas de corrente (transição de corrente constante para tensão constante). Note-se que no carregamento rápido DC a energia entra diretamente na bateria, contornando o carregador de bordo (OBC).",
+      "visual": {
+        "kind": "svg",
+        "alt": "Gráfico da potência de carregamento rápido DC em kW em função do estado de carga SoC de 0% a 100%, com um patamar alto a 150 kW até cerca de 45% SoC, um segundo patamar intermédio e queda acentuada entre 80% e 100%",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M48 152 H296\"/><path d=\"M48 26 V152\"/><path d=\"M48 54 H292\" stroke-dasharray=\"4 5\"/><path d=\"M234 26 V152\" stroke-dasharray=\"4 5\"/></g><path d=\"M58 68 L74 54 H158 L174 86 H218 L234 106 C 254 128, 272 142, 290 148\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"234\" cy=\"106\" r=\"3.5\" fill=\"var(--sv-warn,#f4a261)\" stroke=\"none\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"44\" y=\"34\" text-anchor=\"end\">P (kW)</text><text x=\"44\" y=\"58\" text-anchor=\"end\">150</text><text x=\"48\" y=\"168\" text-anchor=\"middle\">0%</text><text x=\"160\" y=\"168\" text-anchor=\"middle\">50%</text><text x=\"234\" y=\"168\" text-anchor=\"middle\" fill=\"var(--sv-warn,#f4a261)\">80%</text><text x=\"290\" y=\"168\" text-anchor=\"middle\">100%</text><text x=\"116\" y=\"46\" text-anchor=\"middle\">Patamar 1</text><text x=\"268\" y=\"76\" text-anchor=\"middle\">Queda?</text></g></svg>"
+      },
+      "tags": ["carregamento rápido", "bms", "lítio", "curva de carga"]
+    },
+    {
+      "id": "aero-auto-brayton-015",
+      "level": 5,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Ciclo de Brayton",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "No diagrama temperatura-entropia (T-s) do ciclo de Brayton ideal de uma turbina a gás aeronáutica, a que transformações correspondem os processos 1→2 e 2→3?",
+      "options": [
+        "Compressão isentrópica no compressor e adição de calor a pressão constante na câmara",
+        "Compressão isotérmica no difusor e combustão a volume constante",
+        "Expansão isentrópica na turbina e arrefecimento isobárico no bocal",
+        "Adição de calor isentrópica e expansão isotérmica a pressão constante"
+      ],
+      "answer": 0,
+      "explanation": "No plano T-s, uma reta vertical ascendente (1→2) tem entropia constante (ds = 0) e temperatura crescente, correspondendo à compressão adiabática reversível (isentrópica) no compressor. O ramo 2→3 acompanha uma isobárica (p2 = constante) com aumento simultâneo de temperatura e entropia, representando o fornecimento de calor na câmara de combustão. Seguem-se a expansão isentrópica 3→4 na turbina e no bocal e o fecho ideal 4→1 a pressão atmosférica constante; ao contrário do ciclo Otto de pistões, a combustão numa turbina a gás decorre em escoamento contínuo a pressão aproximadamente constante.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Diagrama temperatura T em função da entropia s de um ciclo de Brayton ideal com quatro estados numerados de 1 a 4: segmento vertical ascendente 1 para 2, curva isobárica superior 2 para 3, segmento vertical descendente 3 para 4 e curva isobárica inferior 4 para 1",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M48 156 H296\"/><path d=\"M48 24 V156\"/></g><path d=\"M104 134 V92 C 148 76, 192 56, 232 36 V96 C 190 112, 146 124, 104 134 Z\" fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linejoin=\"round\"/><g fill=\"var(--sv-line,#e8eef5)\" stroke=\"none\"><circle cx=\"104\" cy=\"134\" r=\"3.5\"/><circle cx=\"104\" cy=\"92\" r=\"3.5\"/><circle cx=\"232\" cy=\"36\" r=\"3.5\"/><circle cx=\"232\" cy=\"96\" r=\"3.5\"/><path d=\"M104 108 L99 117 L109 117 Z\"/><path d=\"M174 64 L164 64 L168 72 Z\"/><path d=\"M232 72 L227 63 L237 63 Z\"/><path d=\"M164 118 L174 119 L170 111 Z\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"42\" y=\"34\" text-anchor=\"end\">T</text><text x=\"296\" y=\"172\" text-anchor=\"end\">s</text><text x=\"92\" y=\"140\" text-anchor=\"end\">1</text><text x=\"92\" y=\"96\" text-anchor=\"end\">2</text><text x=\"244\" y=\"40\">3</text><text x=\"244\" y=\"100\">4</text><text x=\"162\" y=\"52\" text-anchor=\"middle\">p = p2</text><text x=\"176\" y=\"138\" text-anchor=\"middle\">p = p1</text></g></svg>"
+      },
+      "tags": ["brayton", "termodinâmica", "turbina a gás", "propulsão"]
+    },
+    {
+      "id": "aero-auto-camada-limite-016",
+      "level": 5,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Camada limite",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Uma camada limite laminar resiste melhor à separação do escoamento perante gradientes de pressão adversos do que uma camada limite turbulenta.",
+      "answer": false,
+      "explanation": "Ocorre exatamente o oposto: uma camada limite turbulenta promove intensa mistura transversal de quantidade de movimento entre a corrente exterior e a região próxima da superfície, apresentando um perfil de velocidades mais cheio junto à parede. Por possuir maior energia cinética junto à superfície, a camada limite turbulenta atrasa o descolamento sob gradientes de pressão adversos, embora gere maior tensão de corte (atrito superficial) enquanto permanece aderente. É por este compromisso físico que muitas asas utilizam geradores de vórtices antes dos ailerons e que as bolas de golfe têm covinhas para reduzir o arrasto de forma.",
+      "tags": ["camada limite", "laminar", "turbulenta", "separação"]
+    },
+    {
+      "id": "aero-auto-reynolds-017",
+      "level": 5,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Número de Reynolds",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Uma asa com corda média de 2,0 m desloca-se a 60 m/s num escoamento de ar cuja viscosidade cinemática é ν = 1,5 × 10⁻⁵ m²/s. Qual é o número de Reynolds baseado na corda?",
+      "options": [
+        "8,0 × 10⁵",
+        "4,0 × 10⁶",
+        "1,8 × 10⁻³",
+        "8,0 × 10⁶"
+      ],
+      "answer": 3,
+      "explanation": "O número de Reynolds exprime a razão entre forças de inércia e forças viscosas: Re = (v · c) / ν = (60 × 2,0) / (1,5 × 10⁻⁵) = 120 / (1,5 × 10⁻⁵) = 80 × 10⁵ = 8,0 × 10⁶. O distrator 4,0 × 10⁶ resulta de esquecer o comprimento da corda de 2,0 m, 8,0 × 10⁵ traduz um erro de uma ordem de grandeza na potência de dez e 1,8 × 10⁻³ advém de multiplicar em vez de dividir por ν. Em ensaios de túnel de vento com modelos à escala reduzida, igualar o número de Reynolds é essencial para reproduzir corretamente a transição da camada limite e o ângulo de perda.",
+      "tags": ["reynolds", "viscosidade", "semelhança", "aerodinâmica"]
+    },
+    {
+      "id": "aero-auto-intercooler-018",
+      "level": 5,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Turbocompressão",
+      "mode": "pratico",
+      "profiles": ["mecanica"],
+      "question": "A colocação de um permutador de arrefecimento (intercooler) à saída do compressor de um motor turbocomprimido aumenta a massa de ar admitida nos cilindros e reduz a propensão à detonação.",
+      "answer": true,
+      "explanation": "A compressão do ar no turbocompressor eleva fortemente a sua temperatura (frequentemente acima de 120 °C), o que reduz a densidade do gás e aumenta a temperatura no fim do tempo de compressão dentro do cilindro. Ao arrefecer o ar comprimido a pressão aproximadamente constante, o intercooler aumenta a massa específica (ρ = p/(R·T)), permitindo admitir mais oxigénio por ciclo e extrair maior potência. Simultaneamente, uma carga mais fria afasta os gases finais do limiar de autoignição, diminuindo o risco de detonação em motores a gasolina e reduzindo a formação térmica de NOx em motores diesel.",
+      "tags": ["turbocompressor", "intercooler", "combustão", "detonação"]
+    },
+    {
+      "id": "aero-auto-bms-balanceamento-019",
+      "level": 5,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "BMS e balanceamento de células",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia", "automacao"],
+      "question": "Num sistema de gestão de bateria (BMS) com balanceamento passivo, a energia excedente das células mais carregadas é transferida para as células menos carregadas através de conversores indutivos ou capacitivos.",
+      "answer": false,
+      "explanation": "A transferência de carga entre células através de circuitos com bobinas, transformadores ou condensadores caracteriza o balanceamento ativo, não o passivo. No balanceamento passivo — o mais comum na maioria dos veículos elétricos de série devido ao baixo custo, simplicidade e fiabilidade — o BMS liga resistências de sangria (bleed resistors) em paralelo com as células de tensão mais alta, dissipando o excesso sob a forma de calor até todas atingirem o mesmo estado de carga no topo. O balanceamento ativo reduz perdas energéticas e aproveita melhor pacotes envelhecidos com grande dispersão de capacidades, mas acrescenta complexidade e volume eletrónico.",
+      "tags": ["bms", "balanceamento", "baterias", "veículos elétricos"]
+    },
+    {
+      "id": "aero-auto-arrasto-induzido-020",
+      "level": 6,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Arrasto induzido e alongamento",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Uma asa de planador opera com coeficiente de sustentação CL = 0,80, alongamento AR = 16 e fator de eficiência de Oswald e = 0,80. Qual é o seu coeficiente de arrasto induzido CDi aproximado? (Considere π ≈ 3,14)",
+      "options": [
+        "0,020",
+        "0,016",
+        "0,050",
+        "0,010"
+      ],
+      "answer": 1,
+      "explanation": "O coeficiente de arrasto induzido devido à sustentação de uma asa finita é dado por CDi = CL² / (π · e · AR). Substituindo os valores: CDi = 0,80² / (3,14 × 0,80 × 16) = 0,64 / 40,2 ≈ 0,0159, ou seja, 0,016. Os distratores correspondem a erros algébricos frequentes: 0,020 surge de usar CL em vez de CL², 0,050 de omitir o fator π no denominador e 0,010 de colocar o fator e no numerador. Esta relação explica por que os planadores adotam asas muito compridas e estreitas (alto AR): a baixa velocidade, CL é alto e o arrasto induzido domina o balanço aerodinâmico.",
+      "tags": ["arrasto induzido", "alongamento", "oswald", "aerodinâmica"]
+    },
+    {
+      "id": "aero-auto-adas-sensores-021",
+      "level": 6,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "ADAS e fusão sensorial",
+      "mode": "pratico",
+      "profiles": ["automacao", "robotica", "software"],
+      "question": "Em sistemas ADAS automotivos, um LiDAR ótico a 905 nm mantém desempenho superior ao de um radar de ondas milimétricas a 77 GHz sob nevoeiro denso e chuva intensa, porque o seu comprimento de onda mais curto atravessa melhor as gotículas de água.",
+      "answer": false,
+      "explanation": "O comprimento de onda do LiDAR a 905 nm (0,9 µm) é comparável ou inferior ao diâmetro das gotículas de nevoeiro e chuva, sofrendo forte dispersão de Mie e falsos ecos que degradam severamente o alcance. Pelo contrário, o radar automotivo a 77 GHz opera com comprimento de onda próximo de 3,9 mm, atravessando nevoeiro, chuva, poeira e escuridão com pouca atenuação e medindo diretamente a velocidade radial dos obstáculos por efeito Doppler. O LiDAR e as câmaras destacam-se pela elevada resolução angular e classificação semântica em visibilidade normal, razão pela qual os sistemas ADAS robustos combinam múltiplos sensores através de fusão sensorial.",
+      "tags": ["adas", "radar", "lidar", "fusão sensorial"]
+    },
+    {
+      "id": "aero-auto-wohler-022",
+      "level": 6,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Fadiga de materiais",
+      "mode": "pratico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Comparando as duas curvas de Wöhler (S-N) representadas para um aço ferrítico (Curva A) e uma liga de alumínio aeronáutico (Curva B), qual é a consequência prática para o projeto estrutural?",
+      "options": [
+        "O alumínio tem vida infinita se a tensão ficar abaixo de 10⁷ ciclos",
+        "O aço rompe sempre com menos ciclos do que o alumínio à mesma tensão",
+        "O alumínio não tem limite de fadiga horizontal e tem vida sempre finita",
+        "Ambas as ligas deixam de depender da amplitude de tensão após 10⁵ ciclos"
+      ],
+      "answer": 2,
+      "explanation": "Os aços ferríticos e algumas ligas de titânio exibem um patamar assintótico (limite de fadiga ou endurance limit) em torno de 10⁶ a 10⁷ ciclos, abaixo do qual podem suportar teoricamente um número indefinido de ciclos sem rotura em ambiente não corrosivo. As ligas de alumínio (como as séries 2024 e 7075 usadas em fuselagens e asas) continuam a apresentar declive negativo na curva S-N sem patamar horizontal verdadeiro, pelo que se especifica uma resistência à fadiga para um número finito de ciclos (por exemplo, 5 × 10⁸ ciclos). Consequentemente, as estruturas aeronáuticas em alumínio são projetadas com ciclos de pressurização e voo contabilizados e sujeitas a inspeções periódicas rigorosas.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Diagrama de Wöhler com amplitude de tensão no eixo vertical e número de ciclos N em escala logarítmica no eixo horizontal, mostrando a Curva A (aço) a estabilizar num patamar horizontal após 10 elevado a 6 ciclos e a Curva B (alumínio) a decrescer continuamente",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M48 152 H296\"/><path d=\"M48 24 V152\"/><path d=\"M198 76 V152\" stroke-dasharray=\"4 5\"/></g><path d=\"M64 38 L198 76 H290\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M64 62 C 122 86, 200 112, 290 134\" fill=\"none\" stroke=\"var(--sv-warn,#f4a261)\" stroke-width=\"2\" stroke-linecap=\"round\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"42\" y=\"34\" text-anchor=\"end\">σ_a</text><text x=\"296\" y=\"170\" text-anchor=\"end\">log N</text><text x=\"96\" y=\"168\" text-anchor=\"middle\">10⁴</text><text x=\"198\" y=\"168\" text-anchor=\"middle\">10⁶</text><text x=\"268\" y=\"168\" text-anchor=\"middle\">10⁸</text><text x=\"246\" y=\"66\" text-anchor=\"middle\" fill=\"var(--sv-accent,#4cc9f0)\">Curva A (aço)</text><text x=\"236\" y=\"142\" text-anchor=\"middle\" fill=\"var(--sv-warn,#f4a261)\">Curva B (Al)</text></g></svg>"
+      },
+      "tags": ["fadiga", "wöhler", "curva s-n", "alumínio", "estruturas"]
+    },
+    {
+      "id": "aero-auto-arinc429-023",
+      "level": 6,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Barramentos aeronáuticos",
+      "mode": "pratico",
+      "profiles": ["aeroespacial", "eletrotecnia", "telecom"],
+      "question": "No barramento aviónico ARINC 429, cada ligação física é unidirecional (simplex), com exatamente um transmissor ligado por par entrançado blindado a um máximo de 20 recetores.",
+      "answer": true,
+      "explanation": "O padrão ARINC 429 adota deliberadamente uma topologia ponto-a-multiponto unidirecional (1 transmissor para 1 a 20 recetores) em vez de um barramento partilhado bidirecional. Esta escolha elimina colisões de acesso e assegura elevado isolamento de falhas, pois um recetor avariado de alta impedância não consegue monopolizar nem corromper o emissor. Os dados são enviados em palavras fixas de 32 bits (com etiqueta de 8 bits em octal, estado SSM e bit de paridade ímpar) através de sinalização diferencial bipolar com retorno a zero, a 12,5 kbit/s ou 100 kbit/s.",
+      "tags": ["arinc 429", "aviónica", "barramentos"],
+      "ref": "ARINC 429"
+    },
+    {
+      "id": "aero-auto-motores-ev-024",
+      "level": 6,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Motores de tração elétrica",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia", "mecanica"],
+      "question": "Por que razão diversos veículos elétricos de tração integral combinam um motor síncrono de ímanes permanentes (PMSM) num eixo com um motor de indução (IM) no eixo auxiliar?",
+      "options": [
+        "O motor de indução dispensa inversor e liga-se direto à bateria HV",
+        "O PMSM só atua como gerador regenerativo e não dá binário de arranque",
+        "O motor de indução tem maior densidade de potência que o PMSM",
+        "O motor de indução desexcita-se em cruzeiro sem arrasto de ímanes"
+      ],
+      "answer": 3,
+      "explanation": "O PMSM oferece elevada densidade de binário e excelente eficiência em carga parcial no eixo principal, mas os seus ímanes permanentes induzem força contra-eletromotriz e perdas no ferro sempre que o rotor gira, mesmo sem pedido de binário. No eixo secundário — acionado apenas em acelerações fortes ou baixa aderência — um motor de indução permite desligar completamente a excitação do estator em cruzeiro, rodando em roda livre com perdas magnéticas praticamente nulas e sem necessidade de embraiagem mecânica. Adicionalmente, o motor de indução não depende de terras raras e suporta curtos-circuitos no inversor sem risco de travagem súbita por fluxo permanente.",
+      "tags": ["pmsm", "motor de indução", "veículos elétricos", "eficiência"]
+    },
+    {
+      "id": "aero-auto-tsiolkovsky-025",
+      "level": 7,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Equação de Tsiolkovsky",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Um estágio de foguete possui massa inicial de 20 t, massa final (seca) de 5 t e velocidade efetiva de exaustão ve = 3 000 m/s (Isp ≈ 306 s). Qual é o incremento de velocidade Δv ideal no vácuo?",
+      "options": [
+        "4,16 km/s",
+        "1,81 km/s",
+        "12,0 km/s",
+        "2,08 km/s"
+      ],
+      "answer": 0,
+      "explanation": "A equação do foguete de Tsiolkovsky estabelece que Δv = ve · ln(m0 / mf). Com razão de massas m0 / mf = 20 / 5 = 4 e ln(4) = 2 · ln(2) ≈ 1,3863, obtém-se Δv = 3 000 × 1,3863 ≈ 4 159 m/s, ou seja, 4,16 km/s. Os erros clássicos conduzem aos restantes valores: usar logaritmo decimal log10(4) ≈ 0,602 dá 1,81 km/s, multiplicar linearmente ve por 4 dá 12,0 km/s e usar ln(2) em vez de ln(4) dá 2,08 km/s. A dependência logarítmica explica por que ganhar Δv adicional exige crescimentos exponenciais na massa de propelente.",
+      "hint": "A equação de Tsiolkovsky relaciona Δv com o logaritmo natural da razão entre a massa inicial e a massa final.",
+      "tags": ["tsiolkovsky", "delta-v", "foguete", "propulsão"]
+    },
+    {
+      "id": "aero-auto-iso26262-026",
+      "level": 7,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Segurança funcional (ISO 26262)",
+      "mode": "pratico",
+      "profiles": ["automacao", "software", "eletrotecnia"],
+      "question": "Segundo a norma automóvel ISO 26262, o nível ASIL A corresponde ao grau de exigência de segurança funcional mais elevado, aplicado a sistemas críticos como a direção assistida elétrica e a travagem by-wire.",
+      "answer": false,
+      "explanation": "Na norma ISO 26262, os níveis de integridade de segurança automóvel (ASIL) crescem em rigor de ASIL A (menos exigente) até ASIL D (mais exigente), existindo ainda a classificação QM (Quality Management) para perigos sem requisitos adicionais de segurança funcional. O nível ASIL é determinado pela análise de perigos e avaliação de riscos (HARA) combinando severidade (S), probabilidade de exposição (E) e controlabilidade pelo condutor (C). Funções cuja falha pode causar perda de controlo imediata a alta velocidade — como travagem elétrica ou bloqueio involuntário da direção — são tipicamente classificadas como ASIL D, exigindo taxas de falha de hardware inferiores a 10 FIT (10⁻⁸ falhas/hora) e cobertura de diagnóstico de pelo menos 99%.",
+      "hint": "Verifica a ordem alfabética da escala ASIL desde o nível menos rigoroso até ao mais crítico.",
+      "tags": ["iso 26262", "asil", "segurança funcional", "automóvel"],
+      "ref": "ISO 26262"
+    },
+    {
+      "id": "aero-auto-mach-critico-027",
+      "level": 7,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Aerodinâmica transónica",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "No comportamento transónico representado para o coeficiente de arrasto CD em função do número de Mach de voo, como se define fisicamente o número de Mach crítico (M_cr)?",
+      "options": [
+        "Mach de voo em que todo o escoamento na fuselagem fica supersónico",
+        "Mach a partir do qual o motor deixa de admitir ar subsónico na entrada",
+        "Menor Mach de voo em que a velocidade local atinge Mach 1 no perfil",
+        "Mach em que a sustentação se anula por expansão térmica do ar"
+      ],
+      "answer": 2,
+      "explanation": "Ao contornar a curvatura do extradorso de uma asa, o ar acelera acima da velocidade do escoamento livre; o Mach crítico (M_cr, tipicamente entre 0,72 e 0,80 em aviões comerciais) é precisamente o menor Mach de voo em que o pico de velocidade local atinge Mach 1,0. Ligeiramente acima de M_cr, forma-se uma bolha supersónica terminada por uma onda de choque normal que interage com a camada limite e provoca a subida abrupta do arrasto de onda — o Mach de divergência de arrasto (M_dd). Para aumentar M_cr e M_dd sem penalizar a eficiência, os aviões modernos recorrem a asas em flecha e perfis supercríticos de extradorso mais plano.",
+      "hint": "O escoamento acelera localmente sobre o extradorso, atingindo a velocidade do som antes de a própria aeronave voar a Mach 1.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Gráfico do coeficiente de arrasto CD em função do número de Mach entre 0,5 e 1,1, com patamar subsónico baixo, marcador em M_cr, subida abrupta em M_dd e pico próximo de Mach 1,0",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M46 152 H296\"/><path d=\"M46 24 V152\"/><path d=\"M168 38 V152\" stroke-dasharray=\"4 5\"/><path d=\"M206 38 V152\" stroke-dasharray=\"4 5\"/></g><path d=\"M56 132 H168 C 186 132, 198 128, 206 116 C 224 90, 236 42, 256 38 C 270 36, 280 54, 292 64\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"168\" cy=\"132\" r=\"3.5\" fill=\"var(--sv-warn,#f4a261)\" stroke=\"none\"/><circle cx=\"206\" cy=\"116\" r=\"3.5\" fill=\"var(--sv-accent,#4cc9f0)\" stroke=\"none\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"40\" y=\"34\" text-anchor=\"end\">CD</text><text x=\"296\" y=\"170\" text-anchor=\"end\">Mach</text><text x=\"68\" y=\"168\" text-anchor=\"middle\">0,5</text><text x=\"168\" y=\"168\" text-anchor=\"middle\" fill=\"var(--sv-warn,#f4a261)\">M_cr</text><text x=\"206\" y=\"168\" text-anchor=\"middle\">M_dd</text><text x=\"256\" y=\"168\" text-anchor=\"middle\">1,0</text><text x=\"112\" y=\"122\" text-anchor=\"middle\">Subsónico</text><text x=\"264\" y=\"28\" text-anchor=\"middle\">Onda</text></g></svg>"
+      },
+      "tags": ["mach crítico", "transónico", "divergência de arrasto", "aerodinâmica"]
+    },
+    {
+      "id": "aero-auto-termica-regen-028",
+      "level": 7,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Gestão térmica e travagem regenerativa",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia", "automacao", "mecanica"],
+      "question": "Quando a bateria de iões de lítio se encontra muito fria (abaixo de 0 °C) ou próxima de 100% de estado de carga, o BMS restringe a potência de travagem regenerativa e o sistema compensa automaticamente com travagem hidráulica por atrito.",
+      "answer": true,
+      "explanation": "A travagem regenerativa impõe correntes de carga elevadas à bateria durante vários segundos. Abaixo de 0 °C, o aumento da resistência interna e a difusão lenta dos iões Li⁺ na grafite do ânodo criam forte risco de deposição de lítio metálico; perto de 100% de carga, não existe margem de tensão para absorver energia sem sobretensão. Nestas condições, o BMS comunica em tempo real o limite máximo de potência de carga ao módulo de controlo de travagem (brake blending), que mistura proporcionalmente pressão nos travões hidráulicos para manter a sensação de pedal e a distância de paragem consistentes.",
+      "hint": "Reflete sobre o facto de a travagem regenerativa ser, para a bateria, um pulso de carregamento rápido.",
+      "tags": ["gestão térmica", "travagem regenerativa", "bms", "baterias"]
+    },
+    {
+      "id": "aero-auto-foc-park-029",
+      "level": 8,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Controlo vetorial (FOC)",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia", "automacao", "robotica"],
+      "question": "No esquema de controlo vetorial orientado pelo campo (FOC) de um PMSM, qual é a função principal do bloco de transformação de Park alimentado pelo ângulo elétrico do rotor θe?",
+      "options": [
+        "Converter o binário de referência direto em pulsos PWM de frequência fixa",
+        "Passar as correntes para um referencial rotativo d-q (contínuo em regime)",
+        "Substituir os sensores de corrente por uma estimativa térmica do estator",
+        "Reduzir a frequência de comutação do inversor para um terço nos IGBT"
+      ],
+      "answer": 1,
+      "explanation": "A transformação de Clarke reduz as três correntes trifásicas equilibradas (ia, ib, ic) a duas componentes estacionárias ortogonais (iα, iβ) que continuam a oscilar à frequência elétrica do motor. A transformação de Park roda esse referencial à mesma velocidade angular do rotor usando θe, convertendo iα e iβ em grandezas contínuas (id, iq) em regime permanente — onde controladores PI clássicos atingem erro estacionário nulo. Além disso, alinhar o eixo d com o fluxo dos ímanes permite controlar o fluxo magnético através de id e o binário eletromagnético de forma independente através de iq, replicando o comportamento de um motor DC de excitação independente.",
+      "hint": "Considera a limitação de um controlador PI clássico ao seguir sinais sinusoidais de frequência variável versus grandezas contínuas.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Diagrama de blocos de controlo vetorial FOC: correntes trifásicas ia, ib, ic entram no bloco Clarke, passam ao bloco Park com entrada do ângulo elétrico teta e, seguem para dois controladores PI nos eixos d e q, depois Park inversa e modulador SVPWM para o inversor",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"62\" width=\"50\" height=\"44\" rx=\"6\"/><rect x=\"152\" y=\"34\" width=\"42\" height=\"34\" rx=\"6\"/><rect x=\"152\" y=\"96\" width=\"42\" height=\"34\" rx=\"6\"/><rect x=\"212\" y=\"62\" width=\"44\" height=\"44\" rx=\"6\"/><rect x=\"272\" y=\"62\" width=\"34\" height=\"44\" rx=\"6\"/></g><rect x=\"84\" y=\"62\" width=\"48\" height=\"44\" rx=\"6\" fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M68 84 H84\"/><path d=\"M132 74 H142 V51 H152\"/><path d=\"M132 94 H142 V113 H152\"/><path d=\"M194 51 H203 V74 H212\"/><path d=\"M194 113 H203 V94 H212\"/><path d=\"M256 84 H272\"/></g><g fill=\"none\" stroke=\"var(--sv-warn,#f4a261)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M108 154 V106\"/><path d=\"M108 154 H234 V106\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"11\" text-anchor=\"middle\"><text x=\"43\" y=\"88\">Clarke</text><text x=\"108\" y=\"88\" fill=\"var(--sv-accent,#4cc9f0)\">Park</text><text x=\"173\" y=\"55\">PI (d)</text><text x=\"173\" y=\"117\">PI (q)</text><text x=\"234\" y=\"88\">Park⁻¹</text><text x=\"289\" y=\"88\">PWM</text><text x=\"43\" y=\"48\">ia,ib,ic</text><text x=\"171\" y=\"170\" fill=\"var(--sv-warn,#f4a261)\">Ângulo do rotor θe</text></g></svg>"
+      },
+      "tags": ["foc", "transformação de park", "inversor", "pmsm", "controlo"]
+    },
+    {
+      "id": "aero-auto-canfd-030",
+      "level": 8,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "CAN e CAN FD",
+      "mode": "pratico",
+      "profiles": ["automacao", "software", "eletrotecnia"],
+      "question": "Em comparação com o CAN clássico (máximo de 8 bytes úteis e 1 Mbit/s), qual é a principal inovação arquitetural introduzida pelo protocolo CAN FD (Flexible Data-Rate)?",
+      "options": [
+        "Substitui o barramento diferencial de cobre por anel ótico unidirecional",
+        "Elimina a arbitragem por identificador a favor de janelas fixas TDMA",
+        "Alarga os dados para 1 500 bytes com taxa única de 100 Mbit/s na trama",
+        "Permite até 64 bytes por trama e taxa superior apenas na fase de dados"
+      ],
+      "answer": 3,
+      "explanation": "No CAN clássico, a taxa máxima está limitada a 1 Mbit/s pelo tempo de propagação ida-e-volta necessário para que a arbitragem não destrutiva bit a bit funcione corretamente entre todos os nós. O CAN FD preserva essa fase de arbitragem compatível à velocidade nominal (tipicamente 500 kbit/s), mas ativa o bit BRS (Bit Rate Switch) assim que um único nó ganha o barramento, acelerando a fase de dados e CRC até 2 a 8 Mbit/s (conforme a topologia) e transportando até 64 bytes por trama. Isto multiplica o débito efetivo e reduz a sobrecarga de cabeçalhos em aplicações ADAS e atualizações de firmware, sem abandonar o meio físico diferencial robusto.",
+      "hint": "Durante a arbitragem vários nós transmitem em simultâneo; depois de atribuído o barramento, apenas o emissor vencedor transmite os dados.",
+      "tags": ["can fd", "automóvel", "redes industriais", "arbitragem"],
+      "ref": "ISO 11898-1"
+    },
+    {
+      "id": "aero-auto-estagios-031",
+      "level": 8,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Estágios de foguetes",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Dividir um lançador espacial em múltiplos estágios descartáveis aumenta o Δv total alcançável porque elimina massa estrutural já inútil (tanques vazios e motores) antes de acelerar o propelente restante.",
+      "answer": true,
+      "explanation": "Num veículo de estágio único (SSTO), toda a estrutura dos tanques e os motores de grande impulso necessários à descolagem têm de ser acelerados até à velocidade orbital (~9,3 km/s incluindo perdas gravíticas e aerodinâmicas), impondo uma fração de massa estrutural quase inatingível com propelentes químicos. Ao separar o primeiro estágio quando o seu propelente se esgota, a razão de massas m0/mf do estágio superior melhora drasticamente na equação de Tsiolkovsky, permitindo ainda otimizar os motores superiores com tubeiras de alta expansão para o vácuo. O compromisso reside no aumento de complexidade, mecanismos pirotécnicos ou pneumáticos de separação e fiabilidade de ignição em altitude.",
+      "hint": "Avalia como muda a razão m0/mf do restante veículo ao descartar tanques vazios a meio da subida.",
+      "tags": ["estágios", "staging", "foguete", "delta-v"]
+    },
+    {
+      "id": "aero-auto-rodas-reacao-032",
+      "level": 8,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Controlo de atitude em satélites",
+      "mode": "pratico",
+      "profiles": ["aeroespacial", "robotica", "automacao"],
+      "question": "Num satélite estabilizado nos três eixos por rodas de reação como o ilustrado, por que razão é necessário acionar periodicamente magnetotorquers ou propulsores externos para dessaturar as rodas?",
+      "options": [
+        "Perturbações externas acumulam momento angular até à rotação máxima",
+        "As rodas de reação só geram binário num único sentido de rotação",
+        "A conservação de energia no vácuo trava as rodas após cada órbita",
+        "As rodas consomem propelente interno que precisa de ser purgado"
+      ],
+      "answer": 0,
+      "explanation": "As rodas de reação são atuadores puramente internos: ao acelerar uma roda num sentido, o corpo do satélite recebe um binário igual e oposto, conservando o momento angular total do conjunto. Contudo, perturbações ambientais externas — como pressão de radiação solar, arrasto atmosférico residual em órbita baixa e gradiente gravítico — exercem binários líquidos não nulos que se integram ao longo das órbitas, obrigando as rodas a girar cada vez mais depressa até atingirem o limite mecânico ou elétrico (saturação). Para descarregar (dessaturar) esse momento angular acumulado, é indispensável aplicar um binário externo ao satélite, interagindo com o campo geomagnético via magnetotorquers ou ejetando massa com propulsores.",
+      "hint": "Distingue atuadores que apenas trocam momento angular dentro do satélite daqueles que trocam momento angular com o ambiente externo.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Satélite em órbita com uma roda de reação interna no centro mostrando binário interno aplicado à roda e reação oposta no corpo, acompanhado por um bloco de magnetotorquer interagindo com linhas externas do campo magnético B",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"102\" y=\"48\" width=\"116\" height=\"94\" rx=\"6\"/><rect x=\"24\" y=\"76\" width=\"78\" height=\"38\" rx=\"3\"/><rect x=\"218\" y=\"76\" width=\"78\" height=\"38\" rx=\"3\"/></g><circle cx=\"160\" cy=\"92\" r=\"24\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"92\" r=\"4\" fill=\"var(--sv-accent,#4cc9f0)\" stroke=\"none\"/><g fill=\"none\" stroke=\"var(--sv-warn,#f4a261)\" stroke-width=\"1.25\" stroke-linecap=\"round\"><path d=\"M144 64 A 30 30 0 0 1 178 64\"/><path d=\"M174 122 A 30 30 0 0 1 142 122\"/><path d=\"M114 160 H206\" stroke-dasharray=\"4 4\"/></g><g fill=\"var(--sv-warn,#f4a261)\" stroke=\"none\"><path d=\"M180 65 L172 60 L175 68 Z\"/><path d=\"M140 121 L148 126 L145 118 Z\"/><path d=\"M208 160 L199 156 L199 164 Z\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"11\" text-anchor=\"middle\"><text x=\"63\" y=\"99\">Painel</text><text x=\"257\" y=\"99\">Painel</text><text x=\"160\" y=\"36\">Corpo do satélite</text><text x=\"160\" y=\"96\" fill=\"var(--sv-accent,#4cc9f0)\">Roda</text><text x=\"160\" y=\"175\" fill=\"var(--sv-warn,#f4a261)\">Binário externo (B / propulsor)</text></g></svg>"
+      },
+      "tags": ["controlo de atitude", "rodas de reação", "satélites", "dessaturação"]
+    },
+    {
+      "id": "aero-auto-tolerancia-dano-033",
+      "level": 9,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Tolerância ao dano estrutural",
+      "mode": "pratico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Na filosofia de projeto estrutural aeronáutico de tolerância ao dano (damage tolerance, CS/FAR 25.571), que critério define os intervalos de inspeção não destrutiva da estrutura primária?",
+      "options": [
+        "Uma fenda detetável não atingir o tamanho crítico antes de várias inspeções",
+        "Garantir que nenhuma microfenda poderá iniciar-se durante a vida do avião",
+        "Substituir a estrutura após um número fixo de ciclos sem ensaios não destrutivos",
+        "Dimensionar a célula apenas pela carga última estática com fator de 1,5"
+      ],
+      "answer": 0,
+      "explanation": "A tolerância ao dano assume de forma realista que defeitos ou fendas de fadiga podem surgir por fabrico, corrosão ou dano acidental em serviço. Utilizando a mecânica da fratura (como a lei de Paris para a taxa de propagação da/dN em função do fator de intensidade de tensão ΔK) e a tenacidade à fratura do material, calcula-se o número de ciclos necessários para uma fenda passar do limiar mínimo detetável por ultrassons ou correntes induzidas até ao tamanho crítico de resistência residual; os intervalos de inspeção são fixados numa fração desse tempo para garantir várias oportunidades de deteção. As opções B e C descrevem a filosofia safe-life (ainda usada em trens de aterragem de aço de altíssima resistência), enquanto D refere-se apenas ao dimensionamento estático à carga última.",
+      "hint": "Esta filosofia parte do pressuposto de que pequenas fendas podem existir e apoia-se na mecânica da fratura para gerir o seu crescimento.",
+      "tags": ["tolerância ao dano", "mecânica da fratura", "fadiga", "certificação"],
+      "ref": "EASA CS-25.571 / FAR 25.571"
+    },
+    {
+      "id": "aero-auto-afdx-034",
+      "level": 9,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Redes aviónicas AFDX",
+      "mode": "pratico",
+      "profiles": ["aeroespacial", "telecom", "software"],
+      "question": "A rede aviónica AFDX (ARINC 664 Parte 7) utiliza Ethernet partilhada com acesso CSMA/CD em modo best-effort, garantindo determinismo temporal através de retransmissões do protocolo TCP.",
+      "answer": false,
+      "explanation": "O AFDX elimina deliberadamente o acesso partilhado CSMA/CD e as retransmissões não limitadas do TCP, ambos incompatíveis com certificação de tempo real crítico. A arquitetura baseia-se em Ethernet comutada full-duplex sem colisões, com duas redes físicas redundantes independentes (A e B) e ligações virtuais (Virtual Links) de origem única e largura de banda estritamente limitada por dois parâmetros: o intervalo mínimo entre tramas (BAG) e o tamanho máximo de trama (Lmax). Os comutadores aplicam policiamento de tráfego (traffic policing) e escalonamento para assegurar uma latência máxima comprovável por cálculo de redes (network calculus), transportando os dados tipicamente sobre UDP/IP.",
+      "hint": "Pensa nos mecanismos que permitem provar um limite superior rigoroso de latência numa rede Ethernet certificável.",
+      "tags": ["afdx", "arinc 664", "aviónica", "tempo real"],
+      "ref": "ARINC 664 Part 7"
+    },
+    {
+      "id": "aero-auto-detonacao-035",
+      "level": 9,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Sensor de detonação (knock)",
+      "mode": "pratico",
+      "profiles": ["automacao", "mecanica", "eletrotecnia"],
+      "question": "Num motor a gasolina controlado por ECU, como identifica o algoritmo de controlo a detonação a partir do sinal de um sensor piezoelétrico montado no bloco, rejeitando o ruído mecânico normal de válvulas e injetores?",
+      "options": [
+        "Mede a componente contínua (DC) do sinal do sensor durante o escape",
+        "Usa janela angular após o PMS e filtro passa-banda na ressonância (5–15 kHz)",
+        "Aumenta o avanço de ignição em 8° quando o sinal cai abaixo de um limiar",
+        "Cruza o sensor da árvore de cames com a tensão da sonda lambda traseira"
+      ],
+      "answer": 1,
+      "explanation": "A detonação corresponde à autoignição súbita da mistura final ainda não queimada, gerando ondas de pressão que excitam os modos acústicos naturais da cavidade do cilindro (tipicamente entre 5 kHz e 15 kHz, inversamente proporcionais ao diâmetro do cilindro). Para distinguir esse fenómeno do ruído de impacto das válvulas e da injeção, a ECU abre uma janela angular estreita (knock window, por exemplo de 5° a 60° após o PMS de combustão de cada cilindro), filtra o sinal na banda ressonante e integra a energia comparando-a com um fundo de ruído adaptativo. Quando a detonação é confirmada, a ECU atrasa (e nunca avança) o ponto de ignição do cilindro afetado em alguns graus, recuperando-o depois lentamente.",
+      "hint": "A detonação acontece num intervalo angular bem delimitado do ciclo e excita modos de vibração próprios da geometria do cilindro.",
+      "tags": ["detonação", "knock", "ecu", "combustão", "processamento de sinal"]
+    },
+    {
+      "id": "aero-auto-winglets-036",
+      "level": 9,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Dispositivos de ponta de asa",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Qual é o mecanismo aerodinâmico pelo qual os winglets ilustrados conseguem reduzir o arrasto total de uma aeronave comercial em cruzeiro, apesar de acrescentarem área molhada e arrasto de atrito?",
+      "options": [
+        "Eliminam por completo os vórtices de ponta igualando a pressão na asa",
+        "Mantêm a camada limite laminar desde o bordo de ataque ao bordo de fuga",
+        "Aumentam o Mach crítico reduzindo o ângulo de flecha na raiz da asa",
+        "Aumentam o alongamento efetivo e reduzem o arrasto induzido mais que o atrito"
+      ],
+      "answer": 3,
+      "explanation": "Pelo teorema de Helmholtz, qualquer asa finita que produza sustentação tem de libertar vorticidade na esteira, pelo que nenhum dispositivo elimina totalmente os vórtices de ponta. O winglet atua como uma superfície aerodinâmica vertical ou inclinada que reduz o escoamento cruzado em torno da ponta, dispersa o núcleo do vórtice e aumenta o alongamento efetivo da asa sem ultrapassar os limites de envergadura das portas de embarque nos aeroportos. Adicionalmente, imerso no escoamento rotacional local da ponta, o perfil do winglet gera uma força aerodinâmica inclinada ligeiramente para a frente (semelhante a uma vela em bolina), compensando amplamente o pequeno acréscimo de arrasto de atrito e o ligeiro peso estrutural na raiz da asa.",
+      "hint": "Uma asa finita com sustentação não consegue anular a vorticidade libertada, mas pode alterar a sua distribuição e o alongamento efetivo.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Vista frontal da ponta de uma asa com winglet inclinado para cima, indicando maior pressão no intradorso, menor pressão no extradorso, seta curva do escoamento vortical e vetor de escoamento induzido descendente",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><path d=\"M24 122 L198 112 L248 44 L260 48 L212 126 L24 138 Z\" fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linejoin=\"round\"/><g fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M228 134 C 266 132, 286 98, 276 62 C 270 42, 248 28, 224 34\"/><path d=\"M120 46 V86\"/></g><g fill=\"var(--sv-accent,#4cc9f0)\" stroke=\"none\"><path d=\"M220 35 L230 30 L229 39 Z\"/><path d=\"M120 90 L115 80 L125 80 Z\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"132\" y=\"68\" fill=\"var(--sv-accent,#4cc9f0)\">Downwash (wi)</text><text x=\"82\" y=\"106\">p menor</text><text x=\"82\" y=\"156\">p maior</text><text x=\"266\" y=\"150\" text-anchor=\"middle\">Vórtice</text><text x=\"204\" y=\"62\" text-anchor=\"end\" fill=\"var(--sv-warn,#f4a261)\">Winglet</text></g></svg>"
+      },
+      "tags": ["winglets", "vórtice de ponta", "arrasto induzido", "aerodinâmica"]
+    },
+    {
+      "id": "aero-auto-rad-seu-sel-037",
+      "level": 10,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Ambiente de radiação e SEU",
+      "mode": "pratico",
+      "profiles": ["aeroespacial", "eletrotecnia", "software"],
+      "question": "Em eletrónica de satélites exposta a iões pesados e protões energéticos, combinar redundância modular tripla (TMR) com scrubbing periódico da memória protege contra Single Event Upsets (SEU), mas não evita por si só danos térmicos provocados por um Single Event Latchup (SEL).",
+      "answer": true,
+      "explanation": "Um SEU é um erro transitório não destrutivo (soft error) em que a carga depositada por uma partícula ionizante inverte o estado lógico de uma célula SRAM ou flip-flop; a votação maioritária em TMR mascara a falha em tempo real e o scrubbing corrige os bits afetados antes que se acumulem erros em múltiplos módulos. Já um Single Event Latchup (SEL) ocorre em tecnologia CMOS bulk quando uma partícula dispara a estrutura tirístor parasita PNPN entre a alimentação e a massa, criando um caminho de baixa impedância com corrente elevada e risco de destruição térmica permanente. A mitigação de SEL exige tecnologias imunes (como silício sobre isolante, SOI, ou substrato epitaxial) ou circuitos rápidos de deteção de sobrecorrente que cortam e repõem a alimentação (power cycling).",
+      "hint": "Distingue falhas lógicas reversíveis em elementos de memória (soft errors) do disparo de estruturas parasitas PNPN na alimentação CMOS.",
+      "tags": ["radiação espacial", "seu", "sel", "tmr", "satélites"],
+      "ref": "ECSS-E-ST-10-12C"
+    },
+    {
+      "id": "aero-auto-eficiencia-propulsiva-038",
+      "level": 10,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Eficiência propulsiva",
+      "mode": "teorico",
+      "profiles": ["aeroespacial", "mecanica"],
+      "question": "Em cruzeiro a v0 = 250 m/s, um turbofan de elevada razão de diluição descarrega o seu caudal mássico a uma velocidade média equivalente de jato vj = 375 m/s. Qual é a eficiência propulsiva ideal ηp deste escoamento?",
+      "options": [
+        "80%",
+        "67%",
+        "50%",
+        "40%"
+      ],
+      "answer": 0,
+      "explanation": "A eficiência propulsiva ideal compara a potência útil de impulso Pu = F · v0 = ṁ(vj − v0)v0 com a taxa de energia cinética fornecida ao escoamento ΔEc = ½·ṁ(vj² − v0²), simplificando-se para ηp = 2·v0 / (vj + v0) = 2 / (1 + vj/v0). Para v0 = 250 m/s e vj = 375 m/s, obtém-se ηp = (2 × 250) / (250 + 375) = 500 / 625 = 0,80, isto é, 80%. Os distratores derivam de erros frequentes: 67% resulta de calcular simplesmente v0/vj, 40% de omitir o fator 2 na fórmula e 50% corresponde a um jato bem mais rápido (vj = 750 m/s, típico de um turbojato puro). Esta relação demonstra matematicamente por que aumentar a razão de diluição aproxima vj de v0 e eleva ηp.",
+      "hint": "Relaciona a potência útil de impulso ṁ·(vj − v0)·v0 com a variação da potência cinética ½·ṁ·(vj² − v0²).",
+      "tags": ["eficiência propulsiva", "turbofan", "propulsão", "cálculo"]
+    },
+    {
+      "id": "aero-auto-fbw-dissimilar-039",
+      "level": 10,
+      "type": "mc",
+      "topic": "aero-auto",
+      "subtopic": "Fly-by-wire e redundância",
+      "mode": "pratico",
+      "profiles": ["aeroespacial", "automacao", "software"],
+      "question": "Nos computadores de controlo de voo fly-by-wire comerciais com arquitetura COM/MON e hardware/software dissimilares como a ilustrada, contra que classe de falhas protege a dissimilitude que a simples replicação idêntica (N-modular) não consegue mitigar?",
+      "options": [
+        "Entupimento físico de um único tubo de Pitot por formação de gelo",
+        "Fuga hidráulica num único atuador de superfície de controlo",
+        "Falhas sistemáticas de modo comum (bugs de software ou microarquitetura)",
+        "Corte simultâneo de todos os geradores elétricos e baterias de bordo"
+      ],
+      "answer": 2,
+      "explanation": "A redundância homogénea (replicar três computadores idênticos com o mesmo código) protege eficazmente contra falhas físicas aleatórias independentes, mas é totalmente vulnerável a erros sistemáticos: perante a mesma condição limite de voo, todos os canais executariam o mesmo defeito de software ou errata do processador em uníssono, enganando o votador. Por isso, arquiteturas certificadas ao nível DAL A (DO-178C / DO-254) empregam canais COM (comando) e MON (monitorização) com processadores distintos, compiladores diferentes e equipas de desenvolvimento de software independentes. Entupimentos de sensores ou fugas hidráulicas resolvem-se por redundância física e segregação espacial, não sendo exclusivos da dissimilitude de código.",
+      "hint": "Pensa no que acontece quando três computadores idênticos recebem os mesmos dados de entrada e contêm exatamente o mesmo erro de algoritmo.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Arquitetura fly-by-wire com dois computadores dissimilares (Computador 1 com par COM/MON em CPU A e Software 1; Computador 2 com par COM/MON em CPU B e Software 2) ligados a um bloco de consolidação e a atuadores independentes",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"24\" width=\"126\" height=\"60\" rx=\"6\"/><rect x=\"18\" y=\"106\" width=\"126\" height=\"60\" rx=\"6\"/><rect x=\"250\" y=\"34\" width=\"52\" height=\"42\" rx=\"6\"/><rect x=\"250\" y=\"114\" width=\"52\" height=\"42\" rx=\"6\"/></g><rect x=\"168\" y=\"64\" width=\"56\" height=\"62\" rx=\"6\" fill=\"var(--sv-fill,#172230)\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\"><path d=\"M81 24 V84\"/><path d=\"M81 106 V166\"/></g><g fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M144 54 H156 V84 H168\"/><path d=\"M144 136 H156 V106 H168\"/><path d=\"M224 84 H237 V55 H250\"/><path d=\"M224 106 H237 V135 H250\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"11\" text-anchor=\"middle\"><text x=\"50\" y=\"48\">COM 1</text><text x=\"112\" y=\"48\">MON 1</text><text x=\"81\" y=\"72\" fill=\"var(--sv-accent,#4cc9f0)\">CPU A · SW 1</text><text x=\"50\" y=\"130\">COM 2</text><text x=\"112\" y=\"130\">MON 2</text><text x=\"81\" y=\"154\" fill=\"var(--sv-warn,#f4a261)\">CPU B · SW 2</text><text x=\"196\" y=\"92\">Votação</text><text x=\"196\" y=\"106\">/ Sel.</text><text x=\"276\" y=\"59\">Atuador</text><text x=\"276\" y=\"139\">Atuador</text></g></svg>"
+      },
+      "tags": ["fly-by-wire", "redundância", "dissimilitude", "do-178c", "aviónica"],
+      "ref": "RTCA DO-178C / ARP4754A"
+    },
+    {
+      "id": "aero-auto-field-weakening-040",
+      "level": 10,
+      "type": "tf",
+      "topic": "aero-auto",
+      "subtopic": "Enfraquecimento de campo em PMSM",
+      "mode": "pratico",
+      "profiles": ["eletrotecnia", "automacao"],
+      "question": "Num motor síncrono de ímanes permanentes (PMSM) comandado por FOC, para ultrapassar a velocidade base sem exceder o limite de tensão do barramento DC, o controlador injeta uma corrente de eixo direto id positiva de modo a reforçar o fluxo no entreferro.",
+      "answer": false,
+      "explanation": "Acima da velocidade base, a força contra-eletromotriz induzida pelos ímanes permanentes (proporcional a ωe · ψpm) aproxima-se do teto de tensão sintetizável pelo inversor (V_dc / √3 em modulação vetorial espacial). Para continuar a acelerar na região de potência constante, o controlador FOC injeta uma corrente de eixo direto id negativa (desmagnetizante), cujo fluxo Ld · id se opõe ao fluxo dos ímanes permanentes e reduz o fluxo resultante ψd = ψpm + Ld · id — técnica conhecida por enfraquecimento de campo (field weakening). Injetar id positiva aumentaria ainda mais o fluxo e a tensão induzida, saturando o inversor; acresce que em velocidade muito alta a falha súbita do inversor (ASC ou estado aberto) tem de ser cuidadosamente gerida para evitar sobretensão destrutiva no barramento DC.",
+      "hint": "Lembra-te de que a tensão induzida cresce com o produto da velocidade angular pelo fluxo resultante ao longo do eixo d.",
+      "tags": ["field weakening", "foc", "pmsm", "inversor", "veículos elétricos"]
+    }
+  ]
+}

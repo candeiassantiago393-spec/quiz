@@ -1,0 +1,472 @@
+{
+  "pack": "fundamentos",
+  "title": "Fundamentos & Base Académica",
+  "version": 1,
+  "questions": [
+    {
+      "id": "fundamentos-conducao-001",
+      "level": 1,
+      "type": "tf",
+      "topic": "fundamentos",
+      "subtopic": "Condução elétrica",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Num condutor metálico, a corrente elétrica é transportada essencialmente por eletrões livres da banda de condução.",
+      "answer": true,
+      "explanation": "Nos metais, os átomos cedem eletrões de valência a uma nuvem deslocalizada que preenche parcialmente a banda de condução. São esses portadores negativos que derivam sob a ação de um campo elétrico e constituem a corrente. Os iões positivos permanecem fixos na rede cristalina e só vibram termicamente, contribuindo para a resistividade e não para o transporte de carga. Em eletrólitos ou semicondutores dopados o cenário muda: há iões ou lacunas a participar no transporte.",
+      "tags": [
+        "corrente",
+        "eletrões",
+        "metais"
+      ]
+    },
+    {
+      "id": "fundamentos-unidades-002",
+      "level": 1,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Grandezas e unidades",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia",
+        "mecanica"
+      ],
+      "question": "Qual destas grandezas é medida em siemens (S)?",
+      "options": [
+        "Fluxo magnético",
+        "Condutância",
+        "Indutância",
+        "Capacidade elétrica"
+      ],
+      "answer": 1,
+      "explanation": "O siemens é a unidade de condutância, o inverso do ohm: 1 S = 1 Ω⁻¹. A indutância mede-se em henry (H), a capacidade em farad (F) e o fluxo magnético em weber (Wb). Em análise nodal trabalha-se frequentemente com condutâncias em vez de resistências, porque as equações de nós ficam lineares em G = 1/R e a matriz de admitâncias monta-se por inspeção.",
+      "tags": [
+        "SI",
+        "condutância"
+      ]
+    },
+    {
+      "id": "fundamentos-serie-003",
+      "level": 2,
+      "type": "tf",
+      "topic": "fundamentos",
+      "subtopic": "Associação de componentes",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Em dois condensadores ligados em série, a capacidade equivalente é maior do que a de cada condensador individual.",
+      "answer": false,
+      "explanation": "Em série, as capacidades combinam-se pelo inverso: 1/Ceq = 1/C1 + 1/C2, portanto Ceq é sempre menor do que a menor das capacidades. Fisicamente, colocar condensadores em série equivale a aumentar a distância efetiva entre armaduras, o que reduz a capacidade. É o comportamento oposto ao das resistências, e é em paralelo que as capacidades se somam diretamente.",
+      "tags": [
+        "condensadores",
+        "série",
+        "paralelo"
+      ]
+    },
+    {
+      "id": "fundamentos-ohm-004",
+      "level": 2,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Lei de Ohm",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia",
+        "automacao"
+      ],
+      "question": "Uma resistência de 220 Ω é percorrida por uma corrente de 50 mA. Que tensão existe aos seus terminais?",
+      "options": [
+        "4,4 V",
+        "110 V",
+        "1,1 V",
+        "11 V"
+      ],
+      "answer": 3,
+      "explanation": "Aplicando a lei de Ohm, U = R · I = 220 × 0,050 = 11 V. O erro mais comum é tratar os 50 mA como 50 A ou esquecer o fator 10⁻³, o que desloca o resultado por três ordens de grandeza. Vale notar que a potência dissipada é P = U · I = 11 × 0,05 = 0,55 W, pelo que uma resistência de 1/4 W seria insuficiente nesta aplicação.",
+      "tags": [
+        "lei de ohm",
+        "cálculo"
+      ]
+    },
+    {
+      "id": "fundamentos-divisor-005",
+      "level": 3,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Divisor de tensão",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia",
+        "automacao"
+      ],
+      "question": "No divisor resistivo do diagrama, qual é a tensão Vout em vazio (sem carga ligada)?",
+      "options": [
+        "12 V",
+        "4 V",
+        "8 V",
+        "6 V"
+      ],
+      "answer": 2,
+      "explanation": "Em vazio não circula corrente pelo terminal de saída, pelo que R1 e R2 estão em série e percorridos pela mesma corrente I = 12 / (1 k + 2 k) = 4 mA. A tensão em R2 é Vout = 12 × R2/(R1+R2) = 12 × 2/3 = 8 V. O erro frequente é inverter a razão e usar R1 no numerador, obtendo 4 V. Assim que uma carga comparável a R2 for ligada, a saída afunda, porque a resistência de Thévenin do divisor é R1∥R2 = 667 Ω.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Fonte de 12 V a alimentar R1 de 1 kΩ em série com R2 de 2 kΩ; a saída Vout é recolhida no nó entre as duas resistências",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M70 30 H230\"/><path d=\"M70 162 H230\"/><path d=\"M70 30 V66\"/><path d=\"M70 78 V162\"/><path d=\"M54 66 H86\"/><path d=\"M62 78 H78\"/><path d=\"M230 30 V46\"/><rect x=\"216\" y=\"46\" width=\"28\" height=\"40\" rx=\"3\"/><path d=\"M230 86 V106\"/><rect x=\"216\" y=\"106\" width=\"28\" height=\"40\" rx=\"3\"/><path d=\"M230 146 V162\"/><path d=\"M230 96 H272\"/><path d=\"M150 162 V172\"/><path d=\"M138 172 H162\"/><path d=\"M142 177 H158\"/><path d=\"M146 182 H154\"/></g><circle cx=\"272\" cy=\"96\" r=\"3.5\" fill=\"var(--sv-accent,#4cc9f0)\" stroke=\"none\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"13\"><text x=\"46\" y=\"60\" text-anchor=\"end\">12 V</text><text x=\"206\" y=\"64\" text-anchor=\"end\">R1</text><text x=\"206\" y=\"80\" text-anchor=\"end\">1 kΩ</text><text x=\"206\" y=\"124\" text-anchor=\"end\">R2</text><text x=\"206\" y=\"140\" text-anchor=\"end\">2 kΩ</text><text x=\"282\" y=\"100\" fill=\"var(--sv-accent,#4cc9f0)\">Vout</text></g></svg>"
+      },
+      "tags": [
+        "divisor de tensão",
+        "série",
+        "thévenin"
+      ]
+    },
+    {
+      "id": "fundamentos-kirchhoff-006",
+      "level": 3,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Leis de Kirchhoff",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia",
+        "automacao"
+      ],
+      "question": "Aplicando a lei dos nós ao nó representado, qual é o valor de I4?",
+      "options": [
+        "8,5 A",
+        "4,5 A",
+        "1,5 A",
+        "3,5 A"
+      ],
+      "answer": 1,
+      "explanation": "A lei dos nós de Kirchhoff traduz a conservação da carga: a soma das correntes que entram iguala a soma das que saem. Aqui entram I1 = 5 A e I3 = 1,5 A e sai I2 = 2 A, logo I4 = 5 + 1,5 − 2 = 4,5 A. O erro típico é somar todas as correntes sem atender ao sentido das setas, obtendo 8,5 A. O nó não acumula carga porque a sua capacidade parasita é desprezável à frequência de trabalho; é essa aproximação que torna a lei exata em análise de circuitos concentrados.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Nó de circuito com quatro ramos: I1 de 5 A a entrar pela esquerda, I3 de 1,5 A a entrar por cima, I2 de 2 A a sair pela direita e I4 desconhecida a sair por baixo",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M30 95 H290\"/><path d=\"M160 28 V162\"/></g><circle cx=\"160\" cy=\"95\" r=\"5\" fill=\"var(--sv-line,#e8eef5)\" stroke=\"none\"/><g fill=\"var(--sv-accent,#4cc9f0)\" stroke=\"none\"><path d=\"M104 95 L90 88 L90 102 Z\"/><path d=\"M242 95 L228 88 L228 102 Z\"/><path d=\"M160 60 L153 46 L167 46 Z\"/><path d=\"M160 150 L153 136 L167 136 Z\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"13\"><text x=\"32\" y=\"84\">I1 = 5 A</text><text x=\"288\" y=\"84\" text-anchor=\"end\">I2 = 2 A</text><text x=\"172\" y=\"40\">I3 = 1,5 A</text><text x=\"172\" y=\"156\">I4 = ?</text></g></svg>"
+      },
+      "tags": [
+        "kirchhoff",
+        "lei dos nós",
+        "conservação da carga"
+      ]
+    },
+    {
+      "id": "fundamentos-potencia-007",
+      "level": 4,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Potência e energia",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Um aquecedor resistivo de 2 000 W ligado a 230 V funciona 3 horas por dia. Qual o consumo mensal aproximado (30 dias)?",
+      "options": [
+        "18 kWh",
+        "1 800 kWh",
+        "180 kWh",
+        "60 kWh"
+      ],
+      "answer": 2,
+      "explanation": "A energia é o produto da potência pelo tempo: 2 kW × 3 h = 6 kWh por dia, e 6 × 30 = 180 kWh por mês. A tensão de 230 V é informação redundante para este cálculo, servindo apenas para determinar a corrente (I = 2000/230 ≈ 8,7 A) e dimensionar o circuito, que exigiria condutor de 1,5 mm² e disjuntor de 10 A. Confundir kW com kWh é o erro clássico: o primeiro é um caudal de energia, o segundo é o volume acumulado que aparece na fatura.",
+      "tags": [
+        "potência",
+        "energia",
+        "kWh"
+      ]
+    },
+    {
+      "id": "fundamentos-rms-008",
+      "level": 4,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Corrente alternada",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "A forma de onda sinusoidal representada tem um valor de pico de 325 V. Qual é o seu valor eficaz?",
+      "options": [
+        "460 V",
+        "325 V",
+        "162 V",
+        "230 V"
+      ],
+      "answer": 3,
+      "explanation": "Para uma sinusoide pura, o valor eficaz é Vrms = Vp/√2 = 325/1,414 ≈ 230 V, que é precisamente a tensão nominal da rede europeia segundo a norma IEC 60038. O valor eficaz define-se como a tensão contínua que dissiparia a mesma potência média numa resistência, e é por isso que os multímetros em modo AC o apresentam. Atenção: o fator 1/√2 só é válido para sinusoides; para ondas quadradas Vrms = Vp e para triangulares Vrms = Vp/√3.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Dois períodos de uma tensão sinusoidal com eixos de tempo e tensão, linha tracejada no valor de pico de 325 V e período de 20 ms indicado",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\"><path d=\"M40 100 H304\"/><path d=\"M40 24 V160\"/><path d=\"M40 46 H300\" stroke-dasharray=\"4 5\"/><path d=\"M40 168 V178\"/><path d=\"M170 168 V178\"/><path d=\"M40 173 H170\"/></g><path d=\"M40 100 C 63.4 28.2, 81.6 28.2, 105 100 C 128.4 171.8, 146.6 171.8, 170 100 C 193.4 28.2, 211.6 28.2, 235 100 C 258.4 171.8, 276.6 171.8, 300 100\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"44\" y=\"34\">v(t)</text><text x=\"300\" y=\"116\" text-anchor=\"end\">t</text><text x=\"300\" y=\"40\" text-anchor=\"end\">Vp = 325 V</text><text x=\"178\" y=\"178\">T = 20 ms</text></g></svg>"
+      },
+      "tags": [
+        "rms",
+        "sinusoide",
+        "rede elétrica"
+      ]
+    },
+    {
+      "id": "fundamentos-rc-009",
+      "level": 5,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Resposta em frequência",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia",
+        "automacao",
+        "telecom"
+      ],
+      "question": "Qual é a frequência de corte a −3 dB do filtro RC passa-baixo representado?",
+      "options": [
+        "1 000 Hz",
+        "1 592 Hz",
+        "15,9 Hz",
+        "159 Hz"
+      ],
+      "answer": 3,
+      "explanation": "A frequência de corte de um RC de primeira ordem é fc = 1/(2πRC) = 1/(2π × 10×10³ × 100×10⁻⁹) ≈ 159 Hz. O erro mais comum é esquecer o fator 2π e calcular apenas 1/(RC) = 1 000 rad/s, confundindo frequência angular em rad/s com frequência em hertz. Nesta frequência o ganho cai para 1/√2 (−3 dB) e a fase atrasa exatamente 45°; acima dela a atenuação progride a −20 dB por década.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Filtro RC passa-baixo: resistência de 10 kΩ em série entre Vin e o nó de saída, condensador de 100 nF desse nó para a massa, saída Vout em paralelo com o condensador",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-line,#e8eef5)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M40 56 H100\"/><rect x=\"100\" y=\"42\" width=\"44\" height=\"28\" rx=\"3\"/><path d=\"M144 56 H286\"/><path d=\"M200 56 V92\"/><path d=\"M180 92 H220\"/><path d=\"M180 104 H220\"/><path d=\"M200 104 V144\"/><path d=\"M40 144 H286\"/><path d=\"M120 144 V156\"/><path d=\"M108 156 H132\"/><path d=\"M113 161 H127\"/><path d=\"M118 166 H122\"/></g><g fill=\"var(--sv-accent,#4cc9f0)\" stroke=\"none\"><circle cx=\"40\" cy=\"56\" r=\"3.5\"/><circle cx=\"40\" cy=\"144\" r=\"3.5\"/><circle cx=\"286\" cy=\"56\" r=\"3.5\"/><circle cx=\"286\" cy=\"144\" r=\"3.5\"/></g><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"122\" y=\"32\" text-anchor=\"middle\">R = 10 kΩ</text><text x=\"228\" y=\"102\">C = 100 nF</text><text x=\"40\" y=\"34\" text-anchor=\"middle\">Vin</text><text x=\"286\" y=\"34\" text-anchor=\"middle\">Vout</text></g></svg>"
+      },
+      "tags": [
+        "filtro",
+        "rc",
+        "frequência de corte"
+      ]
+    },
+    {
+      "id": "fundamentos-thevenin-010",
+      "level": 5,
+      "type": "tf",
+      "topic": "fundamentos",
+      "subtopic": "Teoremas de circuitos",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "O teorema de Thévenin permite substituir qualquer rede linear de dois terminais por uma fonte de tensão em série com uma impedância, mas deixa de ser aplicável se a rede contiver elementos não lineares.",
+      "answer": true,
+      "explanation": "A equivalência de Thévenin assenta na linearidade e na superposição, pelo que exige que todos os elementos internos sejam lineares — resistências, condensadores, bobinas e fontes controladas lineares. Um díodo ou um transístor em comutação viola essa hipótese e a rede deixa de ter um equivalente de Thévenin global. Na prática linearizam-se esses elementos em torno de um ponto de funcionamento, obtendo um equivalente de pequenos sinais válido apenas localmente.",
+      "tags": [
+        "thévenin",
+        "linearidade",
+        "superposição"
+      ]
+    },
+    {
+      "id": "fundamentos-sinais-011",
+      "level": 6,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Sinais e sistemas",
+      "mode": "teorico",
+      "profiles": [
+        "automacao",
+        "telecom",
+        "software"
+      ],
+      "question": "Um sistema linear invariante no tempo (LIT) é totalmente caracterizado por qual destas entidades?",
+      "options": [
+        "A sua resposta impulsional h(t)",
+        "A sua resposta a um escalão unitário no instante inicial",
+        "O valor do ganho estático em regime permanente",
+        "A amplitude da sua resposta a uma sinusoide de 1 Hz"
+      ],
+      "answer": 0,
+      "explanation": "Num sistema LIT, qualquer entrada pode ser decomposta numa soma de impulsos deslocados e ponderados, pelo que a saída é o integral de convolução y(t) = x(t) ∗ h(t). Conhecer h(t) é portanto conhecer o sistema por completo. A resposta ao escalão também o caracteriza, mas só porque é o integral de h(t) — a opção está incorreta por restringir a resposta ao instante inicial. O ganho estático e um único ponto da resposta em frequência são apenas amostras pontuais de informação muito mais rica.",
+      "tags": [
+        "lit",
+        "convolução",
+        "resposta impulsional"
+      ]
+    },
+    {
+      "id": "fundamentos-trifasico-012",
+      "level": 6,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Sistemas trifásicos",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Numa rede trifásica equilibrada de 400 V entre fases, uma carga em estrela equilibrada absorve 10 A por fase com fator de potência 0,8. Qual é a potência ativa total?",
+      "options": [
+        "3,20 kW",
+        "5,54 kW",
+        "9,60 kW",
+        "6,93 kW"
+      ],
+      "answer": 1,
+      "explanation": "A potência ativa trifásica é P = √3 · U · I · cos φ = 1,732 × 400 × 10 × 0,8 ≈ 5 543 W, ou seja 5,54 kW. Os distratores correspondem a erros habituais: 6,93 kW resulta de omitir o fator de potência, 9,60 kW de usar 3 em vez de √3 com a tensão de fase, e 3,20 kW de tratar o sistema como monofásico. Note-se que U é a tensão composta (400 V) e a tensão de fase na estrela é 400/√3 ≈ 231 V.",
+      "tags": [
+        "trifásico",
+        "fator de potência",
+        "potência ativa"
+      ]
+    },
+    {
+      "id": "fundamentos-cabo-013",
+      "level": 7,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Dimensionamento de condutores",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "Num circuito monofásico de 230 V com cabo de cobre de 2,5 mm² e 40 m de comprimento a transportar 16 A, qual é a queda de tensão aproximada? (ρ do cobre ≈ 0,0175 Ω·mm²/m)",
+      "options": [
+        "9,0 V (≈3,9%)",
+        "4,5 V (≈2,0%)",
+        "18 V (≈7,8%)",
+        "2,2 V (≈1,0%)"
+      ],
+      "answer": 0,
+      "explanation": "O comprimento a considerar é o do percurso de ida e volta, ou seja 80 m. A resistência é R = ρ·L/S = 0,0175 × 80 / 2,5 = 0,56 Ω e a queda ΔU = R·I = 0,56 × 16 ≈ 9,0 V, cerca de 3,9% de 230 V. Contar apenas 40 m é o erro clássico e conduz a 4,5 V. As RTIEBT limitam a queda a 3% em circuitos de iluminação e 5% em usos gerais, pelo que este circuito está no limite e justificaria subir para 4 mm².",
+      "hint": "O condutor neutro também tem resistência e a corrente tem de regressar à fonte.",
+      "tags": [
+        "queda de tensão",
+        "rtiebt",
+        "dimensionamento"
+      ],
+      "ref": "RTIEBT / IEC 60364"
+    },
+    {
+      "id": "fundamentos-amortecimento-014",
+      "level": 8,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Sistemas de segunda ordem",
+      "mode": "teorico",
+      "profiles": [
+        "automacao",
+        "robotica",
+        "mecanica"
+      ],
+      "question": "A resposta ao escalão representada apresenta uma sobrelevação máxima de 16,3%. Qual é o coeficiente de amortecimento ζ do sistema?",
+      "options": [
+        "0,5",
+        "0,16",
+        "0,7",
+        "0,25"
+      ],
+      "answer": 0,
+      "explanation": "Para um sistema de segunda ordem subamortecido, a sobrelevação é Mp = exp(−πζ/√(1−ζ²)). Resolvendo para Mp = 0,163 obtém-se ζ = 0,5, um dos pares notáveis que vale a pena memorizar, juntamente com ζ = 0,7 → 4,6% e ζ = 0,25 → 44%. Confundir 16,3% com o próprio valor de ζ é o erro mais comum. Note-se que a sobrelevação depende apenas de ζ e não da frequência natural ωn, que fixa a escala temporal da resposta mas não a sua forma.",
+      "hint": "A sobrelevação de um sistema de segunda ordem não depende de ωn, apenas de ζ.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Resposta ao escalão de um sistema de segunda ordem subamortecido, com sobrelevação acima do valor final tracejado e oscilação decrescente até ao regime permanente",
+        "svg": "<svg viewBox=\"0 0 320 190\" role=\"img\"><g fill=\"none\" stroke=\"var(--sv-dim,#5a6b7d)\" stroke-width=\"1.25\"><path d=\"M40 150 H304\"/><path d=\"M40 30 V150\"/><path d=\"M40 70 H300\" stroke-dasharray=\"4 5\"/><path d=\"M40 57 H110\" stroke-dasharray=\"3 4\"/></g><path d=\"M40 150 C 66 150, 76 57, 105 57 C 130 57, 134 73, 158 73 C 180 73, 184 67, 206 67 C 232 67, 244 70, 300 70\" fill=\"none\" stroke=\"var(--sv-accent,#4cc9f0)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"105\" cy=\"57\" r=\"3.5\" fill=\"var(--sv-accent,#4cc9f0)\" stroke=\"none\"/><g fill=\"var(--sv-text,#9fb3c6)\" stroke=\"none\" font-family=\"system-ui,sans-serif\" font-size=\"12\"><text x=\"44\" y=\"26\">y(t)</text><text x=\"300\" y=\"166\" text-anchor=\"end\">t</text><text x=\"300\" y=\"64\" text-anchor=\"end\">valor final</text><text x=\"112\" y=\"46\">Mp = 16,3%</text></g></svg>"
+      },
+      "tags": [
+        "segunda ordem",
+        "sobrelevação",
+        "controlo"
+      ]
+    },
+    {
+      "id": "fundamentos-superposicao-015",
+      "level": 7,
+      "type": "tf",
+      "topic": "fundamentos",
+      "subtopic": "Análise de circuitos",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia"
+      ],
+      "question": "O princípio da superposição pode ser aplicado para calcular a potência dissipada numa resistência, somando as potências devidas a cada fonte considerada isoladamente.",
+      "answer": false,
+      "explanation": "A superposição aplica-se a grandezas que dependem linearmente das fontes, como tensões e correntes, mas a potência é quadrática: P = i²R. Se duas fontes produzem individualmente i1 e i2, a potência real é (i1+i2)²R = i1²R + i2²R + 2·i1·i2·R, e o termo cruzado 2·i1·i2·R é precisamente o que a soma ingénua de potências ignora. Só quando as contribuições são ortogonais — por exemplo componentes a frequências diferentes, cujo produto tem média nula — é que as potências médias se podem somar, e é esse o fundamento do cálculo de potência por harmónicas.",
+      "hint": "Pensa no expoente que aparece na expressão da potência.",
+      "tags": [
+        "superposição",
+        "potência",
+        "não linearidade"
+      ]
+    },
+    {
+      "id": "fundamentos-sensor-016",
+      "level": 9,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Instrumentação e sensores",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "biomedica"
+      ],
+      "question": "Numa sonda de temperatura PT100 ligada a longa distância, qual é a principal vantagem da ligação a 3 fios em relação à ligação a 2 fios?",
+      "options": [
+        "Compensa a resistência dos condutores de ligação",
+        "Aumenta a sensibilidade do elemento sensor",
+        "Permite alimentar o sensor com maior corrente de excitação",
+        "Elimina o ruído de modo comum induzido no cabo"
+      ],
+      "answer": 0,
+      "explanation": "Uma PT100 tem 100 Ω a 0 °C e varia cerca de 0,385 Ω/°C, pelo que alguns ohms de resistência de cabo introduzem erros de vários graus. Na ligação a 3 fios, um condutor adicional permite medir a queda num dos ramos e subtraí-la, assumindo que os três condutores têm resistência igual — hipótese razoável se forem do mesmo lote, secção e comprimento. A sensibilidade do elemento não muda, e a imunidade ao ruído de modo comum vem do par entrançado e da blindagem, não da terceira ligação. Quando a simetria dos cabos não é garantida, recorre-se à ligação a 4 fios, que mede a tensão com corrente nula nos fios de sensação e elimina o erro por completo.",
+      "hint": "O problema não está no sensor, está no que fica entre o sensor e o transmissor.",
+      "tags": [
+        "pt100",
+        "rtd",
+        "kelvin",
+        "4 fios"
+      ]
+    },
+    {
+      "id": "fundamentos-pelicular-017",
+      "level": 9,
+      "type": "mc",
+      "topic": "fundamentos",
+      "subtopic": "Efeitos de alta frequência",
+      "mode": "teorico",
+      "profiles": [
+        "eletrotecnia",
+        "telecom"
+      ],
+      "question": "A profundidade de penetração (efeito pelicular) no cobre a 50 Hz é cerca de 9,3 mm. Qual é o valor aproximado a 5 MHz?",
+      "options": [
+        "93 µm",
+        "9,3 µm",
+        "29 µm",
+        "0,93 mm"
+      ],
+      "answer": 2,
+      "explanation": "A profundidade de penetração varia com o inverso da raiz quadrada da frequência: δ ∝ 1/√f. Subir de 50 Hz para 5 MHz é multiplicar a frequência por 10⁵, logo δ divide-se por √10⁵ ≈ 316: 9,3 mm / 316 ≈ 29 µm. O erro mais frequente é assumir proporcionalidade direta com f e obter 93 nm, ou aplicar apenas um fator de 100. É esta dependência que explica por que os condutores de radiofrequência são prateados à superfície e por que os enrolamentos de alta frequência usam fio de Litz, com múltiplos filamentos isolados que mantêm a secção útil.",
+      "hint": "A relação entre δ e f não é linear.",
+      "tags": [
+        "efeito pelicular",
+        "alta frequência",
+        "fio de litz"
+      ]
+    },
+    {
+      "id": "fundamentos-kelvin-018",
+      "level": 10,
+      "type": "tf",
+      "topic": "fundamentos",
+      "subtopic": "Medição de precisão",
+      "mode": "pratico",
+      "profiles": [
+        "eletrotecnia",
+        "automacao"
+      ],
+      "question": "Numa medição de corrente com shunt de 1 mΩ, posicionar os terminais de sensação dentro da área ocupada pelos terminais de potência degrada a exatidão, mesmo com um amplificador ideal.",
+      "answer": true,
+      "explanation": "O corpo do shunt tem uma distribuição de corrente não uniforme junto aos terminais de potência, onde as linhas de corrente convergem; medir nessa zona captura uma fração mal definida da queda total e introduz erro de vários pontos percentuais. A ligação correta é do tipo Kelvin a quatro terminais, com os pontos de sensação afastados das constrições e colocados onde o campo já é uniforme — é por isso que os shunts de precisão têm terminais de sensação dedicados e fisicamente separados. Acresce que a soldadura dos terminais de potência introduz junções de metais dissimilares, cuja tensão termoelétrica da ordem de alguns µV/°C é comparável ao sinal útil e exige disposição simétrica para se cancelar.",
+      "hint": "O erro não está no amplificador nem no valor do shunt; está na geometria do ponto onde se mede.",
+      "tags": [
+        "shunt",
+        "kelvin",
+        "4 terminais",
+        "termoelétrico"
+      ]
+    }
+  ]
+}

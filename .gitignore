@@ -1,0 +1,15 @@
+# Registos do servidor local de testes
+serve.*.log
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc

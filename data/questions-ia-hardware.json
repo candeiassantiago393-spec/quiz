@@ -1,0 +1,280 @@
+{
+  "pack": "ia-hardware",
+  "title": "IA, Embarcados & Arquitetura",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ia-hardware-inferencia-001", "level": 1, "type": "tf", "topic": "ia-hardware", "subtopic": "Inferência local", "mode": "pratico",
+      "question": "Uma câmara com o modelo já instalado pode continuar a contar peças durante uma falha de ligação à Internet, se executar localmente todas as etapas da contagem.",
+      "answer": true,
+      "explanation": "Na inferência, o dispositivo aplica a amostras novas um modelo já treinado. Se a aquisição, o tratamento da imagem e a decisão estiverem na câmara, a contagem não exige uma resposta do servidor. Pode perder-se a transmissão das estatísticas sem se perder a capacidade de contar.",
+      "visual": {"kind":"svg","alt":"Percurso de uma imagem de peças até ao contador, passando pelo sensor, pelo modelo e por uma decisão.","svg":"<svg viewBox='0 0 320 190' role='img'><g stroke-linecap='round' stroke-linejoin='round' stroke='var(--sv-line,#e8eef5)' stroke-width='2' fill='var(--sv-fill,#172230)'><rect x='20' y='70' width='74' height='45' rx='6'/><rect x='121' y='70' width='78' height='45' rx='6'/><rect x='226' y='70' width='74' height='45' rx='6'/><path d='M94 93h27m-8 -5 8 5-8 5m86 -5h27m-8 -5 8 5-8 5' fill='none'/></g><g font-family='system-ui,sans-serif' font-size='13' fill='var(--sv-text,#9fb3c6)' stroke='none' text-anchor='middle'><text x='160' y='44'>Inspeção de peças</text><text x='57' y='97'>Sensor</text><text x='160' y='97'>Modelo</text><text x='263' y='97'>Decisão</text><text x='263' y='138'>Contagem</text></g></svg>"}
+    },
+    {
+      "id": "ia-hardware-watchdog-002", "level": 1, "type": "mc", "topic": "ia-hardware", "subtopic": "Supervisão por watchdog", "mode": "pratico",
+      "question": "Um controlador de rega por vezes bloqueia. Que sinal deve permitir rearmar o seu watchdog para que este consiga detetar a paragem do ciclo de controlo?",
+      "options": ["Cada impulso do relógio do sistema", "A conclusão de um ciclo de controlo válido", "A presença de tensão na alimentação", "Cada interrupção periódica do temporizador"],
+      "answer": 1,
+      "explanation": "O watchdog é um temporizador que desencadeia uma ação de recuperação se não for rearmado a tempo. Rearmá-lo depois de o ciclo ler os sensores e atualizar as saídas dá uma indicação de progresso real. Uma interrupção pode continuar a ocorrer mesmo quando o programa principal está bloqueado, mascarando a falha que se pretendia detetar."
+    },
+    {
+      "id": "ia-hardware-cache-003", "level": 1, "type": "tf", "topic": "ia-hardware", "subtopic": "Memória cache", "mode": "teorico",
+      "question": "A principal função da cache de dados de um processador é conservar os resultados depois de se desligar a alimentação.",
+      "answer": false,
+      "explanation": "A cache aproxima do núcleo cópias de dados que, de outro modo, teriam de ser obtidos num nível de memória mais lento. Uma segunda leitura pode assim ser satisfeita sem repetir todo o percurso até à memória principal. A cache convencional é volátil; conservar um resultado depois de desligar exige guardá-lo em armazenamento não volátil."
+    },
+    {
+      "id": "ia-hardware-barramento-004", "level": 2, "type": "mc", "topic": "ia-hardware", "subtopic": "Interfaces série", "mode": "pratico",
+      "question": "Uma placa Arduino tem dois pinos de sinal livres e precisa de interrogar dois sensores com endereços I²C distintos. Que ligação permite selecionar cada sensor sem um pino de seleção dedicado?",
+      "options": ["Uma UART com as duas saídas TX dos sensores diretamente unidas", "SPI com a seleção dos dois sensores permanentemente ativa", "I²C com SDA e SCL partilhados e resistências de pull-up", "Duas ligações SPI independentes com o mesmo sinal de seleção"],
+      "answer": 2,
+      "explanation": "Em I²C, o endereço enviado no início da transação identifica o destinatário no barramento. As saídas de dreno aberto puxam as linhas para baixo e as resistências de pull-up restabelecem o nível alto. Em SPI convencional é usual selecionar cada dispositivo por uma linha própria; a UART não fornece, por si só, endereçamento nem arbitragem entre transmissores.",
+      "visual": {"kind":"svg","alt":"Duas linhas comuns unem uma placa a dois sensores distintos; a figura identifica os participantes sem indicar o protocolo.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M43 69h233M57 89h233' fill='none'/><rect x='21' y='116' width='78' height='36' rx='6'/><rect x='120' y='116' width='78' height='36' rx='6'/><rect x='219' y='116' width='80' height='36' rx='6'/><path d='M43 69v47m14-27v27m85-47v47m15-27v27m85-47v47m15-27v27' fill='none'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13' text-anchor='middle'><text x='160' y='44'>Dois sinais partilhados</text><text x='60' y='139'>Placa</text><text x='159' y='139'>Sensor A</text><text x='259' y='139'>Sensor B</text></g></svg>"}
+    },
+    {
+      "id": "ia-hardware-isa-005", "level": 2, "type": "tf", "topic": "ia-hardware", "subtopic": "RISC-V e Arm", "mode": "teorico",
+      "question": "Dois núcleos com a mesma frequência têm necessariamente o mesmo desempenho se um implementar RISC-V e o outro Arm.",
+      "answer": false,
+      "explanation": "Uma arquitetura de conjunto de instruções define as operações visíveis ao programa, não o tempo que cada circuito leva a realizá-las. À mesma frequência, podem mudar tanto o número de instruções geradas para uma tarefa como o número médio de ciclos por instrução. Para comparar os núcleos é necessário considerar a carga concreta, o compilador e a hierarquia de memória."
+    },
+    {
+      "id": "ia-hardware-destilacao-006", "level": 2, "type": "tf", "topic": "ia-hardware", "subtopic": "Destilação de modelos", "mode": "teorico",
+      "question": "Na destilação, um modelo pequeno pode aprender com as probabilidades atribuídas por um modelo maior e depois funcionar sem o modelo maior no dispositivo.",
+      "answer": true,
+      "explanation": "Durante o treino, a distribuição de probabilidades do professor transmite mais informação do que o rótulo vencedor: indica, por exemplo, quais as classes que o professor confunde. O aluno ajusta os seus parâmetros para aproximar essa distribuição, eventualmente em conjunto com os rótulos reais. Na inferência basta executar o aluno; não é necessário alojar os pesos das duas redes."
+    },
+    {
+      "id": "ia-hardware-escalonamento-007", "level": 3, "type": "mc", "topic": "ia-hardware", "subtopic": "Escalonamento preemptivo", "mode": "teorico",
+      "question": "Num RTOS preemptivo de núcleo único, a tarefa de maior prioridade está bloqueada à espera de uma amostra. A tarefa intermédia e a de menor prioridade estão prontas. Qual executa agora?",
+      "options": ["A intermédia, enquanto for a tarefa pronta de maior prioridade", "A de menor prioridade, por ter o maior tempo livre", "A de maior prioridade, mesmo sem amostra", "A tarefa inativa até chegar a amostra"],
+      "answer": 0,
+      "explanation": "A prioridade ordena as tarefas que podem executar, não todas as tarefas existentes. Enquanto aguarda um evento, a tarefa bloqueada não concorre pelo núcleo e a intermédia é escolhida. Quando o evento tornar a tarefa superior pronta, esta pode interromper a intermédia sem esperar pelo fim da sua fatia de tempo."
+    },
+    {
+      "id": "ia-hardware-spi-008", "level": 3, "type": "mc", "topic": "ia-hardware", "subtopic": "Temporização de SPI", "mode": "pratico",
+      "question": "Um sensor SPI exige relógio em repouso a zero e amostra MOSI no flanco ascendente. Na captura, MOSI muda em cada flanco ascendente. Que alteração cria margem de preparação sem mudar a polaridade do relógio?",
+      "options": ["Inverter o nível de seleção do sensor", "Inverter a ordem dos bits no byte", "Acrescentar uma pausa após o último bit", "Preparar o primeiro bit antes do relógio e mudar os seguintes no flanco descendente"],
+      "answer": 3,
+      "explanation": "O dado tem de estar estável antes e depois do flanco em que o recetor o amostra. Com o relógio em repouso a zero e amostragem no primeiro flanco, o primeiro bit deve estar disponível antes da primeira subida; os restantes podem ser atualizados nas descidas. Alterar a ordem dos bits ou prolongar a pausa entre transações não corrige uma mudança de dados coincidente com a amostragem.",
+      "visual": {"kind":"svg","alt":"Captura SPI: o relógio parte do nível baixo e MOSI muda nas três subidas do relógio.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25' stroke-dasharray='3 4' d='M100 40v112m68-112v112m68-112v112'/><path stroke='var(--sv-line,#e8eef5)' stroke-width='2' d='M65 80h35V53h34v27h34V53h34v27h34V53h34v27h25'/><path stroke='var(--sv-accent,#4cc9f0)' stroke-width='2' d='M65 138h35v-25h68v25h68v-25h59'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='18' y='70'>SCLK</text><text x='18' y='129'>MOSI</text><text x='230' y='169'>Tempo →</text></g></svg>"}
+    },
+    {
+      "id": "ia-hardware-memoria-estatica-009", "level": 3, "type": "tf", "topic": "ia-hardware", "subtopic": "Memória em tempo real", "mode": "pratico",
+      "question": "Reservar no arranque todos os buffers de uma tarefa periódica elimina, no ciclo dessa tarefa, os atrasos variáveis que seriam causados por pedidos ao alocador de memória.",
+      "answer": true,
+      "explanation": "Um alocador de uso geral pode ter de procurar ou agregar blocos, com duração dependente do estado da memória. Reutilizar buffers já reservados retira esse trabalho do caminho sujeito a prazo. Não elimina outras fontes de variação, como interrupções, nem dispensa dimensionar os buffers para o pior caso."
+    },
+    {
+      "id": "ia-hardware-fpga-010", "level": 3, "type": "tf", "topic": "ia-hardware", "subtopic": "FPGA e ASIC", "mode": "teorico",
+      "question": "Depois de fabricado, um ASIC de função fixa permite alterar as ligações entre portas lógicas carregando um ficheiro de configuração, tal como uma FPGA.",
+      "answer": false,
+      "explanation": "Numa FPGA, recursos lógicos e interligações programáveis permitem implementar circuitos diferentes no mesmo componente. Num ASIC de função fixa, a topologia das portas é definida no fabrico; alterar um registo de configuração não equivale a refazer essas ligações. A especialização pode reduzir a energia por operação, à custa da flexibilidade e de um investimento inicial de projeto e fabrico."
+    },
+    {
+      "id": "ia-hardware-pwm-011", "level": 4, "type": "mc", "topic": "ia-hardware", "subtopic": "Resolução de PWM", "mode": "pratico",
+      "question": "Num ESP32, um temporizador PWM tem relógio de 80 MHz, divisor unitário e contador ascendente de 10 bits. A saída completa um período a cada volta do contador. Qual é a frequência?",
+      "options": ["80 kHz", "39,0625 kHz", "78,125 kHz", "781,25 kHz"],
+      "answer": 2,
+      "explanation": "Dez bits permitem 2¹⁰ = 1 024 estados, incluindo o zero. Cada período ocupa 1 024 impulsos, pelo que a frequência é 80 MHz / 1 024 = 78,125 kHz. Usar 1 000 contagens confunde resolução binária com decimal; duplicar as contagens só faria sentido para uma temporização diferente, como a contagem de ida e volta."
+    },
+    {
+      "id": "ia-hardware-quantizacao-012", "level": 4, "type": "mc", "topic": "ia-hardware", "subtopic": "Quantização afim", "mode": "teorico",
+      "question": "Um tensor int8 usa escala s = 0,25 e ponto zero z = −3, com reconstrução x ≈ s × (q − z). Que código q representa exatamente a ativação real x = 1,5?",
+      "options": ["3", "6", "9", "−3"],
+      "answer": 0,
+      "explanation": "Inverter a reconstrução dá q = arredondar(x/s) + z. Como 1,5 / 0,25 = 6, o código é 6 − 3 = 3, dentro do intervalo de int8 e sem erro de arredondamento. O código 6 ignora o ponto zero, enquanto 9 troca o sinal do deslocamento; para outros valores reais, a grelha discreta pode introduzir erro.",
+      "visual": {"kind":"svg","alt":"Uma amostra float32 passa por uma conversão definida pela escala e pelo ponto zero até originar um código int8.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='18' y='72' width='73' height='44' rx='6'/><rect x='116' y='61' width='90' height='66' rx='6'/><rect x='231' y='72' width='70' height='44' rx='6'/><path d='M91 94h25m-7-5 7 5-7 5m97-5h25m-7-5 7 5-7 5' fill='none'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13' text-anchor='middle'><text x='54' y='99'>float32</text><text x='161' y='89'>s = 0,25</text><text x='161' y='110'>z = −3</text><text x='266' y='99'>int8</text><text x='54' y='144'>x = 1,5</text><text x='266' y='144'>q = ?</text></g></svg>"}
+    },
+    {
+      "id": "ia-hardware-sono-013", "level": 4, "type": "mc", "topic": "ia-hardware", "subtopic": "Orçamento de energia", "mode": "pratico",
+      "question": "Uma placa mede 50 mA durante 0,2 s de atividade e 10 µA durante os restantes 9,8 s de cada ciclo de 10 s em deep sleep. Desprezando as transições, qual é a corrente média aproximada?",
+      "options": ["25,005 mA", "1,010 mA", "0,010 mA", "10,098 mA"],
+      "answer": 1,
+      "explanation": "A carga de cada ciclo é a soma da corrente de cada estado multiplicada pela sua duração. Em miliampere-segundo, obtém-se 50 × 0,2 + 0,010 × 9,8 = 10,098 mA·s; dividindo por 10 s resulta 1,0098 mA. A média simples das duas correntes pressuporia durações iguais, e considerar apenas o sono ignoraria a maior parcela da carga.",
+      "visual": {"kind":"svg","alt":"Perfil esquemático de corrente com um patamar ativo breve e um patamar de sono mais longo; os eixos não estão à escala.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M48 38v105h247' stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25'/><path d='M49 58h57v71h168V58h20' stroke='var(--sv-accent,#4cc9f0)' stroke-width='2'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='48' y='29'>Corrente (sem escala)</text><text x='53' y='49'>50 mA</text><text x='155' y='119'>10 µA</text><text x='61' y='164'>0,2 s</text><text x='167' y='164'>9,8 s</text></g></svg>"}
+    },
+    {
+      "id": "ia-hardware-pesos-014", "level": 4, "type": "mc", "topic": "ia-hardware", "subtopic": "Transferência de pesos", "mode": "pratico",
+      "question": "Uma NPU lê 2 milhões de pesos int8 da memória externa por inferência, cada um uma só vez. Com 400 MB/s sustentados só para pesos, qual é o tempo mínimo de transferência, usando MB decimais?",
+      "options": ["1,25 ms", "20 ms", "40 ms", "5 ms"],
+      "answer": 3,
+      "explanation": "Cada peso int8 ocupa um byte; os pesos representam 2 MB de tráfego. O tempo de transferência é 2 MB / (400 MB/s) = 0,005 s = 5 ms. Trata-se de um limite para a transferência e não de uma previsão completa da latência: o cálculo pode sobrepor-se à leitura, mas as ativações e as esperas podem acrescentar tempo."
+    },
+    {
+      "id": "ia-hardware-adc-015", "level": 5, "type": "tf", "topic": "ia-hardware", "subtopic": "Linearidade do ADC", "mode": "pratico",
+      "question": "No ADC de um ESP32 clássico, ajustar uma reta com duas tensões de referência elimina também qualquer erro de não linearidade entre esses pontos.",
+      "answer": false,
+      "explanation": "Um ajuste por dois pontos corrige o desvio e o ganho de uma resposta aproximadamente afim. Se a curva do conversor se afastar da reta no interior do intervalo, pode coincidir com ambas as referências e ainda assim apresentar erro entre elas. Para avaliar esse desvio é preciso medir níveis intermédios na atenuação utilizada; fazer a média de amostras reduz ruído aleatório, não a curvatura sistemática."
+    },
+    {
+      "id": "ia-hardware-pipeline-016", "level": 5, "type": "mc", "topic": "ia-hardware", "subtopic": "Dependências no pipeline", "mode": "teorico",
+      "question": "Num pipeline de cinco andares, um LOAD só disponibiliza o dado no fim de MEM. A instrução ADD seguinte precisa dele no início de EX. Há encaminhamento de MEM/WB para EX. Quantos ciclos de espera são necessários?",
+      "options": ["Zero, porque existe encaminhamento", "Dois, até reler o banco de registos", "Um, para deslocar EX da ADD para o ciclo seguinte", "Três, até esvaziar o pipeline"],
+      "answer": 2,
+      "explanation": "Sem espera, a ADD entraria em EX no mesmo ciclo em que o LOAD entra em MEM. O encaminhamento evita a releitura do banco de registos, mas não consegue fornecer no início desse ciclo um valor que só existe no fim. Uma bolha adia EX da ADD por um ciclo e torna o dado utilizável a partir de MEM/WB.",
+      "visual": {"kind":"svg","alt":"Cronograma antes da resolução da dependência: no quarto ciclo o LOAD está em MEM e a ADD estaria em EX.","svg":"<svg viewBox='0 0 320 190' role='img'><g stroke-linecap='round' stroke-linejoin='round' fill='none'><path d='M68 57h232M68 95h232M68 133h232M68 57v76m46-76v76m46-76v76m46-76v76m46-76v76m46-76v76' stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25'/><path d='M207 58h44v74h-44z' stroke='var(--sv-warn,#f4a261)' stroke-width='2'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='68' y='40'>Ciclos consecutivos →</text><text x='20' y='81'>LOAD</text><text x='20' y='119'>ADD</text><text y='81'><tspan x='84'>IF</tspan><tspan x='129'>ID</tspan><tspan x='174'>EX</tspan><tspan x='213'>MEM</tspan><tspan x='263'>WB</tspan></text><text y='119'><tspan x='130'>IF</tspan><tspan x='176'>ID</tspan><tspan x='220'>EX</tspan><tspan x='259'>MEM</tspan></text><text x='68' y='160'>Plano inicial, antes de inserir esperas</text></g></svg>"}
+    },
+    {
+      "id": "ia-hardware-dma-017", "level": 5, "type": "tf", "topic": "ia-hardware", "subtopic": "Aquisição com DMA", "mode": "pratico",
+      "question": "Com DMA e dois buffers alternados, o processador pode analisar um bloco de amostras já completo enquanto o periférico preenche o outro.",
+      "answer": true,
+      "explanation": "O controlador DMA movimenta os dados entre o periférico e a memória sem exigir uma instrução do processador por amostra. A alternância separa o bloco entregue ao software do bloco em escrita, desde que a troca de propriedade seja respeitada. O processamento tem de terminar antes de o DMA voltar ao mesmo buffer; a existência de dois buffers não compensa indefinidamente um consumidor lento."
+    },
+    {
+      "id": "ia-hardware-localidade-018", "level": 5, "type": "tf", "topic": "ia-hardware", "subtopic": "Localidade espacial", "mode": "teorico",
+      "question": "Numa matriz C de inteiros disposta por linhas, percorrer os elementos consecutivos de cada linha pode aproveitar a cache mesmo que cada elemento seja lido uma única vez.",
+      "answer": true,
+      "explanation": "Uma falta de cache traz habitualmente uma linha de memória que contém vários inteiros vizinhos. O acesso seguinte pode usar outro inteiro da mesma linha sem nova transferência do nível inferior: é localidade espacial. A localidade temporal seria a reutilização do mesmo dado passado pouco tempo e não é necessária para este efeito."
+    },
+    {
+      "id": "ia-hardware-pruning-019", "level": 5, "type": "tf", "topic": "ia-hardware", "subtopic": "Poda de redes", "mode": "teorico",
+      "question": "Uma poda não estruturada que anule metade dos pesos reduz automaticamente para metade o número de multiplicações executadas por uma rotina densa de convolução.",
+      "answer": false,
+      "explanation": "Uma rotina densa percorre as mesmas posições do tensor, mesmo quando o peso lido é zero. Para poupar essas operações com poda não estruturada são necessários uma representação e um núcleo de cálculo que explorem a esparsidade; os índices têm também um custo. Já a remoção de canais inteiros pode dar origem a tensores densos mais pequenos, aproveitáveis por rotinas convencionais."
+    },
+    {
+      "id": "ia-hardware-ulp-020", "level": 6, "type": "mc", "topic": "ia-hardware", "subtopic": "Coprocessador ULP", "mode": "pratico",
+      "question": "Num ESP32 clássico, pretende-se ler periodicamente um sinal ligado ao ADC1 durante o deep sleep e acordar os núcleos principais apenas quando ultrapassar um limiar. Que arquitetura é adequada?",
+      "options": ["Deixar uma tarefa FreeRTOS bloqueada num temporizador durante o deep sleep", "Configurar o ULP para amostrar o ADC e pedir o despertar ao detetar o limiar", "Manter uma interrupção periódica do núcleo principal ativa durante o deep sleep", "Configurar um pino de despertar digital para comparar diretamente valores do ADC"],
+      "answer": 1,
+      "explanation": "O ULP do ESP32 clássico pode ser ativado periodicamente pelo domínio RTC, ler o ADC compatível e comparar a amostra com um limiar. Os núcleos principais permanecem desligados até ao pedido de despertar, evitando o custo de arranque em cada leitura. Um pino de despertar digital deteta níveis lógicos, não um limiar analógico programado em códigos do ADC."
+    },
+    {
+      "id": "ia-hardware-qat-021", "level": 6, "type": "mc", "topic": "ia-hardware", "subtopic": "Treino consciente de quantização", "mode": "pratico",
+      "question": "Uma rede int8 perde sensibilidade a defeitos finos após quantização pós-treino, mesmo com calibração representativa. A NPU só aceita int8. Que experiência permite aos pesos adaptar-se ao arredondamento antes da exportação?",
+      "options": ["Afinar a rede simulando a quantização no percurso direto e reavaliar em int8", "Treinar mais épocas exclusivamente em float32 e eliminar a validação int8", "Repetir a calibração sem atualizar pesos e com as mesmas amostras", "Converter apenas a saída para float32 após executar a rede int8"],
+      "answer": 0,
+      "explanation": "A quantização pós-treino estima escalas sobre uma rede já treinada, mas a calibração convencional não ajusta os pesos por gradiente. No treino consciente de quantização, o percurso direto simula o arredondamento e os limites de representação, permitindo adaptar os parâmetros a esses erros. A reconstrução em float32 no fim não recupera informação já perdida; a sensibilidade aos defeitos deve ser medida no modelo exportado."
+    },
+    {
+      "id": "ia-hardware-simd-022", "level": 6, "type": "tf", "topic": "ia-hardware", "subtopic": "Dependências e SIMD", "mode": "teorico",
+      "question": "A recorrência x[i] = f(x[i−1]), com f arbitrária, pode ser vetorizada diretamente atribuindo iterações consecutivas a vias SIMD independentes e executando-as em simultâneo.",
+      "answer": false,
+      "explanation": "Cada iteração consome o valor produzido pela anterior, uma dependência verdadeira entre iterações. Uma instrução SIMD aplica uma operação a várias vias, mas não encadeia automaticamente o resultado de uma via para a seguinte dentro dessa operação. Uma alternativa é vetorizar várias sequências independentes; transformar a própria recorrência exigiria propriedades adicionais de f."
+    },
+    {
+      "id": "ia-hardware-arena-023", "level": 6, "type": "mc", "topic": "ia-hardware", "subtopic": "TensorFlow Lite Micro", "mode": "pratico",
+      "question": "Em TensorFlow Lite Micro, o modelo cabe na flash e todos os operadores estão registados. AllocateTensors falha por falta de espaço na arena de RAM. Que medição orienta melhor a correção?",
+      "options": ["Apenas o tamanho do ficheiro do modelo na flash", "A quantidade de RAM livre depois de terminar a inferência", "A soma dos pesos de todas as camadas em float32", "O pico dos buffers simultaneamente vivos e as reservas persistentes da arena"],
+      "answer": 3,
+      "explanation": "A arena tem de acomodar ativações, áreas de trabalho temporárias e estruturas persistentes da execução. Tensores cujos tempos de vida não se sobrepõem podem reutilizar espaço; somar todos os tamanhos pode exagerar a necessidade, e considerar só a maior ativação pode subestimá-la. Os pesos constantes podem permanecer na flash, pelo que o tamanho do ficheiro não determina a reserva de RAM.",
+      "visual": {"kind":"svg","alt":"Tempos de vida de três buffers ao longo das camadas: A sobrepõe-se a B e B a C, mas A e C não coincidem.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-accent,#4cc9f0)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='70' y='48' width='100' height='18' rx='4'/><rect x='122' y='84' width='107' height='18' rx='4'/><rect x='195' y='120' width='90' height='18' rx='4'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='70' y='32'>Ocupação por ativação</text><text x='40' y='62'>A</text><text x='40' y='98'>B</text><text x='40' y='134'>C</text><text x='163' y='164'>Ordem das camadas →</text></g></svg>"}
+    },
+    {
+      "id": "ia-hardware-coexistencia-024", "level": 6, "type": "tf", "topic": "ia-hardware", "subtopic": "Coexistência de rádio", "mode": "pratico",
+      "question": "Num ESP32 clássico, uma transferência Wi-Fi intensa pode aumentar o atraso das comunicações Bluetooth mesmo que as tarefas de aplicação sejam executadas em núcleos diferentes.",
+      "answer": true,
+      "explanation": "Wi-Fi e Bluetooth partilham o recurso de radiofrequência de 2,4 GHz do ESP32 clássico. A lógica de coexistência arbitra o acesso ao rádio, pelo que um protocolo pode ter de esperar por uma oportunidade de transmissão. Separar tarefas pelos núcleos pode aliviar a contenção de CPU, mas não cria um segundo emissor-recetor."
+    },
+    {
+      "id": "ia-hardware-heranca-025", "level": 7, "type": "mc", "topic": "ia-hardware", "subtopic": "Inversão de prioridade", "mode": "pratico",
+      "question": "Num núcleo, B (baixa prioridade) detém um mutex; A (alta) bloqueia nesse mutex e M (média) está pronta. B não se bloqueia dentro da secção protegida. Que efeito tem a herança de prioridade?",
+      "options": ["A passa a executar a secção protegida em paralelo com B", "M herda a prioridade de A para concluir primeiro", "B recebe temporariamente a prioridade de A e pode terminar antes de M", "O RTOS transfere o mutex para A sem esperar que B o liberte"],
+      "answer": 2, "hint": "Segue a dependência: qual das tarefas prontas pode tornar A novamente executável?",
+      "explanation": "Sem herança, M pode adiar B e, indiretamente, prolongar a espera de A sem sequer usar o mutex. Com herança, a prioridade efetiva do detentor sobe, permitindo-lhe concluir a secção crítica sem ser preterido por M. A exclusão mútua mantém-se: A continua bloqueada até B libertar o recurso.",
+      "visual": {"kind":"svg","alt":"A aguarda o mutex e B detém-no; a tarefa M está pronta mas não usa esse recurso.","svg":"<svg viewBox='0 0 320 190' role='img'><g stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' fill='var(--sv-fill,#172230)'><rect x='21' y='68' width='45' height='38' rx='6'/><rect x='120' y='68' width='80' height='38' rx='6'/><rect x='254' y='68' width='45' height='38' rx='6'/><path d='M66 87h54m80 0h54'/></g><g font-family='system-ui,sans-serif' font-size='12' fill='var(--sv-text,#9fb3c6)' stroke='none' text-anchor='middle'><text x='43' y='92'>A</text><text x='91' y='59'>aguarda</text><text x='160' y='92'>mutex</text><text x='227' y='59'>detém</text><text x='277' y='92'>B</text><text x='160' y='146'>M: pronta, sem acesso ao mutex</text></g></svg>"}
+    },
+    {
+      "id": "ia-hardware-interrupcao-026", "level": 7, "type": "mc", "topic": "ia-hardware", "subtopic": "Latência de interrupção", "mode": "pratico",
+      "question": "Um IRQ fica pendente no início de uma secção que o mascara por 18 µs. Após a desativação da máscara, um IRQ mais prioritário ocupa 7 µs antes da entrada no primeiro, que demora mais 2 µs. Qual a latência até à primeira instrução do serviço pedido?",
+      "options": ["27 µs", "20 µs", "9 µs", "25 µs"],
+      "answer": 0, "hint": "Localiza o instante do pedido e o da primeira instrução; inclui apenas os intervalos entre ambos.",
+      "explanation": "O pedido mantém-se pendente durante os 18 µs em que a interrupção está mascarada. Seguem-se os 7 µs do serviço prioritário e os 2 µs de entrada, num total de 18 + 7 + 2 = 27 µs. A duração da rotina pedida não entra na sua latência de início; contaria para o tempo até à conclusão do serviço."
+    },
+    {
+      "id": "ia-hardware-occupancy-027", "level": 7, "type": "tf", "topic": "ia-hardware", "subtopic": "Ocupação de GPU", "mode": "teorico",
+      "question": "Se limitar os registos por thread fizer a occupancy de uma GPU subir, o tempo de execução do kernel diminuirá necessariamente.",
+      "answer": false, "hint": "Distingue as instruções que podem esperar por dados do tráfego criado para guardar valores intermédios.",
+      "explanation": "A occupancy mede a fração de grupos de execução residentes face ao máximo suportado, não a fração de unidades de cálculo a produzir resultados úteis. Mais grupos residentes podem ocultar latência, mas reduzir demasiado os registos pode deslocar valores temporários para memória e aumentar o tráfego. Se já houver paralelismo suficiente para ocultar as esperas, o custo adicional pode superar o benefício."
+    },
+    {
+      "id": "ia-hardware-energia-inferencia-028", "level": 7, "type": "mc", "topic": "ia-hardware", "subtopic": "Seleção de inferência no terreno", "mode": "pratico",
+      "question": "Um inspetor exige latência ≤ 12 ms e sensibilidade ≥ 97 %. Cada opção indica latência, potência média durante a decisão e sensibilidade. Com consumo desprezável entre decisões, que perfil admissível gasta menos energia por peça?",
+      "options": ["8 ms; 1,0 W; 96 %", "10 ms; 1,4 W; 98 %", "13 ms; 0,6 W; 99 %", "12 ms; 1,0 W; 97 %"],
+      "answer": 3, "hint": "Aplica os limites de aceitação antes de comparar o produto da potência pelo tempo.",
+      "explanation": "Os perfis de 8 ms e de 13 ms falham, respetivamente, a sensibilidade mínima e o prazo. Dos admissíveis, o de 10 ms consome 1,4 W × 10 ms = 14 mJ por decisão, enquanto o de 12 ms consome 1,0 W × 12 ms = 12 mJ. O modelo mais rápido não é, portanto, o de menor energia entre os que cumprem os dois requisitos."
+    },
+    {
+      "id": "ia-hardware-multinucleo-029", "level": 8, "type": "tf", "topic": "ia-hardware", "subtopic": "FreeRTOS em dois núcleos", "mode": "pratico",
+      "question": "Num ESP32 de dois núcleos com ESP-IDF FreeRTOS, desativar apenas as interrupções locais basta para proteger uma atualização composta contra outra tarefa que já está a executar no segundo núcleo.",
+      "answer": false, "hint": "Identifica o âmbito físico da máscara de interrupções e o da memória partilhada.",
+      "explanation": "A máscara local impede certas preempções no núcleo que a aplicou, mas o outro núcleo continua a executar e a aceder à mesma memória. Para uma secção curta partilhada, ambos os caminhos podem usar a mesma secção crítica do ESP-IDF, que inclui um spinlock comum. Declarar a variável volatile não torna atómica uma sequência de leitura, alteração e escrita."
+    },
+    {
+      "id": "ia-hardware-ota-030", "level": 8, "type": "mc", "topic": "ia-hardware", "subtopic": "Arranque e atualização OTA", "mode": "pratico",
+      "question": "Uma atualização OTA usa partições A/B e um bootloader com reversão. A imagem B passa a verificação de integridade, mas bloqueia no arranque antes de concluir o autoteste. Que política recupera A após o reinício sem intervenção?",
+      "options": ["Marcar B como confirmada assim que terminar a escrita na flash", "Arrancar B em ensaio e só a confirmar após o autoteste, conservando A", "Apagar A depois de verificar a integridade de B e antes do primeiro arranque", "Repetir a verificação de integridade em cada arranque, escolhendo sempre B"],
+      "answer": 1, "hint": "Uma transferência sem erros e um arranque funcional são evidências obtidas em momentos diferentes.",
+      "explanation": "A integridade dos bytes não demonstra que o novo firmware consegue inicializar os periféricos e prestar o serviço pretendido. A seleção experimental deve ficar registada de forma persistente, para o bootloader distinguir uma imagem confirmada de uma tentativa interrompida. Se um watchdog provocar o reinício antes da confirmação, a política de reversão pode voltar à imagem A ainda intacta.",
+      "visual": {"kind":"svg","alt":"Um bootloader pode selecionar duas partições de firmware, A com a versão instalada e B com a versão recebida.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='101' y='26' width='118' height='39' rx='6'/><path d='M160 65v23H83v28m77-28h77v28' fill='none'/><rect x='22' y='116' width='122' height='46' rx='6'/><rect x='176' y='116' width='122' height='46' rx='6'/></g><g font-family='system-ui,sans-serif' font-size='12' fill='var(--sv-text,#9fb3c6)' stroke='none' text-anchor='middle'><text x='160' y='50'>Bootloader</text><text x='83' y='135'>Partição A</text><text x='83' y='152'>Versão instalada</text><text x='237' y='135'>Partição B</text><text x='237' y='152'>Versão recebida</text></g></svg>"}
+    },
+    {
+      "id": "ia-hardware-particao-npu-031", "level": 8, "type": "mc", "topic": "ia-hardware", "subtopic": "ONNX Runtime e NPU", "mode": "pratico",
+      "question": "No ONNX Runtime, um operador não suportado fica na CPU entre duas regiões da NPU. O perfil atribui mais tempo às cópias e conversões entre regiões do que ao próprio operador. Que experiência testa diretamente a causa dominante?",
+      "options": ["Duplicar a frequência da CPU e medir apenas o tempo do operador", "Aumentar o lote e registar apenas operações por segundo na NPU", "Usar uma decomposição equivalente suportada pela NPU e medir a cadeia completa", "Converter os pesos em constantes sem alterar a partição dos operadores"],
+      "answer": 2, "hint": "Observa quantas vezes a ativação atravessa a fronteira entre os dois dispositivos.",
+      "explanation": "O fornecedor de execução da NPU recebe os subgrafos que suporta; um operador na CPU pode obrigar a materializar tensores e a converter o seu formato nas duas fronteiras. Reescrever esse operador com primitivas suportadas pode permitir uma região contínua, hipótese a confirmar no perfil de execução. É necessário verificar a equivalência numérica e a latência total: um núcleo isolado mais rápido não prova que as transferências desapareceram."
+    },
+    {
+      "id": "ia-hardware-falsa-partilha-032", "level": 8, "type": "tf", "topic": "ia-hardware", "subtopic": "Falsa partilha", "mode": "pratico",
+      "question": "Dois núcleos incrementam frequentemente contadores distintos na mesma linha de cache coerente. Separá-los em linhas diferentes pode reduzir tráfego mesmo que nenhum núcleo leia o contador do outro.",
+      "answer": true, "hint": "Compara a unidade lógica que cada tarefa altera com a unidade física para a qual pede permissão de escrita.",
+      "explanation": "Num protocolo com invalidação, a permissão de escrita é normalmente gerida à escala da linha inteira. Quando os núcleos alternam escritas, a linha pode mudar repetidamente de proprietário apesar de não haver partilha lógica dos contadores. Colocá-los em linhas distintas evita essas transferências por falsa partilha, à custa de mais memória.",
+      "visual": {"kind":"svg","alt":"Os contadores A e B ocupam campos distintos de uma mesma linha de cache, sendo escritos pelos núcleos 0 e 1, respetivamente.","svg":"<svg viewBox='0 0 320 190' role='img'><g stroke-linecap='round' stroke-linejoin='round' stroke='var(--sv-line,#e8eef5)' stroke-width='2' fill='var(--sv-fill,#172230)'><rect x='24' y='94' width='272' height='42' rx='6'/><path d='M101 94v42m79-42v42M62 59v31m-5-7 5 7 5-7m73-24v31m-5-7 5 7 5-7' fill='none'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12' text-anchor='middle'><text x='62' y='47'>Núcleo 0</text><text x='140' y='47'>Núcleo 1</text><text x='62' y='119'>A</text><text x='140' y='119'>B</text><text x='239' y='119'>Outros dados</text><text x='160' y='162'>Uma linha de cache</text></g></svg>"}
+    },
+    {
+      "id": "ia-hardware-roofline-033", "level": 9, "type": "mc", "topic": "ia-hardware", "subtopic": "Modelo roofline", "mode": "teorico",
+      "question": "Um acelerador tem teto de 2 TFLOP/s e largura de banda HBM de 200 GB/s. Um operador realiza 4 FLOP por byte transferido na HBM. No modelo roofline ideal, que teto se prevê se a reutilização duplicar a intensidade, sem alterar os restantes parâmetros?",
+      "options": ["1,6 TFLOP/s, ainda limitado pela memória", "2 TFLOP/s, já limitado pelo cálculo", "0,8 TFLOP/s, porque a largura de banda se mantém", "4 TFLOP/s, porque a reutilização duplica o pico"],
+      "answer": 0, "hint": "Localiza a interseção dos dois limites e verifica de que lado fica a nova intensidade.",
+      "explanation": "O teto é o menor de dois valores: o pico de cálculo e o produto da largura de banda pela intensidade aritmética. A interseção ocorre a 2 000 GFLOP/s / (200 GB/s) = 10 FLOP/B, e a nova intensidade de 8 FLOP/B ainda fica abaixo dela. Assim, 200 GB/s × 8 FLOP/B = 1 600 GFLOP/s = 1,6 TFLOP/s é um limite superior, não uma garantia de desempenho medido.",
+      "visual": {"kind":"svg","alt":"Curva roofline em eixos logarítmicos, com um segmento inclinado seguido de um patamar horizontal; não estão assinaladas as intensidades do operador.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M49 39v103h247' stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25'/><path d='M61 132l100-78h127' stroke='var(--sv-accent,#4cc9f0)' stroke-width='2'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='23' y='27'>Desempenho (log)</text><text x='180' y='45'>Pico de cálculo</text><text x='116' y='171'>Intensidade aritmética (log)</text></g></svg>"}
+    },
+    {
+      "id": "ia-hardware-previsao-034", "level": 9, "type": "mc", "topic": "ia-hardware", "subtopic": "Previsão dinâmica de saltos", "mode": "teorico",
+      "question": "Um salto de ciclo segue o padrão T,T,T,N repetidamente (T: tomado; N: não tomado). Tem um contador saturante dedicado de 2 bits: 0–1 preveem N, 2–3 preveem T. T incrementa, N decrementa. Em regime estacionário, que fração das previsões falha?",
+      "options": ["0 %", "50 %", "75 %", "25 %"],
+      "answer": 3, "hint": "Parte do estado saturado antes da saída do ciclo e acompanha a primeira iteração seguinte.",
+      "explanation": "A sequência de três saltos tomados leva o contador ao estado 3 antes da saída. O N é mal previsto e reduz o estado para 2; o T seguinte continua a ser previsto como tomado e repõe o estado 3. Há uma falha por quatro saltos, ou 25 %, ao contrário de um previsor de um bit, que falharia também no primeiro T após cada saída."
+    },
+    {
+      "id": "ia-hardware-tlb-035", "level": 9, "type": "tf", "topic": "ia-hardware", "subtopic": "MMU e alcance do TLB", "mode": "teorico",
+      "question": "Um TLB de dados totalmente associativo tem 64 entradas para páginas de 4 KiB e substituição LRU. Aceder ciclicamente a 65 páginas distintas, uma vez a cada página por volta, produz uma falta em cada acesso, mesmo com as páginas residentes em RAM.",
+      "answer": true, "hint": "Conta as traduções distintas visitadas entre dois acessos à mesma página.",
+      "explanation": "Entre dois acessos à mesma página passam 64 outras traduções, suficientes para expulsar a primeira de um TLB LRU com 64 entradas. O alcance é 64 × 4 KiB = 256 KiB de páginas traduzidas, insuficiente para manter as 65 traduções em simultâneo. Uma falta no TLB obriga a obter a tradução noutro nível ou na tabela de páginas; não implica uma falta de página nem uma leitura de disco."
+    },
+    {
+      "id": "ia-hardware-consistencia-036", "level": 9, "type": "tf", "topic": "ia-hardware", "subtopic": "Coerência e ordem de memória", "mode": "teorico",
+      "question": "Em C++, um produtor escreve dois atómicos distintos, primeiro dado e depois pronto, ambos com ordem relaxed. Só a coerência das caches garante que um consumidor que leia pronto atualizado em relaxed verá o novo dado na leitura relaxed seguinte.",
+      "answer": false, "hint": "Distingue a ordem de modificação de uma localização da publicação de dados entre localizações.",
+      "explanation": "A coerência por localização não estabelece uma relação de sincronização entre os dois atómicos. A ordem relaxed evita acessos partidos aos próprios objetos atómicos, mas o consumidor pode observar a nova indicação e ainda ler o dado antigo. Num protocolo de publicação única, escrever pronto com release e lê-lo com acquire, observando essa escrita, estabelece a relação necessária para publicar o dado anterior."
+    },
+    {
+      "id": "ia-hardware-dma-cache-037", "level": 10, "type": "mc", "topic": "ia-hardware", "subtopic": "DMA não coerente", "mode": "pratico",
+      "question": "Um DMA não coerente recebe dados para um buffer em RAM com cache write-back. A última linha contém também uma variável que a CPU altera durante a receção. A manutenção da cache só opera por linhas inteiras. Que desenho evita perder dados de qualquer dos lados?",
+      "options": ["Invalidar a última linha no fim e confiar que a variável continua em cache", "Escrever a linha modificada na RAM depois de o DMA terminar", "Isolar o buffer em linhas exclusivas e sincronizar a cache nas trocas de propriedade", "Declarar o buffer volatile e manter a variável na mesma linha"],
+      "answer": 2, "hint": "Considera o que acontece aos dois donos dos bytes quando a operação de manutenção abrange a linha inteira.",
+      "explanation": "Invalidar a linha partilhada pode descartar a alteração da CPU; escrevê-la de volta pode sobrepor aos dados novos do DMA uma cópia antiga. É preciso alinhar o início do buffer e reservar até ao fim da última linha, sem alojar nela objetos que a CPU modifique durante a receção. Com linhas exclusivas, o controlador pode aplicar a sincronização prescrita pela plataforma antes de entregar o buffer ao DMA e antes de a CPU consumir o resultado."
+    },
+    {
+      "id": "ia-hardware-excecoes-038", "level": 10, "type": "tf", "topic": "ia-hardware", "subtopic": "Execução fora de ordem", "mode": "teorico",
+      "question": "Num núcleo fora de ordem com exceções precisas e confirmação em ordem, uma instrução jovem pode acabar o cálculo antes de uma antiga que falha, sem que o seu resultado fique visível nos registos arquiteturais ao entrar na exceção.",
+      "answer": true, "hint": "Separa o momento em que há um resultado físico do momento em que ele passa a fazer parte do estado do programa.",
+      "explanation": "O núcleo pode guardar o resultado especulativo num registo físico sem o confirmar como parte do estado arquitetural. Quando a instrução com falha chega à cabeça da fila de reordenação, as instruções anteriores já podem estar confirmadas, mas a instrução jovem é descartada antes da sua confirmação. A precisão da exceção refere-se ao estado arquitetural; não exige que desapareçam todos os efeitos microarquiteturais, como um preenchimento de cache."
+    },
+    {
+      "id": "ia-hardware-hbm-039", "level": 10, "type": "mc", "topic": "ia-hardware", "subtopic": "Granularidade de acesso à HBM", "mode": "pratico",
+      "question": "Num kernel, 32 vias leem simultaneamente 4 B cada. Sem cache nem reutilização, a interface HBM transfere setores alinhados de 32 B. Se cada via atingir um setor distinto, quanto tráfego se evita por grupo ao reorganizar as leituras em 128 B contíguos e alinhados?",
+      "options": ["128 B", "896 B", "992 B", "1 024 B"],
+      "answer": 1, "hint": "Conta primeiro os setores transferidos em cada disposição; a quantidade de informação pedida pelas vias não muda.",
+      "explanation": "Na disposição dispersa, os 32 pedidos ocupam 32 setores, ou 32 × 32 B = 1 024 B transferidos para obter 128 B úteis. A região contígua e alinhada ocupa quatro setores, pelo que a interface transfere apenas 128 B. A poupança é 1 024 − 128 = 896 B por grupo; corresponde a uma redução do tráfego, não a uma redução dos valores que o programa lê."
+    },
+    {
+      "id": "ia-hardware-escalas-canal-040", "level": 10, "type": "mc", "topic": "ia-hardware", "subtopic": "Requantização por canal", "mode": "pratico",
+      "question": "Uma convolução int8 usa escala de entrada sₓ comum e escala de pesos s𝑤,c por canal de saída. Com pontos zero já subtraídos e sem viés, o acumulador inteiro é A꜀. A saída tem escala sᵧ e ponto zero zᵧ. Que operação deve preceder a saturação em int8?",
+      "options": ["Arredondar(A꜀ × sₓ × s𝑤,c / sᵧ) + zᵧ", "Arredondar(A꜀ × sᵧ / (sₓ × s𝑤,c)) + zᵧ", "Arredondar((A꜀ + zᵧ) × sₓ × s𝑤,c / sᵧ)", "Arredondar(A꜀ × sₓ / (s𝑤,c × sᵧ)) + zᵧ"],
+      "answer": 0, "hint": "Reconstrói primeiro o valor real do produto acumulado e só depois muda para a grelha de saída.",
+      "explanation": "Cada produto de inteiros centrados representa um produto real com escala sₓ × s𝑤,c, e a soma no canal conserva essa escala. Para expressar a soma em passos da saída, divide-se por sᵧ; só depois do arredondamento se adiciona o ponto zero da saída. O multiplicador depende do canal, mesmo que a saída tenha uma única escala, e somar zᵧ antes da conversão aplicaria ao deslocamento um fator indevido."
+    }
+  ]
+}

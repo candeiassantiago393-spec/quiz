@@ -1,0 +1,274 @@
+{
+  "pack": "programacao",
+  "title": "Programação & Software",
+  "version": 1,
+  "questions": [
+    {
+      "id": "programacao-nomes-001", "level": 1, "type": "mc", "topic": "programacao", "subtopic": "Nomes e contratos", "mode": "pratico",
+      "question": "Uma função responde apenas «sim» ou «não» à pergunta «esta fatura já foi paga?». Que nome comunica esse contrato sem sugerir uma alteração?",
+      "options": ["pagarFatura", "faturaEstaPaga", "calcularMontantePago", "obterDataPagamento"], "answer": 1,
+      "explanation": "O nome faturaEstaPaga exprime uma condição e lê-se naturalmente num teste lógico. Pagar uma fatura seria um comando com efeitos, ao passo que os outros nomes prometem um montante ou uma data. Distinguir consultas de comandos ajuda quem lê o código a perceber se chamar a função pode alterar o estado."
+    },
+    {
+      "id": "programacao-delete-002", "level": 1, "type": "tf", "topic": "programacao", "subtopic": "Métodos HTTP", "mode": "pratico",
+      "question": "Um serviço pode responder 204 ao primeiro DELETE de um recurso e 404 à repetição, sem violar a idempotência do método.",
+      "answer": true,
+      "explanation": "Idempotência diz respeito ao efeito pretendido no servidor, não à igualdade das respostas. Na primeira chamada, 204 indica sucesso sem conteúdo; na segunda, 404 pode indicar que o recurso já não existe. Em ambos os casos, o estado final pretendido é o mesmo: o recurso deixou de estar disponível naquele endereço."
+    },
+    {
+      "id": "programacao-igualdade-003", "level": 1, "type": "tf", "topic": "programacao", "subtopic": "Igualdade em JavaScript", "mode": "teorico",
+      "question": "Em JavaScript, a expressão 3 === '3' produz true, porque os dois valores representam o mesmo algarismo.",
+      "answer": false,
+      "explanation": "O operador de igualdade estrita distingue o número 3 da cadeia de caracteres '3'. Já o operador == converte a cadeia em número neste caso e a comparação dá true. Se um formulário fornecer texto e o domínio exigir um número, é mais claro converter e validar a entrada do que depender de conversões implícitas."
+    },
+    {
+      "id": "programacao-binaria-004", "level": 2, "type": "mc", "topic": "programacao", "subtopic": "Pesquisa binária", "mode": "teorico",
+      "question": "Procura-se 17 no vetor ordenado do diagrama. Após comparar com o elemento central, 12, que intervalo de valores ainda é preciso examinar?",
+      "options": ["De 2 a 9", "De 9 a 15", "De 15 a 23", "De 2 a 23"], "answer": 2,
+      "explanation": "Como 17 é maior do que 12 e o vetor está ordenado, nem o centro nem os elementos à sua esquerda podem ser a resposta. Restam 15, 17 e 23, sem necessidade de os percorrer todos sequencialmente. Repetir esta redução para metade limita a O(log n) o número de comparações no pior caso.",
+      "visual": {"kind":"svg","alt":"Vetor ordenado com sete valores: 2, 5, 9, 12, 15, 17 e 23; o valor central é 12.","svg":"<svg viewBox='0 0 320 190' role='img'><g stroke='var(--sv-line,#e8eef5)' fill='var(--sv-fill,#172230)' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><path d='M20 70H300V116H20Z M60 70V116 M100 70V116 M140 70V116 M180 70V116 M220 70V116 M260 70V116'/></g><g font-family='system-ui,sans-serif' font-size='14' fill='var(--sv-text,#9fb3c6)' stroke='none' text-anchor='middle'><text x='40' y='99'>2</text><text x='80' y='99'>5</text><text x='120' y='99'>9</text><text x='160' y='99'>12</text><text x='200' y='99'>15</text><text x='240' y='99'>17</text><text x='280' y='99'>23</text></g></svg>"}
+    },
+    {
+      "id": "programacao-fast-forward-005", "level": 2, "type": "tf", "topic": "programacao", "subtopic": "Histórico Git", "mode": "pratico",
+      "question": "No histórico representado, integrar tema em main por fast-forward é possível sem criar um commit de merge.",
+      "answer": true,
+      "explanation": "A ponta de main, B, é antepassada de D, a ponta de tema. O Git pode simplesmente avançar a referência main até D; todos os commits anteriores continuam no histórico. Se main tivesse entretanto recebido um commit divergente, esse avanço deixaria de bastar.",
+      "visual": {"kind":"svg","alt":"Linha de commits A, B, C e D, do mais antigo para o mais recente; main aponta para B e tema para D.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M40 95H280'/><circle cx='40' cy='95' r='15'/><circle cx='120' cy='95' r='15'/><circle cx='200' cy='95' r='15'/><circle cx='280' cy='95' r='15'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='14' text-anchor='middle'><text x='40' y='100'>A</text><text x='120' y='100'>B</text><text x='200' y='100'>C</text><text x='280' y='100'>D</text><text x='120' y='61'>main</text><text x='280' y='61'>tema</text></g></svg>"}
+    },
+    {
+      "id": "programacao-localidade-006", "level": 2, "type": "tf", "topic": "programacao", "subtopic": "Localidade de memória", "mode": "teorico",
+      "question": "Ao somar inteiros sequencialmente, um vetor contíguo pode tirar melhor partido da cache do processador do que uma lista ligada com nós dispersos, embora ambos os percursos sejam lineares.",
+      "answer": true,
+      "explanation": "Uma linha de cache traz vários bytes adjacentes e pode conter os próximos inteiros a somar. Na lista ligada, a leitura do ponteiro de um nó determina o endereço seguinte, que pode exigir outra transferência de memória. A notação Θ(n) conta a ordem de crescimento do trabalho, mas não garante tempos iguais para o mesmo n."
+    },
+    {
+      "id": "programacao-bfs-007", "level": 3, "type": "mc", "topic": "programacao", "subtopic": "Pesquisa em grafos", "mode": "teorico",
+      "question": "No grafo não ponderado, pretende-se descobrir a partir de S a distância mínima em número de arestas a cada vértice. Que regra garante que a primeira descoberta de cada vértice já fornece essa distância?",
+      "options": ["Visitar primeiro o vizinho de menor grau", "Explorar até ao fundo antes de recuar", "Ordenar os vizinhos pelo nome", "Usar uma fila FIFO e marcar ao inserir"], "answer": 3,
+      "explanation": "A pesquisa em largura (BFS) retira da fila todos os vértices de uma camada antes dos da camada seguinte. Marcar um vértice na inserção evita que entre várias vezes e permite guardar logo a sua distância. A pesquisa em profundidade (DFS) pode chegar a T por S–B–C–T antes de descobrir S–A–T; a ordem alfabética não constitui uma garantia geral.",
+      "visual": {"kind":"svg","alt":"Grafo não dirigido com dois percursos de S a T: S–A–T e S–B–C–T.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M40 95L155 43L278 95L202 147H108Z'/><circle cx='40' cy='95' r='15'/><circle cx='155' cy='43' r='15'/><circle cx='278' cy='95' r='15'/><circle cx='108' cy='147' r='15'/><circle cx='202' cy='147' r='15'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='14' text-anchor='middle'><text x='40' y='100'>S</text><text x='155' y='48'>A</text><text x='278' y='100'>T</text><text x='108' y='152'>B</text><text x='202' y='152'>C</text></g></svg>"}
+    },
+    {
+      "id": "programacao-omissao-008", "level": 3, "type": "tf", "topic": "programacao", "subtopic": "Argumentos em Python", "mode": "pratico",
+      "question": "Dada a definição abaixo, duas chamadas sucessivas a registar('A') sem segundo argumento devolvem listas distintas.\ndef registar(x, itens=[]):\n    itens.append(x)\n    return itens",
+      "answer": false,
+      "explanation": "A lista por omissão é criada quando a definição da função é executada, não no início de cada chamada. Ambas as chamadas modificam o mesmo objeto, pelo que mesmo a referência devolvida pela primeira passa a mostrar dois elementos. Quando se pretende uma lista nova por chamada, pode usar-se None por omissão e criar a lista no corpo da função."
+    },
+    {
+      "id": "programacao-cherry-pick-009", "level": 3, "type": "mc", "topic": "programacao", "subtopic": "Ramos de manutenção", "mode": "pratico",
+      "question": "Uma equipa mantém um ramo de versões estáveis. Um commit independente F em main corrige um erro, mas os commits anteriores incluem funcionalidades ainda não aprovadas. Como transportar apenas a correção?",
+      "options": ["Aplicar cherry-pick de F no ramo estável", "Fundir main no ramo estável", "Reposicionar o ramo estável em F", "Fazer rebase do ramo estável sobre main"], "answer": 0,
+      "explanation": "O cherry-pick aplica ao ramo atual a alteração introduzida por F relativamente ao seu pai. Num ramo divergente, o resultado é normalmente um commit novo, com outro pai e outro identificador. Um merge ou rebase sobre main incluiria também o histórico indesejado; mesmo uma correção independente merece testes no contexto da versão estável."
+    },
+    {
+      "id": "programacao-trie-010", "level": 3, "type": "tf", "topic": "programacao", "subtopic": "Árvores de prefixos", "mode": "teorico",
+      "question": "Numa trie com uma aresta por carácter, se o caminho de 'mar' existir, então 'mar' é necessariamente uma palavra guardada.",
+      "answer": false,
+      "explanation": "O caminho pode existir apenas porque a trie contém 'maré' ou 'marfim'. Para distinguir uma chave completa de um mero prefixo, a representação tem de assinalar o fim de palavra, por exemplo com uma marca no nó. É precisamente a partilha do caminho inicial que torna esta estrutura útil para completar prefixos."
+    },
+    {
+      "id": "programacao-colisoes-011", "level": 4, "type": "mc", "topic": "programacao", "subtopic": "Fator de carga", "mode": "teorico",
+      "question": "A tabela de dispersão representada resolve colisões por encadeamento. Qual é o fator de carga α, contando também os compartimentos vazios no denominador?",
+      "options": ["0,75", "1,5", "2", "3"], "answer": 1,
+      "explanation": "O fator de carga é a razão entre o número de entradas e o número de compartimentos: α = (2 + 0 + 1 + 3) / 4 = 1,5. Com encadeamento, α pode exceder 1 e corresponde ao comprimento médio das cadeias, incluindo as vazias. O valor 3 descreve a cadeia mais longa, não a média; o fator de carga também não mede por si só a uniformidade da dispersão.",
+      "visual": {"kind":"svg","alt":"Quatro compartimentos: o 0 contém A e F; o 1 está vazio; o 2 contém B; o 3 contém C, D e E.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M56 23H99V167H56Z M56 59H99 M56 95H99 M56 131H99 M99 41H122 M99 113H122 M99 149H122'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='14'><text x='73' y='46'>0</text><text x='73' y='82'>1</text><text x='73' y='118'>2</text><text x='73' y='154'>3</text><text x='136' y='46'>A → F</text><text x='136' y='82'>vazio</text><text x='136' y='118'>B</text><text x='136' y='154'>C → D → E</text></g></svg>"}
+    },
+    {
+      "id": "programacao-heap-012", "level": 4, "type": "mc", "topic": "programacao", "subtopic": "Filas de prioridade", "mode": "teorico",
+      "question": "Extrai-se a raiz do min-heap. O último elemento, 13, sobe provisoriamente à raiz. Com que valores troca de posição, por ordem, ao restabelecer a propriedade do heap?",
+      "options": ["9 e 11", "5 e 12", "9 e 5", "5 e 8"], "answer": 3,
+      "explanation": "Na raiz, 13 troca com o menor dos filhos, 5, para que o novo pai também seja menor do que 9. Na posição seguinte, compara 8 e 12 e troca com 8, chegando a uma folha. A operação custa O(log n) num heap binário; ao contrário de uma árvore binária de pesquisa equilibrada, o heap não ordena globalmente as subárvores esquerda e direita.",
+      "visual": {"kind":"svg","alt":"Min-heap de raiz 2, filhos 5 e 9; 5 tem filhos 8 e 12; 9 tem filhos 11 e 13.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M160 35L90 91L48 150 M90 91L128 150 M160 35L230 91L192 150 M230 91L272 150'/><circle cx='160' cy='35' r='16'/><circle cx='90' cy='91' r='16'/><circle cx='230' cy='91' r='16'/><circle cx='48' cy='150' r='16'/><circle cx='128' cy='150' r='16'/><circle cx='192' cy='150' r='16'/><circle cx='272' cy='150' r='16'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='14' text-anchor='middle'><text x='160' y='40'>2</text><text x='90' y='96'>5</text><text x='230' y='96'>9</text><text x='48' y='155'>8</text><text x='128' y='155'>12</text><text x='192' y='155'>11</text><text x='272' y='155'>13</text></g></svg>"}
+    },
+    {
+      "id": "programacao-testes-013", "level": 4, "type": "tf", "topic": "programacao", "subtopic": "Refatoração segura", "mode": "pratico",
+      "question": "Após refatorar um repositório SQL, passar todos os testes unitários que usam um substituto em memória demonstra que as consultas continuam compatíveis com o motor SQL de produção.",
+      "answer": false,
+      "explanation": "O substituto permite testar depressa as regras de negócio, mas não interpreta necessariamente o SQL enviado pelo adaptador real. Uma coluna mal referenciada ou uma diferença na semântica de NULL pode passar despercebida. Para proteger a refatoração, convém testar o comportamento observável e executar testes de integração contra uma instância com o mesmo motor e esquema de produção."
+    },
+    {
+      "id": "programacao-handshake-014", "level": 4, "type": "mc", "topic": "programacao", "subtopic": "Estabelecimento de ligações", "mode": "teorico",
+      "question": "Num cliente HTTPS com TCP e TLS, sem dados antecipados, terminou a troca representada. Que propriedade foi estabelecida por estas três mensagens, por si sós?",
+      "options": ["Autenticidade do certificado do serviço", "Confidencialidade dos próximos segmentos", "Sincronização dos números de sequência iniciais", "Negociação do protocolo HTTP por ALPN"], "answer": 2,
+      "explanation": "No estabelecimento de uma ligação TCP, cada extremo anuncia o seu número de sequência inicial e o outro confirma a receção. A autenticação do serviço, a negociação criptográfica e, quando utilizado, o ALPN pertencem ao TLS, não aos indicadores SYN e ACK. O UDP, por si só, nem sequer exige esta troca prévia ao envio de um datagrama.",
+      "visual": {"kind":"svg","alt":"Cliente envia SYN ao servidor, recebe SYN + ACK e envia ACK; o tempo avança de cima para baixo.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M48 40V168 M272 40V168' stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25'/><path d='M48 53L270 74l-9 -6 M270 74l-10 4 M272 92L50 113l9 -6 M50 113l10 4 M48 132L270 153l-9 -6 M270 153l-10 4' stroke='var(--sv-line,#e8eef5)' stroke-width='2'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13' text-anchor='middle'><text x='48' y='30'>Cliente</text><text x='272' y='30'>Servidor</text><text x='160' y='55'>SYN</text><text x='160' y='94'>SYN + ACK</text><text x='160' y='134'>ACK</text></g></svg>"}
+    },
+    {
+      "id": "programacao-amortizado-015", "level": 5, "type": "tf", "topic": "programacao", "subtopic": "Custo amortizado", "mode": "teorico",
+      "question": "Num vetor inicialmente vazio que começa com capacidade 1 e duplica sempre que enche, acrescentar no fim custa O(1) amortizado, mesmo que uma inserção isolada copie n elementos de tamanho fixo.",
+      "answer": true,
+      "explanation": "As expansões copiam blocos de 1, 2, 4 e assim sucessivamente; a soma geométrica é inferior a 2n para n inserções. Somando as n escritas dos novos elementos, o trabalho total continua linear. Trata-se de uma garantia sobre o custo agregado da sequência, não de uma média probabilística nem de um limite de latência por operação."
+    },
+    {
+      "id": "programacao-ordenacao-016", "level": 5, "type": "mc", "topic": "programacao", "subtopic": "Garantias de ordenação", "mode": "pratico",
+      "question": "Para ordenar um vetor em memória, exigem-se O(n log n) comparações no pior caso e O(1) de espaço auxiliar. A estabilidade não é necessária. Que implementação satisfaz ambos os limites?",
+      "options": ["Heapsort no próprio vetor com descida iterativa", "Quicksort clássico com pivô aleatório", "Mergesort clássico com vetor auxiliar", "Ordenação por inserção no próprio vetor"], "answer": 0,
+      "explanation": "O heapsort constrói um heap no vetor e remove o máximo repetidamente, colocando-o na zona final já ordenada. A descida iterativa dispensa pilha recursiva e cada extração custa no máximo O(log n). O quicksort aleatorizado oferece tempo esperado O(n log n), mas pivôs extremos sucessivos podem elevar o total a Θ(n²) comparações. O mergesort indicado usa espaço linear e a ordenação por inserção também pode fazer Θ(n²) comparações."
+    },
+    {
+      "id": "programacao-dinamica-017", "level": 5, "type": "mc", "topic": "programacao", "subtopic": "Programação dinâmica", "mode": "teorico",
+      "question": "Há moedas de 1, 3 e 4 unidades, em quantidade ilimitada. Seja M(s) o número mínimo de moedas para perfazer s, com M(0) = 0. Para s ≥ 4, que recorrência continua correta mesmo quando escolher a maior moeda falha?",
+      "options": ["M(s) = 1 + M(s − 4)", "M(s) = 1 + min(M(s − 1), M(s − 3), M(s − 4))", "M(s) = min(M(s − 1), M(s − 3), M(s − 4))", "M(s) = M(s − 1) + M(s − 3) + M(s − 4)"], "answer": 1,
+      "explanation": "Uma solução ótima termina com uma das três moedas e o resto tem de ser resolvido de forma ótima, senão seria possível melhorar a solução completa. O termo 1 conta essa última moeda, e guardar os mínimos das somas menores evita repetir subproblemas. Para 6, escolher primeiro 4 exige três moedas, enquanto 3 + 3 usa apenas duas."
+    },
+    {
+      "id": "programacao-semaforo-018", "level": 5, "type": "tf", "topic": "programacao", "subtopic": "Exclusão mútua", "mode": "pratico",
+      "question": "Quatro trabalhadores partilham um contador. Se cada um adquirir uma licença de um semáforo inicializado a quatro antes de ler, incrementar e escrever o contador, fica excluída a perda de incrementos.",
+      "answer": false,
+      "explanation": "O semáforo limita a quatro o número de trabalhadores na região, mas não impede que dois leiam o mesmo valor e escrevam o mesmo sucessor. Um mutex comum a todos pode proteger a sequência completa de leitura, cálculo e escrita. Se só estiver em causa este contador, uma operação atómica de leitura-modificação-escrita também evita essa corrida; uma leitura e uma escrita atómicas separadas não bastam."
+    },
+    {
+      "id": "programacao-event-loop-019", "level": 5, "type": "mc", "topic": "programacao", "subtopic": "Event loop do navegador", "mode": "teorico",
+      "question": "Este código corre numa única tarefa de um navegador, sem outras mensagens na consola. Que sequência imprime?\nlet x = 1;\nsetTimeout(() => console.log(x), 0);\nqueueMicrotask(() => { x = 2; });\nconsole.log(x);",
+      "options": ["2 e 2", "1 e 1", "1 e 2", "2 e 1"], "answer": 2,
+      "explanation": "A chamada síncrona imprime 1 antes de a tarefa atual terminar. No ponto de verificação de microtarefas, a função agendada altera x para 2 antes de o navegador executar a tarefa do temporizador. A closure do temporizador lê a variável partilhada no momento da execução; não guarda uma cópia do valor 1.",
+      "visual": {"kind":"svg","alt":"Durante uma tarefa de script são registados dois callbacks: um no temporizador e outro na fila de microtarefas; não se indica a ordem de execução.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M160 68V90H80V112 M160 90H240V112'/><rect x='90' y='28' width='140' height='40' rx='6'/><rect x='18' y='112' width='124' height='42' rx='6'/><rect x='178' y='112' width='124' height='42' rx='6'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13' text-anchor='middle'><text x='160' y='52'>Tarefa de script</text><text x='80' y='138'>Temporizador</text><text x='240' y='138'>Microtarefa</text></g></svg>"}
+    },
+    {
+      "id": "programacao-timsort-020", "level": 6, "type": "tf", "topic": "programacao", "subtopic": "Ordenação adaptativa", "mode": "teorico",
+      "question": "O Timsort é híbrido: identifica sequências já ordenadas, pode prolongar as curtas por inserção e combina as sequências por fusão.",
+      "answer": true,
+      "explanation": "As sequências naturais, ou runs, permitem aproveitar ordem que já exista nos dados em vez de dividir sempre o vetor a meio. A inserção é económica em segmentos curtos, enquanto a fusão combina segmentos ordenados sem comparar cada par de elementos. Neste caso, híbrido não significa alternar entre quicksort e heapsort perante partições desequilibradas; essa é uma estratégia de outra família, a do introsort."
+    },
+    {
+      "id": "programacao-portas-021", "level": 6, "type": "mc", "topic": "programacao", "subtopic": "Arquitetura hexagonal", "mode": "pratico",
+      "question": "Um caso de uso de faturação precisa de guardar uma fatura, mas não deve depender do fornecedor SQL. No esquema, quem deve definir o contrato de persistência e como deve o caso de uso obter a implementação?",
+      "options": ["O controlador HTTP; o domínio consulta o controlador", "O fornecedor SQL; o domínio instancia o seu cliente", "A camada SQL; o domínio herda do adaptador", "O núcleo; a composição injeta um adaptador compatível"], "answer": 3,
+      "explanation": "A porta exprime o que o caso de uso precisa em termos de faturas, não em termos de tabelas do fornecedor. O adaptador implementa essa porta e a composição da aplicação injeta-o no núcleo: é o princípio de inversão de dependências de SOLID. Separar o código em camadas ou pastas não produz esta propriedade se o núcleo continuar a importar o cliente SQL concreto.",
+      "visual": {"kind":"svg","alt":"Caso de uso de faturação no núcleo e adaptador SQL no exterior, separados por uma fronteira; não se indica a direção das dependências.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M25 95L56 40H140L172 95L140 150H56Z'/><rect x='205' y='72' width='95' height='46' rx='6'/><path d='M172 95H205'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13' text-anchor='middle'><text x='98' y='88'>Núcleo</text><text x='98' y='109'>Faturação</text><text x='252' y='100'>Adaptador SQL</text></g></svg>"}
+    },
+    {
+      "id": "programacao-acoplamento-022", "level": 6, "type": "tf", "topic": "programacao", "subtopic": "Fronteiras de serviços", "mode": "pratico",
+      "question": "Duas regras de desconto hoje têm a mesma fórmula, mas pertencem a equipas e contratos independentes. Extrair a fórmula para um microserviço partilhado garante menor acoplamento entre as equipas.",
+      "answer": false,
+      "explanation": "Igualdade de código não implica que duas regras mudem pela mesma razão; uma promoção temporária pode divergir de um desconto contratual. A abstração partilhada passa a exigir coordenação e, se for remota, acrescenta latência, falhas parciais e custos de operação. Manter cada regra junto do seu domínio preserva a coesão; a extração ganha fundamento quando existe uma política comum com um contrato estável."
+    },
+    {
+      "id": "programacao-geradores-023", "level": 6, "type": "tf", "topic": "programacao", "subtopic": "Iteração em Python", "mode": "pratico",
+      "question": "Em Python, se uma primeira passagem esgotar um objeto gerador que lê um ficheiro, um segundo ciclo for sobre o mesmo gerador não volta a ler os registos, mesmo que o ficheiro continue aberto.",
+      "answer": true,
+      "explanation": "Um gerador é o seu próprio iterador e conserva o ponto de suspensão entre pedidos sucessivos. Depois de esgotado, continua a sinalizar o fim da iteração; o ciclo for não reinicia a função nem reposiciona o ficheiro. Se o processo exigir duas passagens, pode reabrir a fonte e criar outro gerador ou materializar os registos, assumindo o respetivo custo de memória."
+    },
+    {
+      "id": "programacao-bisect-024", "level": 6, "type": "mc", "topic": "programacao", "subtopic": "Diagnóstico com Git", "mode": "pratico",
+      "question": "Numa linha de 1 024 commits candidatos, há um único ponto a partir do qual um teste determinístico falha sempre. Conhecem-se um antecessor bom e a ponta má. Que método permite localizar a primeira regressão em cerca de dez decisões binárias?",
+      "options": ["Classificar revisões intermédias com git bisect", "Consultar apenas o reflog da ponta má", "Comparar apenas as árvores dos dois extremos", "Testar os commits por ordem cronológica"], "answer": 0,
+      "explanation": "Num histórico linear e sem revisões impossíveis de testar, cada decisão perto do meio elimina cerca de metade dos candidatos. Como 2¹⁰ = 1 024, dez decisões equilibradas distinguem as posições possíveis. O reflog regista movimentos locais de referências, não resultados de testes; comparar as árvores finais mostra a diferença acumulada, mas não localiza necessariamente a sua origem."
+    },
+    {
+      "id": "programacao-dijkstra-025", "level": 7, "type": "mc", "topic": "programacao", "subtopic": "Caminhos mínimos", "mode": "teorico",
+      "question": "Partindo de S, uma implementação de Dijkstra termina assim que retira o destino T da fila de prioridade. No grafo dirigido apresentado, que distância devolve e qual é a distância mínima real?",
+      "options": ["Devolve 1; a mínima é 1", "Devolve 2; a mínima é 1", "Devolve 2; a mínima é 2", "Devolve −3; a mínima é −3"], "answer": 1,
+      "explanation": "Ao expandir S, a fila recebe T com custo 2 e A com custo 4; T sai primeiro e a implementação termina. No entanto, S–A–T custa 4 − 3 = 1. Com pesos não negativos, prolongar um caminho não reduz o seu custo, o que justifica fixar o mínimo retirado; a aresta negativa invalida esse argumento, mesmo sem existir qualquer ciclo.",
+      "hint": "Distingue o momento em que um vértice entra na fila daquele em que é retirado.",
+      "visual": {"kind":"svg","alt":"Grafo dirigido com arestas de S para T de peso 2, de S para A de peso 4 e de A para T de peso −3.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M65 136H253l-9 -5 M253 136l-9 5 M60 123L145 56l-4 9 M145 56l-10 2 M175 55l82 69l-10 -2 M257 124l-4 -9'/><g fill='var(--sv-fill,#172230)'><circle cx='48' cy='136' r='16'/><circle cx='160' cy='45' r='16'/><circle cx='272' cy='136' r='16'/></g></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='14' text-anchor='middle'><text x='48' y='141'>S</text><text x='160' y='50'>A</text><text x='272' y='141'>T</text><text x='160' y='157'>2</text><text x='89' y='85'>4</text><text x='229' y='85'>−3</text></g></svg>"}
+    },
+    {
+      "id": "programacao-coffman-026", "level": 7, "type": "tf", "topic": "programacao", "subtopic": "Prevenção de deadlock", "mode": "pratico",
+      "question": "Duas rotinas precisam dos mutexes A e B e hoje adquirem-nos como no diagrama. Se ambas passarem a adquirir sempre A antes de B, deixa de poder formar-se um deadlock entre elas devido a esses dois mutexes.",
+      "answer": true,
+      "explanation": "No cenário inicial, cada rotina pode deter um mutex e esperar indefinidamente pelo outro. As quatro condições de Coffman são exclusão mútua, posse e espera, ausência de retirada forçada e espera circular. Uma ordem global de aquisição quebra a última: quem aguarda A não pode já deter B; isto não garante justiça no acesso nem previne bloqueios associados a outros recursos.",
+      "hint": "Segue o que cada rotina já detém quando tenta obter o segundo recurso.",
+      "visual": {"kind":"svg","alt":"Rotina R1 adquire primeiro A e depois pede B; rotina R2 adquire primeiro B e depois pede A.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M155 71H196l-7 -4 M196 71l-7 4 M155 130H196l-7 -4 M196 130l-7 4'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='14'><text x='25' y='76'>R1</text><text x='73' y='76'>detém A</text><text x='209' y='76'>pede B</text><text x='25' y='135'>R2</text><text x='73' y='135'>detém B</text><text x='209' y='135'>pede A</text></g></svg>"}
+    },
+    {
+      "id": "programacao-gil-027", "level": 7, "type": "tf", "topic": "programacao", "subtopic": "Concorrência em Python", "mode": "pratico",
+      "question": "Em CPython com GIL ativo, lançar duas corrotinas no mesmo event loop, cada uma com um longo cálculo em Python puro sem pontos de suspensão, permite executar os dois cálculos em paralelo em dois núcleos.",
+      "answer": false,
+      "explanation": "O event loop executa uma corrotina de cada vez na sua thread; sem suspensão, a primeira nem sequer cede voluntariamente a vez à segunda. Async/await permite sobrepor esperas de E/S, mas não cria threads nem distribui automaticamente cálculo por núcleos. Mesmo com várias threads no mesmo interpretador, o GIL ativo limita a execução simultânea de bytecode; processos distintos ou extensões que libertem o GIL são alternativas para trabalho intensivo de CPU.",
+      "hint": "Separa três questões: quem agenda as corrotinas, quando cedem a vez e onde se executa o bytecode."
+    },
+    {
+      "id": "programacao-cors-028", "level": 7, "type": "mc", "topic": "programacao", "subtopic": "Integração de APIs", "mode": "pratico",
+      "question": "Um cliente Web noutra origem faz um GET simples a uma API REST pública. O servidor regista 200, mas o navegador não entrega a resposta ao JavaScript por faltar autorização CORS. Que alteração resolve o problema mantendo a resposta legível?",
+      "options": ["Mudar o formato da resposta de JSON para Protobuf", "Usar mode: 'no-cors' para ler o corpo", "Enviar Access-Control-Allow-Origin adequado na resposta", "Adicionar Access-Control-Allow-Origin ao pedido"], "answer": 2,
+      "explanation": "Num pedido simples, o servidor pode receber o GET e devolver 200 antes de o navegador decidir se expõe a resposta ao código de outra origem. A permissão tem de vir na resposta; no modo no-cors, a resposta entre origens é opaca para o script. REST organiza a interface em torno de recursos e gRPC em torno de chamadas a métodos definidos por contrato, mas trocar de modelo ou de codificação não concede permissões entre origens.",
+      "hint": "Identifica quem possui os dados e quem aplica a regra de leitura."
+    },
+    {
+      "id": "programacao-contrapressao-029", "level": 8, "type": "mc", "topic": "programacao", "subtopic": "Dimensionamento de filas", "mode": "pratico",
+      "question": "Um produtor regulável oferece 1 200 eventos/s a um consumidor que processa 1 000 eventos/s. A fila vazia comporta 6 000 eventos e não se aceitam perdas. Sem aumentar a capacidade de processamento, que política evita crescimento indefinido a montante?",
+      "options": ["Duplicar a fila sempre que ficar cheia", "Confirmar os eventos assim que chegam à fila", "Repetir de imediato cada envio bloqueado", "Limitar na origem a produção sustentada à taxa de serviço"], "answer": 3,
+      "explanation": "Enquanto se mantiver o excesso de 200 eventos/s, a fila enche em 6 000 / 200 = 30 s. Uma fila maior absorve picos, mas apenas adia a saturação se o desequilíbrio for permanente. A contrapressão tem de chegar à origem regulável e reduzir a criação de trabalho; bloquear um intermediário que continue a acumular eventos só desloca a fila.",
+      "hint": "Faz o balanço entre entradas e saídas ao longo de um intervalo muito superior à duração de um pico."
+    },
+    {
+      "id": "programacao-cap-030", "level": 8, "type": "tf", "topic": "programacao", "subtopic": "Consistência distribuída", "mode": "teorico",
+      "question": "Durante uma partição, duas réplicas operacionais ficam incomunicáveis. Para preservar a linearizabilidade de um registo replicado, pode ser necessário recusar ou adiar operações num dos lados, sacrificando a disponibilidade no sentido do teorema CAP.",
+      "answer": true,
+      "explanation": "Se uma escrita terminar num lado e só depois começar uma leitura no outro, a leitura tem de refletir essa escrita, na ausência de outra posterior. A réplica isolada não consegue distinguir essa execução de outra em que não houve escrita. Responder sempre com o valor local não garante linearizabilidade; esperar por comunicação pode impedir uma resposta útil enquanto durar a partição.",
+      "hint": "Compara uma leitura iniciada antes de uma escrita com outra iniciada após a confirmação dessa escrita."
+    },
+    {
+      "id": "programacao-reset-031", "level": 8, "type": "mc", "topic": "programacao", "subtopic": "Recuperação em Git", "mode": "pratico",
+      "question": "Em main, sem submódulos, havia um commit local e uma edição posterior num ficheiro seguido, nunca adicionada nem guardada. Após git reset --hard HEAD~1, com reflog ativo e sem limpeza de objetos, o que pode o Git recuperar pelo reflog?",
+      "options": ["A ponta antiga com o commit, mas não a edição nunca guardada", "O commit e a edição, pois o reflog guarda a árvore de trabalho", "Só a edição, pois reset apaga imediatamente o objeto commit", "A edição no índice, pois --hard muda apenas a referência"], "answer": 0,
+      "explanation": "O reset desloca main para o pai e ajusta o índice e os ficheiros seguidos ao estado desse commit. O reflog local regista a antiga ponta, pelo que se pode criar aí um ramo de recuperação enquanto o objeto estiver disponível. A edição nunca guardada não fazia parte de um objeto Git e o reflog não é uma cópia da árvore de trabalho.",
+      "hint": "Distingue o conteúdo dos objetos de commit, o conteúdo do índice e os bytes que só existiam no disco."
+    },
+    {
+      "id": "programacao-persistencia-032", "level": 8, "type": "mc", "topic": "programacao", "subtopic": "Estruturas persistentes", "mode": "teorico",
+      "question": "Na árvore binária de pesquisa imutável, atualiza-se apenas o valor associado à chave 6, por cópia do caminho, sem rotações. Com ambas as versões acessíveis, quantos nós da versão nova têm de ser alocados?",
+      "options": ["1", "3", "5", "7"], "answer": 1,
+      "explanation": "O nó com chave 6 recebe o novo valor e o nó 4 precisa de um novo ponteiro para esse nó; por sua vez, a raiz 8 precisa de apontar para o novo 4. São três nós novos, enquanto o nó 2 e toda a subárvore de 12 se mantêm partilhados. Numa árvore equilibrada, a altura é O(log n), pelo que esta atualização não requer copiar os n nós nem alterar a versão antiga.",
+      "hint": "Uma referência que sai de um nó imutável também faz parte do seu conteúdo.",
+      "visual": {"kind":"svg","alt":"Árvore binária com raiz 8; os filhos são 4 e 12. Sob 4 estão 2 e 6; sob 12 estão 10 e 14.","svg":"<svg viewBox='0 0 320 190' role='img'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M160 35L90 91L48 150 M90 91L128 150 M160 35L230 91L192 150 M230 91L272 150'/><circle cx='160' cy='35' r='16'/><circle cx='90' cy='91' r='16'/><circle cx='230' cy='91' r='16'/><circle cx='48' cy='150' r='16'/><circle cx='128' cy='150' r='16'/><circle cx='192' cy='150' r='16'/><circle cx='272' cy='150' r='16'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='14' text-anchor='middle'><text x='160' y='40'>8</text><text x='90' y='96'>4</text><text x='230' y='96'>12</text><text x='48' y='155'>2</text><text x='128' y='155'>6</text><text x='192' y='155'>10</text><text x='272' y='155'>14</text></g></svg>"}
+    },
+    {
+      "id": "programacao-hol-033", "level": 9, "type": "tf", "topic": "programacao", "subtopic": "Multiplexagem HTTP", "mode": "teorico",
+      "question": "Em HTTP/3, a perda de um pacote QUIC que só transportava dados do fluxo A obriga o transporte a reter dados já completos e contíguos do fluxo B até retransmitir os dados de A, tal como aconteceria com uma lacuna no fluxo de bytes TCP.",
+      "answer": false,
+      "explanation": "O HTTP/1.1 com pipelining exige respostas pela ordem dos pedidos; o HTTP/2 intercala tramas, mas todos os fluxos da ligação partilham a entrega ordenada do TCP. Uma lacuna nessa sequência retém bytes posteriores, mesmo que pertençam a outro fluxo HTTP/2. Em HTTP/3, o QUIC sobre UDP mantém a ordem por fluxo, evitando este bloqueio entre fluxos ao nível do transporte. Continuam possíveis efeitos indiretos do controlo de congestionamento e dependências aplicacionais, por exemplo na descodificação de cabeçalhos.",
+      "hint": "Distingue a unidade de ordenação do transporte dos recursos que toda a ligação partilha."
+    },
+    {
+      "id": "programacao-revalidacao-034", "level": 9, "type": "mc", "topic": "programacao", "subtopic": "Revalidação HTTP", "mode": "pratico",
+      "question": "Uma cache partilhada guarda duas variantes de um GET, com Vary: Accept-Language e ETags distintos. A variante pt está caducada. Para um novo pedido pt, qual é a forma correta de revalidar sem transferir o corpo se a representação não mudou?",
+      "options": ["Enviar o ETag de en e aceitar 304 para qualquer língua", "Usar If-Match de pt e interpretar 412 como confirmação", "Enviar If-None-Match de pt e reutilizar o corpo de pt num 304", "Retirar Vary e tratar o ETag como prazo de validade"], "answer": 2,
+      "explanation": "Vary exige selecionar a variante compatível com o cabeçalho do pedido antes de escolher o respetivo validador. O GET condicional leva o ETag dessa variante em If-None-Match e um 304 permite atualizar os metadados aplicáveis sem substituir o corpo armazenado. Se a representação mudou, o servidor pode enviar 200 com o novo corpo; um ETag não é um prazo de validade e um 412 não confirma que a cópia permanece atual.",
+      "hint": "Há duas decisões independentes: que cópia corresponde ao pedido e se essa cópia continua atual."
+    },
+    {
+      "id": "programacao-raii-035", "level": 9, "type": "tf", "topic": "programacao", "subtopic": "Posse de recursos em C++", "mode": "teorico",
+      "question": "Num construtor C++, o primeiro membro, um std::unique_ptr, já detém o único recurso quando o construtor do membro seguinte lança uma exceção. O primeiro membro liberta o recurso mesmo sem correr o destrutor do objeto completo.",
+      "answer": true,
+      "explanation": "Se a construção falhar, os subobjetos já construídos são destruídos pela ordem inversa, mesmo sem se executar o destrutor do objeto completo. O destrutor do unique_ptr invoca o eliminador associado ao recurso, aplicando RAII também neste percurso excecional. Um unique_ptr não pode ser copiado: se tiver recebido o recurso por movimento, a posse foi transferida para o membro e o ponteiro de origem ficou vazio. Um ponteiro cru com libertação prevista apenas no destrutor do objeto completo não daria a mesma garantia.",
+      "hint": "Na construção parcial, nem todos os objetos envolvidos têm o mesmo tempo de vida."
+    },
+    {
+      "id": "programacao-cache-036", "level": 9, "type": "mc", "topic": "programacao", "subtopic": "Invalidação concorrente", "mode": "pratico",
+      "question": "Uma leitura obtém v7 da base de dados e fica suspensa. Uma escrita confirma v8 e invalida a cache. A leitura retoma e tenta guardar v7. Que política impede esta reposição obsoleta sem serializar todas as leituras na base de dados?",
+      "options": ["Apagar a entrada antes de confirmar v8", "Aplicar um TTL curto a qualquer reposição", "Aceitar a resposta de leitura que chegar por último", "Manter a versão mínima 8 e validar atomicamente cada reposição"], "answer": 3,
+      "explanation": "Apagar o valor não deixa sinal de que uma leitura antiga ainda em trânsito deixou de ser válida. Uma marca de versão por chave, preservada enquanto puderem chegar leituras anteriores, permite rejeitar v7; a comparação e a gravação têm de ser uma operação atómica face à invalidação. Um TTL limita a duração do erro mas não o impede, e a ordem de chegada não representa necessariamente a ordem das versões.",
+      "hint": "Pergunta que informação continua disponível na cache depois de o valor desaparecer."
+    },
+    {
+      "id": "programacao-publicacao-037", "level": 10, "type": "mc", "topic": "programacao", "subtopic": "Modelo de memória C++", "mode": "teorico",
+      "question": "Em C++, um produtor escreve uma estrutura não atómica uma única vez e depois publica true numa flag atómica inicialmente false. O leitor só consulta a estrutura após observar true. Sem outra sincronização, que par mínimo garante a publicação?",
+      "options": ["Store release no produtor e load acquire no leitor", "Store relaxed e load relaxed", "Store release e load relaxed", "Store relaxed e load acquire"], "answer": 0,
+      "explanation": "Quando o load acquire lê o valor do store release, estabelece-se sincronização entre as duas operações sobre a flag. A escrita anterior da estrutura passa a preceder, na relação happens-before, a leitura posterior e não existe corrida sobre esses dados. Relaxed preservaria a atomicidade da flag mas não bastaria em nenhum dos lados para criar essa relação; não é necessário impor uma ordem sequencial global.",
+      "hint": "A atomicidade do sinal e a ordenação dos acessos ao conteúdo são garantias distintas."
+    },
+    {
+      "id": "programacao-entrega-038", "level": 10, "type": "mc", "topic": "programacao", "subtopic": "Processamento de eventos", "mode": "pratico",
+      "question": "Um consumidor debita uma conta em SQL e pode falhar antes do ACK ao broker, que volta a entregar o evento com o mesmo ID. Qual desenho dá efeito único ao débito, mesmo com consumidores concorrentes e reentregas?",
+      "options": ["Enviar o ACK antes de abrir a transação do débito", "Inserir o ID único e debitar na mesma transação; confirmar antes do ACK", "Debitar primeiro e gravar o ID numa segunda transação", "Guardar os IDs num conjunto em memória após o débito"], "answer": 1,
+      "explanation": "Uma restrição única sobre o ID arbitra as tentativas concorrentes: só a transação que insere o ID efetua o débito, e ambas as alterações se confirmam ou revertem em conjunto. Se houver falha depois do commit e antes do ACK, a reentrega encontra o ID já processado e não repete o efeito. Isto exige reter a marca durante o horizonte de reentrega e dá efeito único nesta base de dados, não entrega exactly-once nem atomicidade com um serviço externo.",
+      "hint": "Considera uma falha imediatamente antes e outra imediatamente depois de cada operação duradoura."
+    },
+    {
+      "id": "programacao-overflow-039", "level": 10, "type": "tf", "topic": "programacao", "subtopic": "Comportamento indefinido", "mode": "pratico",
+      "question": "Num teste C++ com int x, usar x + 1 < x para detetar que x vale INT_MAX é portável desde que o processador represente os inteiros em complemento para dois.",
+      "answer": false,
+      "explanation": "Se x vale INT_MAX, a soma em int ultrapassa o intervalo representável e tem comportamento indefinido segundo as regras da linguagem. Nos restantes casos a comparação é falsa, pelo que um otimizador pode reduzi-la a false sem sequer emitir a adição. O teste portável para este caso é comparar x diretamente com INT_MAX antes da soma; a representação física não converte a aritmética com sinal em aritmética modular.",
+      "hint": "A representação dos bits e a semântica que o compilador atribui à expressão não são a mesma coisa."
+    },
+    {
+      "id": "programacao-rebase-040", "level": 10, "type": "mc", "topic": "programacao", "subtopic": "Diagnóstico de um rebase", "mode": "pratico",
+      "question": "Um ramo linear contém F e depois G (pai G^ = F). Após rebase sobre nova main, surge G' e um teste falha. Para verificar especificamente se a alteração introduzida por G mudou na reaplicação, que comparação evita confundi-la com alterações da nova base?",
+      "options": ["Comparar apenas os identificadores de G e G'", "Comparar a árvore completa de G à de G'", "Comparar o diff de G^ a G com o de G'^ a G'", "Comparar a árvore de G com a da nova main"], "answer": 2,
+      "explanation": "O rebase reaplica cada alteração sobre um novo pai; uma resolução de conflitos pode, por isso, modificar o que o commit introduz. Comparar cada commit com o seu próprio pai isola as duas alterações para revisão, enquanto comparar as pontas completas mistura também diferenças oriundas de main. Ao contrário de um merge que conserve ambos os históricos, o rebase pode mudar identificadores mesmo sem mudar os patches; patches equivalentes também não garantem comportamento idêntico num contexto novo.",
+      "hint": "Uma árvore representa um estado completo; uma alteração exige sempre escolher um estado de referência."
+    }
+  ]
+}

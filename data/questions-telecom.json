@@ -1,0 +1,295 @@
+{
+  "pack": "telecom",
+  "title": "Telecomunicações & Redes",
+  "version": 1,
+  "questions": [
+    {
+      "id": "telecom-fibra-001", "level": 1, "type": "tf", "topic": "telecom", "subtopic": "Transmissão ótica", "mode": "pratico",
+      "question": "Uma ligação entre edifícios feita com cabo de fibra inteiramente dielétrico permite trocar dados sem criar um caminho condutor entre as terras dos dois edifícios.",
+      "answer": true,
+      "explanation": "A informação atravessa o vidro sob a forma de luz, sem precisar de uma corrente elétrica de retorno. Uma diferença de potencial entre terras não faz, portanto, circular corrente pelo cabo descrito. A distinção «inteiramente dielétrico» importa: uma armadura metálica contínua pode criar um caminho condutor independente das fibras."
+    },
+    {
+      "id": "telecom-mqtt-002", "level": 1, "type": "mc", "topic": "telecom", "subtopic": "Mensagens MQTT", "mode": "pratico",
+      "question": "Uma sonda publica a temperatura num tópico MQTT. O painel de operação quer receber as próximas leituras sem interrogar a sonda. O que deve fazer?",
+      "options": ["Publicar no mesmo tópico", "Subscrever o tópico no intermediário MQTT", "Pedir à sonda a lista de subscritores", "Ler periodicamente o último valor por HTTP"],
+      "answer": 1,
+      "explanation": "No modelo de publicação e subscrição, o intermediário recebe a mensagem e encaminha-a para os clientes cujas subscrições correspondem ao tópico. A sonda não precisa de conhecer o endereço do painel nem de manter uma lista de destinatários. Publicar no mesmo tópico acrescentaria uma mensagem, mas não registaria o painel como recetor."
+    },
+    {
+      "id": "telecom-antena-003", "level": 1, "type": "tf", "topic": "telecom", "subtopic": "Ganho de antena", "mode": "teorico",
+      "question": "Uma antena direcional passiva consegue aumentar a potência total que irradia para lá da potência que recebe do emissor.",
+      "answer": false,
+      "explanation": "A antena concentra a radiação em certas direções à custa de outras, sem criar energia. A diretividade compara a intensidade numa direção com a intensidade média sobre toda a esfera. O ganho inclui ainda a eficiência de radiação: havendo perdas no metal ou no dielétrico, a potência total radiada é inferior à potência aceite."
+    },
+    {
+      "id": "telecom-fr1-004", "level": 2, "type": "mc", "topic": "telecom", "subtopic": "Bandas de 5G NR", "mode": "pratico",
+      "question": "Uma equipa compara células 5G NR a 3,5 GHz (FR1) e a 28 GHz (FR2, habitualmente designada mmWave). Que observação deve orientar o ensaio numa rua com obstáculos?",
+      "options": ["A largura de banda disponível determina a penetração nas paredes", "Em FR2 o sinal contorna mais facilmente o canto de um edifício", "Em FR2 o bloqueio do trajeto direto tende a ser mais crítico", "Em FR1 é obrigatório manter sempre visibilidade direta"],
+      "answer": 2,
+      "explanation": "A 28 GHz o comprimento de onda é muito menor e a difração em torno de obstáculos urbanos tende a ser menos eficaz. Uma pessoa ou um veículo pode interromper um feixe estreito, embora por vezes exista um percurso refletido utilizável. A largura de banda influencia o débito disponível, mas não determina, por si só, a perda de penetração."
+    },
+    {
+      "id": "telecom-modos-005", "level": 2, "type": "tf", "topic": "telecom", "subtopic": "Fibra monomodo e multimodo", "mode": "teorico",
+      "question": "Numa fibra multimodo, a chegada de diferentes modos em instantes distintos pode alargar um impulso luminoso mesmo quando a fonte tem uma largura espectral muito pequena.",
+      "answer": true,
+      "explanation": "Os modos espaciais podem ter atrasos de grupo diferentes e entregar ao recetor réplicas desfasadas do mesmo impulso. Esta dispersão modal não requer a presença de cores diferentes; um perfil de índice gradual reduz a diferença de atrasos. A fibra monomodo elimina a dispersão entre modos espaciais guiados, mas continua sujeita a dispersão cromática."
+    },
+    {
+      "id": "telecom-terminacao-006", "level": 2, "type": "mc", "topic": "telecom", "subtopic": "Barramento RS-485", "mode": "pratico",
+      "question": "Um barramento RS-485 de dois fios usa cabo de impedância característica de 120 Ω. Os módulos B e C ficam entre as extremidades A e D. Onde se colocam as duas terminações paralelas de 120 Ω?",
+      "options": ["Uma em B e outra em C", "Ambas em A, junto ao controlador", "Uma entre cada fio e a terra em D", "Uma entre os dois fios em A e outra em D"],
+      "answer": 3,
+      "explanation": "Uma frente de onda que chega ao extremo do cabo deve encontrar uma carga próxima da impedância característica para não regressar como reflexão. A terminação liga os dois condutores do par em cada extremidade física, independentemente da posição do controlador. Terminar os módulos intermédios aumenta a carga sobre o emissor e deixa os extremos por adaptar.",
+      "visual": {"kind":"svg","alt":"Par de condutores contínuos de A até D, com derivações curtas para os módulos intermédios B e C.","svg":"<svg viewBox='0 0 320 190' role='img' stroke-linecap='round' stroke-linejoin='round'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2'><path d='M36 93H284 M36 104H284 M108 93V65 M116 104V65 M205 93V65 M213 104V65'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='14' text-anchor='middle'><text x='36' y='126'>A</text><text x='112' y='54'>B</text><text x='209' y='54'>C</text><text x='284' y='126'>D</text><text x='160' y='151'>Par diferencial de 120 Ω</text></g></svg>"}
+    },
+    {
+      "id": "telecom-handover-007", "level": 3, "type": "tf", "topic": "telecom", "subtopic": "Mobilidade celular", "mode": "pratico",
+      "question": "Num ensaio de mobilidade com um comboio, reduzir a histerese e o tempo de confirmação de um handover torna menos provável a alternância repetida entre duas células com níveis de sinal semelhantes.",
+      "answer": false,
+      "explanation": "A histerese exige que a vantagem medida ultrapasse uma margem, e o tempo de confirmação exige que a condição persista. Reduzir ambos permite que uma flutuação breve desencadeie a mudança e que a flutuação seguinte a reverta. Valores demasiado elevados também têm um custo: o comboio pode perder a célula de origem antes de concluir a transferência."
+    },
+    {
+      "id": "telecom-qam-008", "level": 3, "type": "mc", "topic": "telecom", "subtopic": "Constelação 16-QAM", "mode": "teorico",
+      "question": "O modulador escolhe um dos 16 pontos da constelação a cada símbolo. Antes da codificação de canal, quantos bits são necessários para identificar inequivocamente um ponto?",
+      "options": ["4 bits", "2 bits", "8 bits", "16 bits"],
+      "answer": 0,
+      "explanation": "Quatro bits distinguem 2⁴ = 16 combinações, uma para cada símbolo. Na constelação quadrada, há quatro níveis no eixo em fase e quatro no eixo em quadratura; cada coordenada pode assim ser identificada por dois bits. O número de pontos não é o número de bits, pois os dois eixos são escolhidos no mesmo intervalo de símbolo.",
+      "visual": {"kind":"svg","alt":"Constelação quadrada com quatro colunas e quatro linhas de pontos, centrada nos eixos I e Q.","svg":"<svg viewBox='0 0 320 190' role='img' stroke-linecap='round' stroke-linejoin='round'><path d='M68 94H250 M160 159V25' stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25' fill='none'/><g fill='var(--sv-accent,#4cc9f0)'><circle cx='115' cy='49' r='4'/><circle cx='145' cy='49' r='4'/><circle cx='175' cy='49' r='4'/><circle cx='205' cy='49' r='4'/><circle cx='115' cy='79' r='4'/><circle cx='145' cy='79' r='4'/><circle cx='175' cy='79' r='4'/><circle cx='205' cy='79' r='4'/><circle cx='115' cy='109' r='4'/><circle cx='145' cy='109' r='4'/><circle cx='175' cy='109' r='4'/><circle cx='205' cy='109' r='4'/><circle cx='115' cy='139' r='4'/><circle cx='145' cy='139' r='4'/><circle cx='175' cy='139' r='4'/><circle cx='205' cy='139' r='4'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13'><text x='254' y='99'>I</text><text x='170' y='29'>Q</text></g></svg>"}
+    },
+    {
+      "id": "telecom-wdm-009", "level": 3, "type": "tf", "topic": "telecom", "subtopic": "Multiplexagem ótica", "mode": "teorico",
+      "question": "Dois transmissores WDM com comprimentos de onda distintos podem enviar dados ao mesmo tempo e no mesmo sentido pela mesma fibra.",
+      "answer": true,
+      "explanation": "O multiplexador combina canais óticos que ocupam regiões distintas do espectro. No recetor, um desmultiplexador separa os canais por comprimento de onda antes da deteção. Ao contrário da partilha por intervalos de tempo, não é necessário esperar que o outro transmissor termine a sua emissão."
+    },
+    {
+      "id": "telecom-multipercurso-010", "level": 3, "type": "mc", "topic": "telecom", "subtopic": "Desvanecimento", "mode": "pratico",
+      "question": "Num pavilhão metálico, um recetor de banda estreita perde sinal num ponto e recupera-o poucos centímetros ao lado. O emissor e os obstáculos não se moveram. Que mecanismo explica melhor o mínimo localizado?",
+      "options": ["Aumento da perda em espaço livre com esses centímetros", "Interferência destrutiva entre percursos", "Alteração do débito configurado no emissor", "Aumento uniforme da absorção em todo o pavilhão"],
+      "answer": 1,
+      "explanation": "O recetor soma os campos do trajeto direto e dos trajetos refletidos pelas superfícies metálicas. Se duas contribuições de amplitudes semelhantes chegarem em oposição de fase, o campo resultante pode ser muito fraco. Uma pequena deslocação altera as diferenças de percurso em frações apreciáveis do comprimento de onda, sem exigir uma mudança comparável na perda média de propagação."
+    },
+    {
+      "id": "telecom-janelas-011", "level": 4, "type": "mc", "topic": "telecom", "subtopic": "Janelas de transmissão", "mode": "pratico",
+      "question": "Para 40 km de fibra monomodo, a ficha indica 0,35 dB/km a 1 310 nm e 0,20 dB/km a 1 550 nm. Mantendo iguais as perdas nas junções, que vantagem de atenuação oferece a segunda janela indicada?",
+      "options": ["0,15 dB", "8 dB", "6 dB", "14 dB"],
+      "answer": 2,
+      "explanation": "A perda distribuída é o produto do coeficiente de atenuação pelo comprimento: obtêm-se 14 dB a 1 310 nm e 8 dB a 1 550 nm. A vantagem é a diferença de 6 dB, não a perda total de qualquer dos canais. Esta comparação não inclui dispersão: em fibra monomodo convencional, a região de dispersão cromática nula fica perto de 1 310 nm."
+    },
+    {
+      "id": "telecom-ber-012", "level": 4, "type": "tf", "topic": "telecom", "subtopic": "Taxa de erro de bit", "mode": "pratico",
+      "question": "Um ensaio compara 2 000 000 de bits recebidos com a sequência de referência e encontra 20 bits errados. A taxa de erro de bit (BER) estimada é 10⁻⁴.",
+      "answer": false,
+      "explanation": "A estimativa da BER divide o número de bits errados pelo total de bits comparados: 20 / 2 000 000 = 10⁻⁵. Isto corresponde, na amostra, a um erro por cada 100 000 bits. Trata-se de uma estimativa estatística; uma nova aquisição pode produzir uma contagem diferente mesmo sem alterações no equipamento."
+    },
+    {
+      "id": "telecom-roe-013", "level": 4, "type": "mc", "topic": "telecom", "subtopic": "Adaptação de impedância", "mode": "teorico",
+      "question": "Uma linha sem perdas de impedância característica 50 Ω termina numa carga resistiva de 100 Ω. Qual é a relação de onda estacionária (ROE ou VSWR) na linha?",
+      "options": ["1,33:1", "3:1", "1,5:1", "2:1"],
+      "answer": 3,
+      "explanation": "O coeficiente de reflexão de tensão na carga é Γ = (100 − 50)/(100 + 50) = 1/3. A razão entre os valores máximo e mínimo da amplitude de tensão na linha é (1 + |Γ|)/(1 − |Γ|) = 2. A fração de potência refletida é |Γ|² = 1/9, uma grandeza diferente da ROE.",
+      "visual": {"kind":"svg","alt":"Linha de dois condutores com impedância característica de 50 Ω ligada a uma carga de 100 Ω; setas opostas representam as ondas incidente e refletida.","svg":"<svg viewBox='0 0 320 190' role='img' stroke-linecap='round' stroke-linejoin='round'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2'><path d='M34 76H244V86 M34 136H244V125'/><rect x='233' y='86' width='22' height='39' rx='2'/><path d='M68 58H154l-7 -5 M154 58l-7 5' stroke='var(--sv-accent,#4cc9f0)'/><path d='M154 100H68l7 -5 M68 100l7 5' stroke='var(--sv-warn,#f4a261)'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='75' y='45'>Incidente</text><text x='79' y='119'>Refletida</text><text x='259' y='110'>100 Ω</text><text x='90' y='156'>Z₀ = 50 Ω</text></g></svg>"}
+    },
+    {
+      "id": "telecom-numerologia-014", "level": 4, "type": "tf", "topic": "telecom", "subtopic": "Numerologia NR", "mode": "teorico",
+      "question": "Em NR, passar de 15 kHz para 30 kHz de espaçamento entre subportadoras reduz a duração útil do símbolo OFDM de cerca de 66,7 µs para 33,3 µs.",
+      "answer": true,
+      "explanation": "A ortogonalidade entre subportadoras adjacentes resulta de terem uma diferença de exatamente um ciclo durante o intervalo útil, pelo que Tu = 1/Δf. Assim, 1/(15 000 Hz) ≈ 66,7 µs e 1/(30 000 Hz) ≈ 33,3 µs. O prefixo cíclico acrescenta tempo ao símbolo transmitido, mas não entra neste cálculo da parte útil."
+    },
+    {
+      "id": "telecom-modbus-015", "level": 5, "type": "mc", "topic": "telecom", "subtopic": "Endereçamento Modbus RTU", "mode": "pratico",
+      "question": "O manual de um variador chama 40001 ao primeiro holding register. Para ler um único registo, o 40017, que função e endereço inicial devem constar do pedido Modbus RTU? Os valores das opções estão em decimal.",
+      "options": ["Função 3, endereço 16", "Função 3, endereço 17", "Função 4, endereço 16", "Função 3, endereço 40017"],
+      "answer": 0,
+      "explanation": "A função 3 lê holding registers, palavras de 16 bits; a função 4 lê a tabela distinta de input registers. Na convenção do manual, 40001 corresponde ao deslocamento zero, pelo que 40017 corresponde a 40017 − 40001 = 16. O endereço da unidade seleciona o variador, enquanto o endereço inicial nos dados seleciona o registo dentro desse equipamento.",
+      "visual": {"kind":"svg","alt":"Campos de um pedido RTU: unidade, função, endereço inicial, quantidade e CRC, por ordem de transmissão.","svg":"<svg viewBox='0 0 320 190' role='img' stroke-linecap='round' stroke-linejoin='round'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-line,#e8eef5)' stroke-width='2'><rect x='17' y='75' width='286' height='41' rx='4'/><path d='M73 75V116 M126 75V116 M201 75V116 M258 75V116'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12' text-anchor='middle'><text x='160' y='54'>Pedido de leitura RTU</text><text x='45' y='100'>Unidade</text><text x='99' y='100'>Função</text><text x='163' y='100'>End. inicial</text><text x='230' y='100'>Quant.</text><text x='280' y='100'>CRC</text></g></svg>"}
+    },
+    {
+      "id": "telecom-can-016", "level": 5, "type": "tf", "topic": "telecom", "subtopic": "Arbitragem CAN", "mode": "teorico",
+      "question": "Dois nós CAN começam a enviar tramas de dados com identificadores de 11 bits diferentes no mesmo instante. O primeiro nó que transmite um bit dominante e lê dominante perde a arbitragem.",
+      "answer": false,
+      "explanation": "O bit dominante sobrepõe-se ao recessivo quando vários nós transmitem no mesmo tempo de bit. Perde a arbitragem o nó que enviou recessivo e leu dominante; esse nó passa a escutar sem interromper a trama vencedora. Como o identificador é transmitido a partir do bit mais significativo e o zero é dominante, ganha o menor identificador numérico no caso descrito."
+    },
+    {
+      "id": "telecom-shannon-017", "level": 5, "type": "mc", "topic": "telecom", "subtopic": "Capacidade de Shannon", "mode": "teorico",
+      "question": "Um canal limitado a 2 MHz, com ruído branco gaussiano aditivo, tem relação sinal-ruído de 15 em escala linear. Qual é a capacidade teórica de Shannon?",
+      "options": ["30 Mbit/s", "8 Mbit/s", "4 Mbit/s", "10 Mbit/s"],
+      "answer": 1,
+      "explanation": "A capacidade é C = B log₂(1 + S/N), com a razão de potências expressa em escala linear. Como 1 + 15 = 16 e log₂(16) = 4, o limite é 2 MHz × 4 bit/s/Hz = 8 Mbit/s. Não se multiplica a largura de banda diretamente pela relação sinal-ruído, nem se converte novamente para escala linear uma razão que já foi dada nessa escala."
+    },
+    {
+      "id": "telecom-gpon-018", "level": 5, "type": "mc", "topic": "telecom", "subtopic": "Partilha de capacidade em GPON", "mode": "pratico",
+      "question": "Uma porta GPON serve 32 ONT através de um divisor 1:32. Dezasseis ONT ativas partilham igualmente 2,4 Gbit/s de débito descendente disponível para dados, já descontada a sobrecarga. Que débito médio cabe a cada ONT ativa?",
+      "options": ["75 Mbit/s", "2,4 Gbit/s", "150 Mbit/s", "1,2 Gbit/s"],
+      "answer": 2,
+      "explanation": "O divisor ótico replica o sinal descendente em todos os ramos, mas não reserva uma fração fixa do débito para cada saída. Com a política indicada, dividem-se 2 400 Mbit/s pelas 16 ONT ativas, obtendo 150 Mbit/s. Dividir por 32 confundiria o rácio físico de divisão da potência com o número de destinatários que partilham os dados nesta situação.",
+      "visual": {"kind":"svg","alt":"Uma OLT alimenta um divisor 1:32 por uma única fibra; mostram-se a primeira e a última ONT e ramos intermédios omitidos.","svg":"<svg viewBox='0 0 320 190' role='img' stroke-linecap='round' stroke-linejoin='round'><g stroke='var(--sv-line,#e8eef5)' stroke-width='2' fill='var(--sv-fill,#172230)'><rect x='21' y='79' width='53' height='32' rx='5'/><path d='M74 95H123 M185 95L235 51 M185 95L235 139' fill='none'/><rect x='123' y='73' width='62' height='44' rx='5'/><rect x='235' y='35' width='62' height='32' rx='5'/><rect x='235' y='123' width='62' height='32' rx='5'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13' text-anchor='middle'><text x='47' y='100'>OLT</text><text x='154' y='100'>1:32</text><text x='266' y='56'>ONT 1</text><text x='266' y='100'>⋮</text><text x='266' y='144'>ONT 32</text></g></svg>"}
+    },
+    {
+      "id": "telecom-blindagem-019", "level": 5, "type": "tf", "topic": "telecom", "subtopic": "Blindagem e EMC", "mode": "pratico",
+      "question": "À entrada de um armário metálico, substituir uma ligação periférica de 360° da blindagem por um fio comprido e fino pode piorar a imunidade a interferências de radiofrequência, mesmo havendo continuidade em corrente contínua.",
+      "answer": true,
+      "explanation": "O fio comprido acrescenta indutância em série ao percurso da corrente de blindagem. A sua reatância cresce com a frequência, permitindo que uma corrente de perturbação produza tensão entre a blindagem e o armário. Um ensaio de continuidade com multímetro não mede esse efeito; uma ligação periférica curta mantém uma impedância muito mais baixa em radiofrequência."
+    },
+    {
+      "id": "telecom-mimo-020", "level": 6, "type": "tf", "topic": "telecom", "subtopic": "Massive MIMO e feixes", "mode": "teorico",
+      "question": "Se dois terminais de antena única tiverem vetores de canal proporcionais na mesma subportadora, duplicar a potência da estação massive MIMO permite separá-los em dois fluxos independentes por pré-codificação espacial linear.",
+      "answer": false,
+      "explanation": "Vetores proporcionais definem a mesma direção no espaço dos canais, pelo que a matriz conjunta tem posto um. Um feixe que crie um nulo num dos terminais também o cria no outro, qualquer que seja a potência usada. O ganho de formação de feixe pode melhorar a relação sinal-ruído de um fluxo, mas não substitui uma segunda dimensão espacial para multiplexagem."
+    },
+    {
+      "id": "telecom-balanco-021", "level": 6, "type": "mc", "topic": "telecom", "subtopic": "Balanço de ligação", "mode": "pratico",
+      "question": "Uma ligação em espaço livre recebe −70 dBm. Duplica-se a distância, mantém-se a frequência e substitui-se só a antena recetora por outra com mais 3 dB de ganho na direção do emissor. Que potência se espera agora?",
+      "options": ["−67 dBm", "−76 dBm", "−70 dBm", "−73 dBm"],
+      "answer": 3,
+      "explanation": "Em campo distante, a perda em espaço livre cresce com o quadrado da distância; duplicá-la acrescenta 20 log₁₀(2) ≈ 6 dB de perda. O ganho adicional da antena recetora recupera 3 dB, dando −70 − 6 + 3 ≈ −73 dBm. Somam-se diferenças em dB a uma potência em dBm, mantendo constantes o alinhamento, a polarização e as restantes perdas."
+    },
+    {
+      "id": "telecom-modbus-tcp-022", "level": 6, "type": "tf", "topic": "telecom", "subtopic": "Modbus TCP e RTU", "mode": "pratico",
+      "question": "Ao converter um pedido Modbus RTU em Modbus TCP nativo, uma gateway deve conservar o CRC de 16 bits da trama série imediatamente após os dados Modbus no fluxo TCP.",
+      "answer": false,
+      "explanation": "O CRC delimita a verificação de integridade da trama RTU e não faz parte da unidade de dados de protocolo que contém a função e os seus parâmetros. No formato TCP nativo acrescenta-se o cabeçalho MBAP, que inclui o comprimento e o identificador de transação, sem anexar o CRC série. Transportar a trama RTU completa num túnel TCP é uma solução diferente e não produz uma mensagem Modbus TCP nativa."
+    },
+    {
+      "id": "telecom-prefixo-023", "level": 6, "type": "mc", "topic": "telecom", "subtopic": "Prefixo cíclico OFDM", "mode": "teorico",
+      "question": "Um canal estacionário tem ecos até 3 µs após o primeiro trajeto. Num recetor OFDM com sincronização ideal e sem desvio de frequência, que prefixo cíclico oferece proteção completa com a menor sobrecarga entre as opções?",
+      "options": ["4 µs", "2 µs", "1 µs", "8 µs"],
+      "answer": 0,
+      "explanation": "O prefixo repete o fim do próprio símbolo e dá ao canal tempo para dissipar a contribuição do símbolo anterior antes da janela útil da FFT. Tem de cobrir a dispersão temporal de 3 µs: entre os valores apresentados, 4 µs é o menor que satisfaz essa condição. Um prefixo de 8 µs também protege, mas transmite uma cópia redundante durante mais tempo sem acrescentar dados.",
+      "visual": {"kind":"svg","alt":"Dois símbolos OFDM consecutivos, cada um com um prefixo seguido do intervalo útil que é analisado pela FFT.","svg":"<svg viewBox='0 0 320 190' role='img' stroke-linecap='round' stroke-linejoin='round'><g stroke='var(--sv-line,#e8eef5)' stroke-width='2' fill='var(--sv-fill,#172230)'><rect x='23' y='74' width='274' height='42' rx='3'/><path d='M56 74V116 M160 74V116 M193 74V116'/></g><path d='M23 136H297l-7 -5 M297 136l-7 5' fill='none' stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25'/><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12' text-anchor='middle'><text x='39' y='99'>PC</text><text x='108' y='99'>FFT n</text><text x='176' y='99'>PC</text><text x='245' y='99'>FFT n + 1</text><text x='160' y='157'>Tempo</text></g></svg>"}
+    },
+    {
+      "id": "telecom-lpwan-024", "level": 6, "type": "tf", "topic": "telecom", "subtopic": "LoRaWAN e NB-IoT", "mode": "pratico",
+      "question": "Um município com ligação IP nas suas instalações pode montar uma rede LoRaWAN privada para contadores sem depender de cobertura celular NB-IoT nos locais de medição.",
+      "answer": true,
+      "explanation": "Os contadores LoRaWAN enviam as tramas por rádio para gateways que as encaminham por IP para um servidor de rede, também passível de exploração privada. O município terá de assegurar cobertura própria e respeitar as regras locais da faixa de utilização partilhada. O NB-IoT utiliza acesso celular em espectro licenciado e pressupõe a disponibilidade dessa infraestrutura, não apenas uma ligação IP no edifício."
+    },
+    {
+      "id": "telecom-otdr-025", "level": 7, "type": "mc", "topic": "telecom", "subtopic": "Localização por OTDR", "mode": "pratico",
+      "question": "Um OTDR deteta um pico 60 µs após o lançamento do impulso. A velocidade de grupo é 2,0 × 10⁸ m/s e há 1 km de fibra de lançamento antes do troço em teste. A que distância do início desse troço está o evento?",
+      "options": ["6 km", "5 km", "11 km", "7 km"],
+      "answer": 1,
+      "explanation": "O atraso mede a ida e a volta da luz, pelo que a distância ótica convertida em comprimento de fibra é 2,0 × 10⁸ m/s × 60 µs / 2 = 6 km desde o instrumento. O início do troço em teste fica 1 km depois do instrumento, restando 5 km até ao evento. O pico indica reflexão, mas a sua presença, por si só, não distingue um conector de uma rotura.",
+      "hint": "Identifica o percurso do eco e o ponto que serve de origem à distância pedida.",
+      "visual": {"kind":"svg","alt":"Traço de retrodispersão decrescente com um pico marcado aos 60 µs de tempo de voo medido desde o instrumento.","svg":"<svg viewBox='0 0 320 190' role='img' stroke-linecap='round' stroke-linejoin='round'><g stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25' fill='none'><path d='M43 40V142H289'/><path d='M196 44V142' stroke-dasharray='4 4'/></g><path d='M45 65L181 93L191 91L196 50L201 97L208 107L283 122' stroke='var(--sv-accent,#4cc9f0)' stroke-width='2' fill='none'/><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='45' y='30'>Retorno (dB)</text><text x='43' y='162'>0</text><text x='196' y='162' text-anchor='middle'>60 µs</text><text x='289' y='162' text-anchor='end'>Tempo</text></g></svg>"}
+    },
+    {
+      "id": "telecom-slicing-026", "level": 7, "type": "tf", "topic": "telecom", "subtopic": "Network slicing", "mode": "pratico",
+      "question": "Uma fábrica separa vídeo e controlo em duas slices 5G com identificadores distintos. Essa separação lógica, por si só, garante que uma saturação do transporte partilhado pelo vídeo não atrasa o controlo.",
+      "answer": false,
+      "explanation": "Uma slice define uma rede lógica com políticas e objetivos de serviço, mas vários segmentos podem continuar a usar a mesma infraestrutura física. Se ambos os fluxos passarem pela mesma fila saturada, o identificador da slice não elimina a espera. Para sustentar o prazo é necessário aplicar e verificar políticas de admissão, escalonamento ou reserva também nos segmentos partilhados que possam constituir um estrangulamento.",
+      "hint": "Segue o pacote para além da interface rádio e identifica os recursos físicos que continuam comuns."
+    },
+    {
+      "id": "telecom-opcua-027", "level": 7, "type": "tf", "topic": "telecom", "subtopic": "Integração OPC UA", "mode": "pratico",
+      "question": "Um cliente OPC UA guardou o índice numérico do namespace de uma variável. Após reiniciar o servidor, pode ter de voltar a resolver esse índice a partir do URI, mesmo que o identificador local da variável permaneça estável.",
+      "answer": true,
+      "explanation": "O índice é uma posição na tabela NamespaceArray do servidor e não uma identidade global do modelo de informação. A ordem dessa tabela pode mudar entre sessões; reutilizar cegamente um índice pode apontar para outro namespace. Guardar o URI e o identificador local estável permite ao cliente reconstruir o NodeId com o índice anunciado na nova sessão.",
+      "hint": "Distingue a identidade do modelo da posição que ele ocupa na tabela publicada pelo servidor."
+    },
+    {
+      "id": "telecom-dispersao-028", "level": 7, "type": "mc", "topic": "telecom", "subtopic": "Dispersão cromática", "mode": "teorico",
+      "question": "A 1 550 nm, uma fibra tem D = 17 ps/(nm·km). Num troço de 40 km, dois componentes espectrais distam 0,10 nm. Para símbolos de 100 ps, que fração do símbolo representa o atraso diferencial, admitindo D constante?",
+      "options": ["6,8 %", "17 %", "68 %", "147 %"],
+      "answer": 2,
+      "explanation": "O módulo do atraso entre componentes é |D| × L × Δλ = 17 × 40 × 0,10 ps = 68 ps. Dividir o atraso pelo intervalo de símbolo dá 68/100 = 0,68, ou 68 %. Trata-se de uma diferença de tempo de chegada que pode contribuir para interferência entre símbolos, não de uma perda de potência que se compense aumentando o ganho.",
+      "hint": "Verifica primeiro que fatores eliminam os quilómetros e os nanómetros nas unidades de D."
+    },
+    {
+      "id": "telecom-tdd-029", "level": 8, "type": "mc", "topic": "telecom", "subtopic": "Interferência entre células TDD", "mode": "pratico",
+      "question": "Duas células TDD vizinhas usam a mesma portadora. O ruído aparente no recetor da estação B aumenta apenas quando B recebe dos terminais e a estação A transmite para os seus. Que intervenção trata diretamente a causa?",
+      "options": ["Aumentar a potência descendente da célula A", "Alargar a banda do filtro de receção de B", "Reiniciar a seleção de célula em todos os terminais", "Alinhar o tempo e os sentidos de transmissão das células"],
+      "answer": 3,
+      "explanation": "A emissão descendente de A pode atingir o recetor de B com potência muito superior à dos terminais de B, criando interferência entre sentidos de transmissão. Uma referência temporal comum e padrões compatíveis evitam a sobreposição sistemática de emissão e receção entre estações, respeitando os intervalos de guarda. Como o interferente está na própria portadora, alargar o filtro não o separa do sinal útil.",
+      "hint": "Compara o papel das duas estações-base no mesmo intervalo, não apenas as frequências usadas.",
+      "visual": {"kind":"svg","alt":"Duas sequências temporais: a célula A alterna DL, DL, UL, UL e a célula B alterna DL, UL, UL, UL; cada coluna é o mesmo intervalo nas duas células.","svg":"<svg viewBox='0 0 320 190' role='img' stroke-linecap='round' stroke-linejoin='round'><g fill='var(--sv-fill,#172230)' stroke='var(--sv-line,#e8eef5)' stroke-width='2'><rect x='55' y='51' width='232' height='78' rx='3'/><path d='M55 90H287 M113 51V129 M171 51V129 M229 51V129'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13' text-anchor='middle'><text x='34' y='75'>A</text><text x='34' y='114'>B</text><text x='84' y='75'>DL</text><text x='142' y='75'>DL</text><text x='200' y='75'>UL</text><text x='258' y='75'>UL</text><text x='84' y='114'>DL</text><text x='142' y='114'>UL</text><text x='200' y='114'>UL</text><text x='258' y='114'>UL</text></g></svg>"}
+    },
+    {
+      "id": "telecom-ethercat-030", "level": 8, "type": "tf", "topic": "telecom", "subtopic": "Relógios distribuídos EtherCAT", "mode": "pratico",
+      "question": "Dois eixos EtherCAT com relógios distribuídos sincronizados podem aplicar consignas no mesmo instante programado, dentro da tolerância de sincronização, mesmo que a trama passe primeiro por um dos eixos.",
+      "answer": true,
+      "explanation": "Os controladores EtherCAT extraem ou inserem dados durante a passagem da trama, pelo que os instantes de chegada diferem com a posição na linha. Os relógios distribuídos compensam os atrasos de propagação medidos e permitem gerar eventos locais alinhados para aplicar as consignas. A condição é que os dados já estejam disponíveis em cada eixo antes do evento; sincronizar relógios não recupera uma atualização tardia.",
+      "hint": "Separa o instante de receção dos dados do instante em que a saída do variador é atualizada."
+    },
+    {
+      "id": "telecom-orcamento-031", "level": 8, "type": "mc", "topic": "telecom", "subtopic": "Orçamento de potência ótica", "mode": "pratico",
+      "question": "Numa PON, o emissor garante +3 dBm e a sensibilidade é −25 dBm. Há 20 km a 0,35 dB/km, divisor 1:32 com perda total de 17 dB, duas ligações por conector de 0,5 dB e dez emendas por fusão de 0,1 dB. Que margem resta após reservar 2 dB?",
+      "options": ["0 dB", "2 dB", "3 dB", "−2 dB"],
+      "answer": 0,
+      "explanation": "O orçamento bruto é +3 − (−25) = 28 dB, enquanto a fibra consome 20 × 0,35 = 7 dB. As perdas somam 7 + 17 + 2 × 0,5 + 10 × 0,1 = 26 dB, restando 2 dB antes da reserva e 0 dB depois dela. A perda total declarada do divisor já inclui a divisão de potência, que não deve ser contabilizada novamente. As emendas por fusão unem o vidro de forma permanente; os conectores são desmontáveis e a perda de cada ligação é aqui dada para o par acoplado.",
+      "hint": "Separa o orçamento bruto, a soma das perdas e a reserva que se pretende manter intacta."
+    },
+    {
+      "id": "telecom-evm-032", "level": 8, "type": "mc", "topic": "telecom", "subtopic": "EVM e relação sinal-ruído", "mode": "teorico",
+      "question": "Após equalização ideal, um recetor mede EVM eficaz de 5 %, normalizada à potência média dos símbolos de referência. Se o único erro for ruído aditivo não correlacionado, qual é a relação sinal-ruído aproximada?",
+      "options": ["13 dB", "26 dB", "20 dB", "40 dB"],
+      "answer": 1,
+      "explanation": "A EVM eficaz é a raiz da razão entre a potência média do vetor de erro e a potência média do sinal de referência. Nestas condições, S/N = 1/(0,05)² = 400, logo 10 log₁₀(400) ≈ 26 dB. Aplicar 10 log₁₀ diretamente ao inverso de 0,05 daria 13 dB por confundir amplitude com potência; com distorção ou ruído de fase a mesma EVM já não mede apenas o ruído aditivo.",
+      "hint": "O vetor no plano I/Q tem comprimento; a relação sinal-ruído compara potências.",
+      "visual": {"kind":"svg","alt":"Plano I/Q ilustrativo com o símbolo de referência, o símbolo medido e o segmento que une as duas posições, sem escala numérica.","svg":"<svg viewBox='0 0 320 190' role='img' stroke-linecap='round' stroke-linejoin='round'><path d='M42 145H282 M51 154V29' stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25' fill='none'/><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2'><path d='M51 145L162 90 M157 90H167 M162 85V95'/><path d='M162 90L191 67' stroke='var(--sv-warn,#f4a261)'/></g><circle cx='191' cy='67' r='4' fill='var(--sv-accent,#4cc9f0)'/><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='286' y='150'>I</text><text x='56' y='30'>Q</text><text x='167' y='108'>Referência</text><text x='200' y='66'>Medido</text></g></svg>"}
+    },
+    {
+      "id": "telecom-canfd-033", "level": 9, "type": "mc", "topic": "telecom", "subtopic": "Temporização CAN FD", "mode": "pratico",
+      "question": "Num nó CAN FD com BRS ativo, a arbitragem funciona a 500 kbit/s. A 5 Mbit/s, o emissor assinala erros ao verificar os próprios bits de dados: o atraso TXD–RXD do transceptor aproxima-se do tempo de bit. Que ajuste visa este mecanismo?",
+      "options": ["Passar de identificadores de 11 bits para 29 bits", "Alterar apenas o ponto de amostragem da arbitragem", "Configurar a compensação do atraso do transceptor e o ponto secundário", "Diminuir o comprimento do campo de dados sem mudar a temporização"],
+      "answer": 2,
+      "explanation": "A 5 Mbit/s cada bit dura 200 ns, pelo que o emissor pode observar em RXD o eco de um bit anterior quando tenta verificar o atual. A compensação do atraso do transceptor desloca a verificação local para um ponto de amostragem secundário coerente com o atraso de retorno. Esta técnica não altera o ponto de decisão dos restantes recetores nem corrige reflexões devidas a terminações inadequadas.",
+      "hint": "Distingue a verificação local do bit transmitido da amostragem efetuada por outro nó."
+    },
+    {
+      "id": "telecom-urllc-034", "level": 9, "type": "tf", "topic": "telecom", "subtopic": "Fiabilidade e prazo em URLLC", "mode": "pratico",
+      "question": "Um serviço URLLC exige que 99,999 % dos pacotes cheguem em 5 ms. Em cada pacote há duas etapas sequenciais independentes, cada uma com probabilidade 0,99999 de durar 2 ms; caso contrário dura 6 ms. O serviço cumpre o objetivo.",
+      "answer": false,
+      "explanation": "O pacote só chega dentro do prazo quando ambas as etapas são rápidas: nesse caso demora 4 ms, enquanto basta uma etapa lenta para atingir pelo menos 8 ms. Pela independência, a probabilidade de sucesso é 0,99999² = 0,9999800001, cerca de 99,998 %, abaixo da meta. Cumprir o mesmo percentil em cada segmento não basta para garantir o percentil ponta a ponta.",
+      "hint": "Enumera os pares de durações possíveis antes de combinar as probabilidades."
+    },
+    {
+      "id": "telecom-emenda-035", "level": 9, "type": "tf", "topic": "telecom", "subtopic": "Medição bidirecional de emendas", "mode": "pratico",
+      "question": "Um OTDR atribui à mesma emenda por fusão −0,2 dB de perda num sentido e +0,6 dB no inverso. Se o desvio se deve à diferença de retrodispersão entre fibras e a perda é recíproca, a estimativa bidirecional é +0,2 dB.",
+      "answer": true,
+      "explanation": "Ao atravessar a emenda, uma mudança do coeficiente de retrodispersão pode elevar o nível do traço e simular ganho num componente passivo. O termo de erro muda de sinal quando se troca o sentido de medição, ao passo que a perda real permanece. A média algébrica das estimativas em dB é (−0,2 + 0,6)/2 = +0,2 dB; tomar os módulos antes da média impediria o cancelamento.",
+      "hint": "Pergunta que parcela do degrau medido se inverte quando se trocam as extremidades."
+    },
+    {
+      "id": "telecom-dwdm-036", "level": 9, "type": "mc", "topic": "telecom", "subtopic": "Grelha espectral DWDM", "mode": "teorico",
+      "question": "Numa grelha DWDM com espaçamento de 100 GHz, qual é a separação aproximada em comprimento de onda entre canais vizinhos perto de 1 550 nm? Usa c = 3,00 × 10⁸ m/s e a aproximação diferencial.",
+      "options": ["0,08 nm", "1,55 nm", "8,0 nm", "0,80 nm"],
+      "answer": 3,
+      "explanation": "Da relação λ = c/f resulta |Δλ| ≈ λ² |Δf|/c para canais próximos. Substituir 1,55 × 10⁻⁶ m e 1,00 × 10¹¹ Hz dá cerca de 8,01 × 10⁻¹⁰ m, ou 0,80 nm. Uma grelha regular em frequência não é exatamente regular em comprimento de onda: para o mesmo espaçamento em hertz, os canais ficam mais afastados em nanómetros à medida que λ aumenta.",
+      "hint": "A relação entre a frequência e o comprimento de onda é inversa; interessa aqui a sua inclinação local."
+    },
+    {
+      "id": "telecom-fec-037", "level": 10, "type": "tf", "topic": "telecom", "subtopic": "Descodificação suave e FEC", "mode": "teorico",
+      "question": "Num recetor BPSK normalizado, um ADC de 1 bit guarda apenas o sinal de cada amostra. Mesmo conhecendo a variância do ruído gaussiano, o descodificador LDPC pode reconstruir exatamente as razões de verosimilhança das amostras antes da quantificação.",
+      "answer": false,
+      "explanation": "Com símbolos +1 e −1 equiprováveis e ruído gaussiano de variância σ², o logaritmo da razão de verosimilhança a favor de +1 é 2y/σ² para a amostra analógica y. Duas amostras positivas de amplitudes distintas tornam-se o mesmo bit, apesar de inicialmente exprimirem graus de confiança diferentes. É possível calcular a confiança condicionada ao bit quantificado e aproveitar a redundância do código, mas não recuperar exatamente a informação individual perdida no ADC.",
+      "hint": "Compara o que o conversor guardaria para dois valores positivos muito diferentes."
+    },
+    {
+      "id": "telecom-ris-038", "level": 10, "type": "mc", "topic": "telecom", "subtopic": "Superfícies reconfiguráveis para 6G", "mode": "teorico",
+      "question": "Num protótipo 6G sub-THz, uma superfície reconfigurável (RIS) usa um gradiente de fase fixo ajustado à frequência central. Com incidência normal, o máximo refletido muda de ângulo nas extremidades da banda. Que alteração combate diretamente o desvio?",
+      "options": ["Aplicar atrasos temporais reais progressivos entre elementos", "Aumentar igualmente o módulo de reflexão de todos os elementos", "Somar a mesma fase a todos os elementos", "Aumentar a precisão de uma fase fixa calculada só para a portadora"],
+      "answer": 0,
+      "explanation": "Para manter a direção, a compensação entre elementos tem de corresponder à mesma diferença de percurso em toda a banda, ou seja, ao mesmo atraso. Um atraso real gera uma diferença de fase proporcional à frequência; um desfasador fixo só produz a compensação exata na frequência para que foi ajustado. Aumentar a resolução de fase reduz o erro de quantificação, mas não elimina esta deriva angular com a frequência, relevante em ligações de banda larga investigadas para 6G.",
+      "hint": "Compara como variam com a frequência uma fase fixa e a fase acumulada num percurso físico.",
+      "visual": {"kind":"svg","alt":"Frente de onda plana a incidir perpendicularmente numa superfície de cinco elementos; dois raios ilustram direções refletidas distintas nas extremidades da banda.","svg":"<svg viewBox='0 0 320 190' role='img' stroke-linecap='round' stroke-linejoin='round'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2'><path d='M66 56V116l-5 -7 M66 116l5 -7 M92 56V116l-5 -7 M92 116l5 -7'/><path d='M55 135h31m5 0h31m5 0h31m5 0h31m5 0h31'/><path d='M142 130L196 44l-9 5 M196 44l-1 10' stroke='var(--sv-accent,#4cc9f0)'/><path d='M142 130L253 59l-11 1 M253 59l-5 10' stroke='var(--sv-warn,#f4a261)'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='45' y='43'>Incidência</text><text x='199' y='37'>f₁</text><text x='258' y='57'>f₂</text><text x='98' y='157'>Elementos da RIS</text></g></svg>"}
+    },
+    {
+      "id": "telecom-olho-039", "level": 10, "type": "mc", "topic": "telecom", "subtopic": "Diagnóstico pelo diagrama de olho", "mode": "pratico",
+      "question": "Num recetor binário, os níveis estão limpos no centro do olho, mas os cruzamentos separam-se em dois grupos. Com referência temporal externa estável, cada grupo corresponde sempre à mesma sequência de bits anteriores. Que hipótese se deve testar primeiro?",
+      "options": ["Ruído térmico branco independente dos dados", "Interferência entre símbolos por memória do canal", "Desvio constante do nível de referência temporal", "Erro constante do ganho no amostrador ideal"],
+      "answer": 1,
+      "explanation": "Se a resposta do canal a um bit ainda não se extinguiu na transição seguinte, o nível residual depende da sequência anterior e desloca o instante de cruzamento do limiar. Surge assim uma componente determinista de jitter dependente dos dados, que se pode testar separando os traços por padrão e comparando-os com a resposta impulsional medida. O ruído branco tende a espalhar os cruzamentos dentro de cada grupo; um atraso constante deslocaria ambos os grupos em conjunto.",
+      "hint": "Considera que mecanismos conservam informação sobre os bits anteriores até à transição observada.",
+      "visual": {"kind":"svg","alt":"Olho binário esquemático com patamares centrais separados e várias trajetórias de transição que cruzam o limiar em instantes distintos.","svg":"<svg viewBox='0 0 320 190' role='img' stroke-linecap='round' stroke-linejoin='round'><path d='M27 94H292 M158 35V152' fill='none' stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25' stroke-dasharray='4 5'/><g fill='none' stroke='var(--sv-accent,#4cc9f0)' stroke-width='2'><path d='M31 136C62 136 68 52 106 52H208C245 52 249 136 287 136 M31 52C62 52 68 136 106 136H208C245 136 249 52 287 52'/><path d='M31 136C78 136 84 52 120 52H222C257 52 265 136 287 136 M31 52C78 52 84 136 120 136H222C257 136 265 52 287 52' stroke='var(--sv-line,#e8eef5)'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='27' y='28'>Amplitude</text><text x='290' y='162' text-anchor='end'>Tempo</text></g></svg>"}
+    },
+    {
+      "id": "telecom-profinet-040", "level": 10, "type": "tf", "topic": "telecom", "subtopic": "PROFINET IRT e bloqueio de porta", "mode": "pratico",
+      "question": "Numa porta Ethernet de 100 Mbit/s sem preempção, uma trama não cíclica com 1 500 bytes ainda por transmitir começa a ocupar a linha 50 µs antes da janela PROFINET IRT. Dar prioridade máxima ao tráfego IRT não basta para preservar o início da janela.",
+      "answer": true,
+      "explanation": "Os 1 500 bytes restantes exigem pelo menos 1 500 × 8 / (100 × 10⁶) s = 120 µs de serialização, excedendo em 70 µs o tempo disponível antes da janela. A prioridade escolhe a próxima trama, mas sem preempção não pode suspender a que já está a sair. O planeamento temporal IRT tem de impedir esse início tardio, por exemplo reservando antes da janela uma guarda compatível com a ocupação máxima da porta.",
+      "hint": "Distingue uma trama ainda em fila de outra cujos primeiros bits já estão no meio físico."
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b1016">
+<meta name="description" content="Micro-aprendizagem em engenharia: quizzes visuais de eletrotecnia, automação, eletrónica, energia, programação e indústria. Funciona offline.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EngQuiz">
+<meta name="mobile-web-app-capable" content="yes">
+<title>EngQuiz — Micro-aprendizagem em Engenharia</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<!-- ───────────────────────── Ecrã de arranque ───────────────────────── -->
+<div id="boot" class="boot">
+  <div class="boot-mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 2.5 L5.5 13.5 H10.5 L9.5 21.5 L18.5 10.5 H13 Z"/>
+    </svg>
+  </div>
+  <p class="boot-title">EngQuiz</p>
+  <p class="boot-msg" id="bootMsg">A carregar banco de perguntas…</p>
+</div>
+
+<!-- ───────────────────────── INÍCIO ───────────────────────── -->
+<main id="screen-home" class="screen" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">EngQuiz</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="pill pill-streak" id="streakPill" type="button" title="Dias consecutivos de estudo">
+        <span class="flame" aria-hidden="true">▲</span><span id="streakCount">0</span>
+      </button>
+      <button class="icon-btn" id="btnOpenSettings" type="button" aria-label="Definições">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 7.3l1.9 1.1M17.9 15.6l1.9 1.1M4.2 16.7l1.9-1.1M17.9 8.4l1.9-1.1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="scroll" id="homeScroll">
+    <!-- Curiosidade do dia -->
+    <section class="fact" id="factCard">
+      <div class="fact-head">
+        <span class="fact-kicker">Curiosidade do dia</span>
+        <button class="fact-next" id="btnFactNext" type="button" aria-label="Outra curiosidade">↻</button>
+      </div>
+      <p class="fact-body" id="factBody"></p>
+    </section>
+
+    <!-- Atalhos rápidos -->
+    <section class="quick" id="quickRow"></section>
+
+    <!-- Temas -->
+    <section class="block">
+      <div class="block-head">
+        <h2>Temas</h2>
+        <button class="link-btn" id="btnTopicsAll" type="button">Selecionar todos</button>
+      </div>
+
+      <button class="general-card" id="btnGeneral" type="button">
+        <span class="general-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h4l2.5 10h4L17 7h3"/><path d="M14.5 4.5 17 7l-2.5 2.5"/>
+          </svg>
+        </span>
+        <span class="general-txt">
+          <strong>Modo Geral / Aleatório</strong>
+          <small>Perguntas mistas de todas as áreas</small>
+        </span>
+        <span class="general-go" aria-hidden="true">›</span>
+      </button>
+
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+
+    <!-- Níveis -->
+    <section class="block">
+      <div class="block-head">
+        <h2>Nível de profundidade</h2>
+        <button class="link-btn" id="btnLevelsAll" type="button">Todos</button>
+      </div>
+      <div class="level-strip" id="levelStrip"></div>
+      <p class="level-desc" id="levelDesc">Seleciona um ou mais patamares.</p>
+    </section>
+
+    <!-- Opções da sessão -->
+    <section class="block">
+      <div class="block-head"><h2>Sessão</h2></div>
+      <div class="seg" id="countSeg" role="group" aria-label="Número de perguntas">
+        <button type="button" data-count="10">10</button>
+        <button type="button" data-count="20">20</button>
+        <button type="button" data-count="30">30</button>
+        <button type="button" data-count="0">Sem limite</button>
+      </div>
+      <label class="switch-row">
+        <span>
+          <strong>Desafio cronometrado</strong>
+          <small>Temporizador por cartão (Time Attack)</small>
+        </span>
+        <input type="checkbox" id="optTimeAttack" class="switch">
+        <span class="switch-ui" aria-hidden="true"></span>
+      </label>
+      <label class="switch-row" id="rowTimePerCard" hidden>
+        <span>
+          <strong>Segundos por cartão</strong>
+          <small id="timePerCardLabel">30 s</small>
+        </span>
+        <input type="range" id="optSeconds" min="10" max="90" step="5" value="30" class="range">
+      </label>
+    </section>
+
+    <div class="pool-note" id="poolNote"></div>
+    <div class="spacer-nav"></div>
+  </div>
+
+  <div class="start-dock">
+    <button class="btn-primary btn-start" id="btnStart" type="button">
+      <span>Começar sessão</span>
+      <small id="startMeta"></small>
+    </button>
+  </div>
+
+  <nav class="tabbar" data-tab="home">
+    <button type="button" data-goto="home" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.6V20h13V9.6"/></svg>
+      <span>Início</span>
+    </button>
+    <button type="button" data-goto="library">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13Z"/></svg>
+      <span>Biblioteca</span>
+    </button>
+    <button type="button" data-goto="stats">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-6"/><path d="M22 20H3"/></svg>
+      <span>Progresso</span>
+    </button>
+  </nav>
+</main>
+
+<!-- ───────────────────────── QUIZ ───────────────────────── -->
+<main id="screen-quiz" class="screen screen-quiz" hidden>
+  <header class="quizbar">
+    <button class="icon-btn" id="btnQuizExit" type="button" aria-label="Terminar sessão">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="quiz-stats">
+      <span class="qs" id="qsProgress">0/0</span>
+      <span class="qs-sep">·</span>
+      <span class="qs qs-ok" id="qsCorrect">0 ✓</span>
+      <span class="qs-sep">·</span>
+      <span class="qs" id="qsAcc">—</span>
+      <span class="qs-sep">·</span>
+      <span class="qs qs-lvl" id="qsLevel">N—</span>
+    </div>
+    <button class="icon-btn" id="btnQuizMenu" type="button" aria-label="Opções do cartão">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg>
+    </button>
+  </header>
+  <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="timer-rail" id="timerRail" hidden><div class="timer-fill" id="timerFill"></div></div>
+
+  <div class="deck-area" id="deckArea">
+    <div class="deck" id="deck"></div>
+    <div class="deck-empty" id="deckEmpty" hidden>
+      <p>Sem perguntas nesta seleção.</p>
+      <button class="btn-ghost" type="button" data-goto="home">Voltar ao início</button>
+    </div>
+  </div>
+
+  <div class="answer-dock" id="answerDock"></div>
+</main>
+
+<!-- ───────────────────────── RESUMO DE SESSÃO ───────────────────────── -->
+<main id="screen-summary" class="screen" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="brand-name">Sessão concluída</span></div>
+    <button class="icon-btn" type="button" data-goto="home" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </header>
+  <div class="scroll">
+    <div class="summary-ring-wrap">
+      <svg class="summary-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" class="ring-bg"/>
+        <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/>
+      </svg>
+      <div class="summary-ring-txt">
+        <strong id="sumAcc">0%</strong>
+        <small>acerto</small>
+      </div>
+    </div>
+    <p class="summary-verdict" id="sumVerdict"></p>
+    <div class="sum-grid" id="sumGrid"></div>
+    <div class="sum-section" id="sumWrongWrap" hidden>
+      <h3>Para rever</h3>
+      <div class="sum-wrong" id="sumWrong"></div>
+    </div>
+    <div class="sum-actions">
+      <button class="btn-primary" id="btnSumAgain" type="button">Nova sessão igual</button>
+      <button class="btn-ghost" id="btnSumWrong" type="button">Rever só os erros</button>
+      <button class="btn-ghost" type="button" data-goto="home">Início</button>
+    </div>
+    <div class="spacer-nav"></div>
+  </div>
+</main>
+
+<!-- ───────────────────────── BIBLIOTECA ───────────────────────── -->
+<main id="screen-library" class="screen" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="brand-name">Biblioteca</span></div>
+  </header>
+  <div class="seg seg-tabs" id="libTabs" role="tablist">
+    <button type="button" data-lib="favorites" class="on">Favoritos</button>
+    <button type="button" data-lib="wrong">Erros</button>
+    <button type="button" data-lib="notes">Notas</button>
+  </div>
+  <div class="scroll">
+    <div class="lib-cta" id="libCta"></div>
+    <div class="lib-list" id="libList"></div>
+    <div class="spacer-nav"></div>
+  </div>
+  <nav class="tabbar" data-tab="library">
+    <button type="button" data-goto="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.6V20h13V9.6"/></svg>
+      <span>Início</span>
+    </button>
+    <button type="button" data-goto="library" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13Z"/></svg>
+      <span>Biblioteca</span>
+    </button>
+    <button type="button" data-goto="stats">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-6"/><path d="M22 20H3"/></svg>
+      <span>Progresso</span>
+    </button>
+  </nav>
+</main>
+
+<!-- ───────────────────────── PROGRESSO ───────────────────────── -->
+<main id="screen-stats" class="screen" hidden>
+  <header class="topbar">
+    <div class="brand"><span class="brand-name">Progresso</span></div>
+  </header>
+  <div class="scroll">
+    <div class="stat-cards" id="statCards"></div>
+
+    <section class="block">
+      <div class="block-head"><h2>Últimos 14 dias</h2></div>
+      <div class="heat" id="heat"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Domínio por tema</h2></div>
+      <div class="bars" id="topicBars"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Domínio por nível</h2></div>
+      <div class="bars" id="levelBars"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Conquistas</h2></div>
+      <div class="ach-grid" id="achGrid"></div>
+    </section>
+
+    <div class="spacer-nav"></div>
+  </div>
+  <nav class="tabbar" data-tab="stats">
+    <button type="button" data-goto="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.6V20h13V9.6"/></svg>
+      <span>Início</span>
+    </button>
+    <button type="button" data-goto="library">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13Z"/></svg>
+      <span>Biblioteca</span>
+    </button>
+    <button type="button" data-goto="stats" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-6"/><path d="M22 20H3"/></svg>
+      <span>Progresso</span>
+    </button>
+  </nav>
+</main>
+
+<!-- ───────────────────────── FOLHAS / MODAIS ───────────────────────── -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+<div class="sheet" id="sheetSettings" hidden role="dialog" aria-modal="true" aria-label="Definições">
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <h3>Definições</h3>
+  <label class="switch-row">
+    <span><strong>Vibração</strong><small>Resposta tátil ao responder</small></span>
+    <input type="checkbox" id="setHaptics" class="switch"><span class="switch-ui" aria-hidden="true"></span>
+  </label>
+  <label class="switch-row">
+    <span><strong>Gestos de deslizar</strong><small>Arrastar o cartão em Verdadeiro/Falso</small></span>
+    <input type="checkbox" id="setSwipe" class="switch"><span class="switch-ui" aria-hidden="true"></span>
+  </label>
+  <label class="switch-row">
+    <span><strong>Repetição espaçada</strong><small>Priorizar perguntas em atraso de revisão</small></span>
+    <input type="checkbox" id="setSrs" class="switch"><span class="switch-ui" aria-hidden="true"></span>
+  </label>
+  <div class="sheet-sep"></div>
+  <h4>Dados</h4>
+  <div class="sheet-row-btns">
+    <button class="btn-ghost" id="btnExport" type="button">Exportar progresso</button>
+    <button class="btn-ghost" id="btnImport" type="button">Importar progresso</button>
+  </div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <button class="btn-danger" id="btnReset" type="button">Apagar todo o progresso</button>
+  <p class="sheet-foot">
+    EngQuiz <span id="verLabel"></span> · <span id="bankLabel"></span><br>
+    Funciona offline. Os dados ficam só neste dispositivo.
+  </p>
+  <button class="btn-primary sheet-close" data-close-sheet type="button">Fechar</button>
+</div>
+
+<div class="sheet" id="sheetCard" hidden role="dialog" aria-modal="true" aria-label="Opções do cartão">
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <h3>Cartão atual</h3>
+  <div class="card-meta" id="cardMeta"></div>
+  <label class="note-label" for="noteArea">Nota pessoal</label>
+  <textarea id="noteArea" class="note-area" rows="4" placeholder="Apontamento, mnemónica, fórmula…"></textarea>
+  <div class="sheet-row-btns">
+    <button class="btn-ghost" id="btnNoteSave" type="button">Guardar nota</button>
+    <button class="btn-ghost" id="btnFavToggle" type="button">Favorito</button>
+  </div>
+  <button class="btn-primary sheet-close" data-close-sheet type="button">Fechar</button>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script src="./js/app.js" type="module"></script>
+<noscript><p style="padding:2rem;color:#e8eef5;background:#0b1016">Esta aplicação necessita de JavaScript.</p></noscript>
+</body>
+</html>
