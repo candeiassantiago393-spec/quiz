@@ -3,7 +3,7 @@
    O que está em cache serve de imediato (essencial em túneis), e a rede
    atualiza silenciosamente em segundo plano para a próxima abertura. */
 
-const VERSION = 'engquiz-v1.0.0';
+const VERSION = 'engquiz-v1.1.0';
 
 const CORE = [
   './',

@@ -572,12 +572,26 @@ function openCardSheet() {
 }
 
 /* ═══════════════════ Dados ═══════════════════ */
-function doExport() {
+async function doExport() {
   saveNow();
-  const url = URL.createObjectURL(exportBlob());
+  const name = `engquiz-progresso-${dayKey()}.json`;
+  const blob = exportBlob();
+  const file = new File([blob], name, { type: 'application/json' });
+
+  // No iPhone o atributo download é ignorado. A folha de partilha guarda o ficheiro.
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: 'Progresso EngQuiz' });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
+  const url = URL.createObjectURL(blob);
   const a = el('a');
   a.href = url;
-  a.download = `engquiz-progresso-${dayKey()}.json`;
+  a.download = name;
   document.body.appendChild(a);
   a.click();
   a.remove();
