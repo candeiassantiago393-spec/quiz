@@ -215,6 +215,8 @@ function onDockClick(e) {
 function onKey(e) {
   if (!session || $('#screen-quiz').hidden) return;
   if (e.target.matches('textarea, input')) return;
+  const calc = document.getElementById('calc');
+  if (calc && !calc.hidden) return;
   const q = session.deck[session.i];
   if (session.locked) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(); }

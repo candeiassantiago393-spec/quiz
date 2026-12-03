@@ -9,6 +9,7 @@ import { loadBank, bank, allTopicIds, topicMeta, levelMeta, poolFor, buildDeck, 
 import { entry } from './srs.js';
 import { ACHIEVEMENTS, evaluate, unlockedCount } from './achievements.js';
 import { initQuiz, startSession, endSession, currentQuestion, currentSession } from './quiz.js';
+import { initCalc } from './calc.js';
 import { $, $$, el, esc, icon, STAR, toast, sheet, closeSheet, wireSheets, pct, pctLabel, plural, setAccent } from './ui.js';
 
 const SCREENS = ['home', 'quiz', 'summary', 'library', 'stats'];
@@ -52,6 +53,7 @@ async function boot() {
   try {
     wireSheets();
     wireGlobal();
+    initCalc();
     initQuiz({ onFinish: showSummary, onExit: () => go('home') });
     renderHome();
   } catch (err) {
