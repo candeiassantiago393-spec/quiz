@@ -1,0 +1,989 @@
+{
+  "pack": "fluidos",
+  "title": "Pneumática & Hidráulica",
+  "version": 1,
+  "questions": [
+    {
+      "id": "fluidos-compressibilidade-001",
+      "level": 1,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Fluidos de potência",
+      "mode": "teorico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "O ar comprimido é um fluido compressível, ao passo que o óleo hidráulico se trata, em primeira aproximação, como incompressível.",
+      "answer": true,
+      "explanation": "O ar muda de volume de forma acentuada com a pressão, e é essa compressibilidade que se usa ao calcular o consumo em litros de ar livre a partir do volume geométrico do cilindro. O óleo, pelo contrário, tem um módulo de compressibilidade da ordem de 1,5 GPa, pelo que à escala de um circuito industrial o seu volume quase não varia. É por isso que a pneumática é mais elástica e menos rígida no posicionamento, e a hidráulica consegue transmitir força com muito menos cedência. A aproximação de óleo incompressível deixa de chegar quando se estudam picos de pressão ou servossistemas de alta banda.",
+      "tags": [
+        "compressibilidade",
+        "ar",
+        "óleo"
+      ]
+    },
+    {
+      "id": "fluidos-vias-002",
+      "level": 1,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Válvulas direcionais",
+      "mode": "teorico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Uma válvula designada 3/2 tem três posições de comando e duas vias de passagem.",
+      "answer": false,
+      "explanation": "A designação ISO lê-se ao contrário do que a frase sugere: o primeiro número são as vias (portas) e o segundo as posições. Uma 3/2 tem portanto três vias e duas posições, e é a válvula típica de um cilindro de simples efeito. Uma 5/2 tem cinco vias e duas posições, para cilindro de duplo efeito. Trocar a ordem dos algarismos leva a escolher a válvula errada no catálogo e a ligar portas que não existem.",
+      "tags": [
+        "ISO 1219",
+        "3/2",
+        "vias"
+      ],
+      "ref": "ISO 1219"
+    },
+    {
+      "id": "fluidos-frl-003",
+      "level": 1,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Tratamento do ar",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Qual é a ordem correta dos três elementos de uma unidade de condicionamento de ar (FRL), no sentido do escoamento?",
+      "options": [
+        "Filtro, regulador, lubrificador",
+        "Lubrificador, filtro, regulador",
+        "Regulador, lubrificador, filtro",
+        "Filtro, lubrificador, regulador"
+      ],
+      "answer": 0,
+      "explanation": "O filtro vem primeiro para reter água condensada e partículas antes de chegarem ao regulador. O regulador fixa a pressão de trabalho a jusante, e só depois o lubrificador doseia uma névoa de óleo para os componentes que a exigem. Inverter o lubrificador com o regulador arrasta óleo para a membrana do regulador e desregula a pressão. Muitos atuadores e válvulas modernos são de funcionamento a seco e dispensam o lubrificador, mas a ordem filtro-regulador mantém-se.",
+      "tags": [
+        "FRL",
+        "ar comprimido",
+        "condicionamento"
+      ]
+    },
+    {
+      "id": "fluidos-pressao-oficina-004",
+      "level": 2,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Ar comprimido",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Qual é a pressão de trabalho mais habitual numa rede de ar comprimido de oficina e de automação?",
+      "options": [
+        "6 bar",
+        "60 bar",
+        "0,6 bar",
+        "600 bar"
+      ],
+      "answer": 0,
+      "explanation": "A quase totalidade das redes de automação pneumática é regulada entre 5 e 8 bar, sendo 6 bar o valor de referência dos catálogos de força dos cilindros. 60 bar já é território de ar de alta pressão, pouco usado em atuadores normalizados, e 600 bar excede até o domínio típico da hidráulica industrial, que trabalha sobretudo entre 160 e 350 bar. Confundir estas escalas é a forma mais rápida de subdimensionar um cilindro por um fator de dez.",
+      "tags": [
+        "6 bar",
+        "rede de ar"
+      ]
+    },
+    {
+      "id": "fluidos-cinco-dois-005",
+      "level": 2,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Válvulas direcionais",
+      "mode": "teorico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Uma válvula 5/2 tem cinco vias e duas posições, e é a escolha corrente para comandar um cilindro de duplo efeito.",
+      "answer": true,
+      "explanation": "As cinco vias correspondem, no caso típico, à alimentação, às duas saídas para as câmaras do cilindro e aos dois escapes. As duas posições selecionam qual das câmaras é pressurizada e qual é descarregada, fazendo a haste avançar ou recuar. Um cilindro de simples efeito, com retorno por mola, contenta-se com uma 3/2, porque só há uma câmara para encher e esvaziar. A designação não diz nada sobre o tipo de acionamento, que pode ser pneumático, elétrico ou manual.",
+      "tags": [
+        "5/2",
+        "duplo efeito"
+      ],
+      "ref": "ISO 1219"
+    },
+    {
+      "id": "fluidos-avanco-006",
+      "level": 2,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Cilindros",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "No cilindro de duplo efeito representado, qual das vias deve ser alimentada para a haste avançar?",
+      "options": [
+        "A via B, do lado da haste",
+        "A via A, do lado do êmbolo sem haste",
+        "As duas vias em simultâneo, à mesma pressão",
+        "Nenhuma: o avanço é feito pela mola de retorno"
+      ],
+      "answer": 1,
+      "explanation": "A haste sai quando a pressão atua na face cheia do êmbolo e a câmara da haste é posta ao escape. Alimentar a via B faz o contrário: empurra a coroa circular em redor da haste e recolhe o atuador. Pressurizar as duas câmaras ao mesmo tempo não produz um avanço limpo, porque as forças opõem-se e só resta a diferença devida à área da haste, que é o princípio de um circuito regenerativo e não o comando normal. Um cilindro de duplo efeito não tem mola de retorno; essa solução é própria do simples efeito.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Cilindro pneumático de duplo efeito com a haste saída para a direita, via A ligada à câmara traseira e via B ligada à câmara da haste",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='78' y='68' width='150' height='52' rx='3'/><path d='M168 68 V120'/><path d='M168 94 H262'/><path d='M108 68 V46 H86'/><path d='M198 120 V142 H220'/></g><circle cx='86' cy='46' r='3.5' fill='var(--sv-accent,#4cc9f0)' stroke='none'/><circle cx='220' cy='142' r='3.5' fill='var(--sv-warn,#f4a261)' stroke='none'/><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13'><text x='96' y='40'>A</text><text x='228' y='158'>B</text><text x='118' y='98' font-size='12'>êmbolo</text></g></svg>"
+      },
+      "tags": [
+        "duplo efeito",
+        "avance"
+      ]
+    },
+    {
+      "id": "fluidos-meter-in-007",
+      "level": 3,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Controlo de velocidade",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Num cilindro vertical com carga que tende a cair, estrangular o ar à entrada da câmara motora controla a descida melhor do que estrangular o escape.",
+      "answer": false,
+      "explanation": "Se a carga puxa o êmbolo, a câmara de admissão pode ficar em depressão e o cilindro foge à frente do caudal que se tentava dosear: o estrangulamento de entrada deixa de mandar na velocidade. No estrangulamento de saída o ar fica retido e comprimido na câmara que se esvazia, e é essa contrapressão que trava a carga. Por isso a regra prática em cargas suspensas ou que podem avançar sozinhas é regular o escape, não a alimentação. O mesmo raciocínio vale, com pressões muito mais altas, para um cilindro hidráulico com carga de tração.",
+      "tags": [
+        "meter-out",
+        "carga suspensa",
+        "velocidade"
+      ]
+    },
+    {
+      "id": "fluidos-forca-008",
+      "level": 3,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Dimensionamento",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "Qual é a força teórica de avanço do cilindro representado, alimentado a 6 bar? Despreza o atrito.",
+      "options": [
+        "4 710 N",
+        "294 N",
+        "2 360 N",
+        "1 180 N"
+      ],
+      "answer": 3,
+      "explanation": "A área do êmbolo é A = π × 25² ≈ 1 964 mm². A 6 bar a pressão vale 0,6 N/mm², logo F = 0,6 × 1 964 ≈ 1 180 N, cerca do peso de 120 kg. Os 4 710 N saem de usar o diâmetro em vez do raio na fórmula da área, e os 294 N de trocar o raio por metade outra vez. Duplicar o resultado, para 2 360 N, corresponde a contar indevidamente as duas faces do êmbolo. Na prática desconta-se ainda 5 a 10% para o atrito das juntas, e no recuo a área útil é menor por causa da haste.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Secção de um êmbolo de 50 mm de diâmetro com uma seta de pressão de 6 bar aplicada na face cheia e a haste do lado oposto",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='96' y='48' width='78' height='96' rx='3'/><path d='M174 96 H236'/><path d='M40 96 H96'/><path d='M58 96 l14 -8 M58 96 l14 8'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13'><text x='135' y='40' text-anchor='middle'>Ø 50 mm</text><text x='44' y='84'>6 bar</text><text x='214' y='84'>F</text></g></svg>"
+      },
+      "tags": [
+        "força",
+        "área",
+        "6 bar"
+      ]
+    },
+    {
+      "id": "fluidos-humidade-009",
+      "level": 3,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Qualidade do ar",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Qual é o efeito mais direto de não secar o ar comprimido numa instalação que atravessa uma zona fria?",
+      "options": [
+        "Perda total da capacidade de lubrificar os atuadores",
+        "Aumento permanente da pressão de taragem do compressor",
+        "Redução do ponto de orvalho abaixo da temperatura ambiente",
+        "Condensação de água nas tubagens, com corrosão e risco de congelação"
+      ],
+      "answer": 3,
+      "explanation": "O ar quente à saída do compressor transporta muito vapor de água, que condensa assim que a tubagem arrefece. Essa água acumula-se nos pontos baixos, corrói tubo de aço, emulsiona com o óleo e, abaixo de 0 °C, forma gelo que bloqueia orifícios de válvulas. Secar o ar baixa o ponto de orvalho; não o secar não produz esse efeito, que está enunciado ao contrário numa das opções. A pressão de taragem do compressor é definida pelo pressóstato, não pela humidade.",
+      "tags": [
+        "ponto de orvalho",
+        "condensados",
+        "secador"
+      ]
+    },
+    {
+      "id": "fluidos-unidirecional-010",
+      "level": 3,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Válvulas de caudal",
+      "mode": "teorico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "No símbolo representado, o caudal é estrangulado apenas num sentido; no sentido oposto a retenção abre e o caudal passa quase livre.",
+      "answer": true,
+      "explanation": "O regulador de caudal unidirecional é a associação em paralelo de um estrangulador regulável e de uma válvula de retenção. Quando o caudal vem no sentido de abertura da retenção, esta oferece um caminho de baixa perda e o estrangulador fica praticamente fora do circuito. No sentido contrário a retenção fecha e todo o caudal é obrigado a passar pelo orifício regulável, que é onde se afina a velocidade do cilindro. Montá-lo ao contrário regula o movimento que se queria livre e liberta o que se queria travar.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Símbolo de um regulador de caudal unidirecional: estrangulador regulável em paralelo com uma retenção, entre as vias A e B",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M36 96 H92'/><path d='M228 96 H284'/><path d='M92 96 V58 H150'/><path d='M170 58 H228 V96'/><path d='M150 52 L170 58 L150 64'/><path d='M160 40 V52'/><path d='M92 96 V134 H228 V96'/><path d='M146 134 H174'/><path d='M154 127 H166'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13'><text x='28' y='88'>A</text><text x='292' y='88'>B</text></g></svg>"
+      },
+      "tags": [
+        "regulador de caudal",
+        "retenção"
+      ]
+    },
+    {
+      "id": "fluidos-consumo-011",
+      "level": 4,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Consumo de ar",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Um cilindro de Ø 50 mm e curso 200 mm avança uma vez, enchendo a câmara traseira a 6 bar. Que volume aproximado de ar livre consome esse avanço?",
+      "options": [
+        "2,7 L",
+        "2,4 L",
+        "0,39 L",
+        "5,5 L"
+      ],
+      "answer": 0,
+      "explanation": "O volume geométrico da câmara é V = π × 0,025² × 0,2 ≈ 0,39 L. O ar livre está à pressão atmosférica, e dentro do cilindro o ar está a 7 bar absolutos, pelo que o consumo é 0,39 × 7 ≈ 2,7 L. Multiplicar apenas pelos 6 bar relativos, esquecendo o bar atmosférico, dá os 2,4 L. Ficar pelos 0,39 L é confundir o volume geométrico com o ar que o compressor teve de aspirar, e 5,5 L corresponde a contar ida e volta sem descontar a haste. É este fator de compressão que faz um cilindro aparentemente pequeno exigir um compressor surpreendentemente grande.",
+      "tags": [
+        "ar livre",
+        "consumo",
+        "compressor"
+      ]
+    },
+    {
+      "id": "fluidos-pressao-infinita-012",
+      "level": 4,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Limites de pressão",
+      "mode": "teorico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "A força de um cilindro pneumático pode aumentar-se indefinidamente apenas subindo a pressão de alimentação da rede.",
+      "answer": false,
+      "explanation": "Cada cilindro, cada junta e cada tubo têm uma pressão nominal, tipicamente 10 bar nos atuadores normalizados, acima da qual a camisa dilata, as vedações extrudem e as ligações deixam de ser seguras. A rede de oficina também não é uma fonte ilimitada: o compressor e o reservatório impõem um teto. Quando a força não chega, o caminho correto é aumentar o diâmetro, usar um tandem ou passar a hidráulica, não apertar o regulador para lá da placa de características. A força escala com a pressão apenas dentro da gama para a qual o componente foi construído.",
+      "tags": [
+        "pressão nominal",
+        "dimensionamento"
+      ]
+    },
+    {
+      "id": "fluidos-escape-rapido-013",
+      "level": 4,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Velocidade do atuador",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Para que serve uma válvula de escape rápido montada diretamente na porta de um cilindro?",
+      "options": [
+        "Aumentar a pressão de alimentação acima da da rede",
+        "Descarregar a câmara para a atmosfera junto ao cilindro, encurtando o tempo de curso",
+        "Impedir que o cilindro se mova em caso de falha de ar",
+        "Filtrar o óleo de lubrificação antes de entrar na câmara"
+      ],
+      "answer": 1,
+      "explanation": "Sem esta válvula, o ar de escape tem de percorrer o tubo até à válvula direcional e sair pelo silenciador desta, e esse percurso limita o caudal. A válvula de escape rápido abre um caminho curto para a atmosfera logo à saída da câmara, e o cilindro recua ou avança mais depressa. Não eleva a pressão, não é um dispositivo de segurança de bloqueio e não trata o ar de admissão. O preço é um escape ruidoso junto à máquina, que convém silenciar localmente.",
+      "tags": [
+        "escape rápido",
+        "tempo de ciclo"
+      ]
+    },
+    {
+      "id": "fluidos-lubrificador-014",
+      "level": 4,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Tratamento do ar",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Montar o lubrificador da unidade FRL antes do regulador de pressão arrasta óleo para o regulador e é uma montagem incorreta.",
+      "answer": true,
+      "explanation": "O regulador tem uma membrana e um obturador que devem trabalhar a seco e limpos; uma névoa de óleo a montante cola poeira, altera o equilíbrio da membrana e faz a pressão de saída derivar. O lubrificador doseia óleo para os equipamentos a jusante e por isso é sempre o último elemento, depois de o ar já estar filtrado e à pressão de trabalho. Em instalações modernas, aliás, muitos fabricantes especificam os componentes para ar isento de óleo, e o lubrificador só se justifica quando o catálogo do atuador o pede expressamente.",
+      "tags": [
+        "FRL",
+        "lubrificador",
+        "montagem"
+      ]
+    },
+    {
+      "id": "fluidos-meter-out-015",
+      "level": 5,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Controlo de velocidade",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "A carga do diagrama pode arrastar o êmbolo na descida. O estrangulador está na linha que esvazia a câmara inferior. Este controlo de velocidade é do tipo:",
+      "options": [
+        "Centro aberto com bomba em vazio",
+        "Descarga livre ao tanque, sem regulação",
+        "Estrangulamento de entrada",
+        "Estrangulamento de saída"
+      ],
+      "answer": 3,
+      "explanation": "Regular a saída significa reter o fluido na câmara que está a esvaziar, criando uma contrapressão que se opõe à carga. É a disposição correta quando a carga pode fugir, porque a velocidade fica imposta pelo caudal que consegue sair e não pela forma como a carga puxa. O estrangulamento de entrada ficaria na linha de alimentação da câmara superior e perderia autoridade assim que a carga descolasse o êmbolo. Centro aberto e descarga livre são conceitos de circuitos hidráulicos de repouso, não descrevem este regulador.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Cilindro vertical com carga suspensa na haste e um regulador de caudal unidirecional na linha que sai da câmara inferior",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='138' y='28' width='44' height='78' rx='2'/><path d='M160 28 V16'/><path d='M160 106 V132'/><path d='M148 132 H172'/><path d='M160 66 V106'/><path d='M138 46 H112 V150 H196'/><path d='M182 92 H210 V118'/><path d='M210 112 H226'/><path d='M214 106 H222'/><path d='M196 150 H250'/></g><path d='M160 146 l-6 -9 h12 Z' fill='var(--sv-warn,#f4a261)' stroke='none'/><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='40' y='100'>alimentação</text><text x='214' y='98'>escape regulado</text></g></svg>"
+      },
+      "tags": [
+        "meter-out",
+        "contrapressão"
+      ]
+    },
+    {
+      "id": "fluidos-escolha-valvula-016",
+      "level": 5,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Comando de cilindros",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Que válvula direcional se usa, em regra, para comandar um cilindro de simples efeito com retorno por mola?",
+      "options": [
+        "5/2",
+        "4/3 de centro fechado",
+        "3/2",
+        "2/2 sem escape"
+      ],
+      "answer": 2,
+      "explanation": "O simples efeito só tem uma câmara ativa: a válvula precisa de a ligar ora à pressão, ora ao escape, e para isso chegam três vias e duas posições. Uma 5/2 foi feita para duas câmaras e deixaria portas por ligar. Uma 4/3 de centro fechado é uma solução hidráulica para travar um duplo efeito em posição intermédia, excessiva e inadequada aqui. Uma 2/2 sem escape encheria a câmara e não a conseguiria esvaziar, pelo que a mola nunca recolheria a haste.",
+      "tags": [
+        "3/2",
+        "simples efeito"
+      ]
+    },
+    {
+      "id": "fluidos-areas-017",
+      "level": 5,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Cilindros",
+      "mode": "teorico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "No cilindro de duplo efeito representado, a força de avanço e a força de recuo são iguais quando as duas câmaras veem a mesma pressão.",
+      "answer": false,
+      "explanation": "No avanço a pressão atua na área cheia do êmbolo, πD²/4. No recuo atua apenas na coroa, π(D² − d²)/4, porque a haste ocupa parte da face. Com D = 80 mm e d = 40 mm a área de recuo é 75% da de avanço, e a força disponível cai na mesma proporção. Ignorar a haste é um erro clássico de dimensionamento: o recuo que parecia folgado deixa de vencer a carga, ou o caudal de recuo esgota-se mais depressa do que o cálculo previa. Só um cilindro sem haste passante, ou um de haste dupla simétrica, tem forças iguais nos dois sentidos.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Êmbolo de diâmetro 80 mm com haste de 40 mm, com a área cheia de avanço e a coroa de recuo assinaladas",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round'><circle cx='118' cy='96' r='46'/><circle cx='118' cy='96' r='16'/><path d='M134 96 H214'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13'><text x='118' y='36' text-anchor='middle'>D = 80 mm</text><text x='118' y='168' text-anchor='middle'>d = 40 mm</text><text x='214' y='90'>haste</text></g></svg>"
+      },
+      "tags": [
+        "área da haste",
+        "força de recuo"
+      ]
+    },
+    {
+      "id": "fluidos-queda-018",
+      "level": 5,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Perdas de carga",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Um cilindro de Ø 63 mm é alimentado por uma rede a 6 bar, mas a tubagem faz perder 0,8 bar antes da câmara. Qual é a força teórica de avanço?",
+      "options": [
+        "935 N",
+        "3 240 N",
+        "1 620 N",
+        "1 870 N"
+      ],
+      "answer": 2,
+      "explanation": "A pressão que realmente chega ao êmbolo é 6 − 0,8 = 5,2 bar, ou seja 0,52 N/mm². A área é π × 31,5² ≈ 3 117 mm², e F = 0,52 × 3 117 ≈ 1 620 N. Os 1 870 N são o cálculo feito com os 6 bar da rede, como se a tubagem não existisse. Duplicar a área, tratando o diâmetro como se fosse o raio a dobrar, conduz aos 3 240 N, e 935 N corresponde a usar cerca de metade da pressão útil. Em linhas longas ou de pequeno diâmetro esta perda decide se o cilindro vence ou não a carga no fim do curso.",
+      "tags": [
+        "perda de carga",
+        "força útil"
+      ]
+    },
+    {
+      "id": "fluidos-hidraulica-quando-019",
+      "level": 5,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Escolha da tecnologia",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "Uma prensa precisa de 200 kN em pouco espaço, com velocidade baixa e paragem sob carga. Qual é a opção mais adequada?",
+      "options": [
+        "Cilindro de simples efeito a 6 bar",
+        "Ventosa de vácuo",
+        "Cilindro hidráulico",
+        "Cilindro pneumático de grande diâmetro"
+      ],
+      "answer": 2,
+      "explanation": "A 6 bar, 200 kN exigiriam uma área de cerca de 0,33 m², ou seja um diâmetro superior a 600 mm, pouco prático e muito compressível no ponto de paragem. A hidráulica obtém a mesma força a 200 bar com um êmbolo de cerca de 113 mm, e a quase incompressibilidade do óleo segura a carga sem a elasticidade do ar. Uma ventosa trabalha por depressão atmosférica e não chega a forças desta ordem. O simples efeito pneumático tem ainda menos autoridade, porque depende de uma mola para voltar.",
+      "tags": [
+        "hidráulica",
+        "prensa",
+        "força"
+      ]
+    },
+    {
+      "id": "fluidos-engrenagens-020",
+      "level": 6,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Bombas",
+      "mode": "teorico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "Numa bomba de engrenagens de cilindrada fixa, a pressão do circuito resulta da resistência da carga e é limitada pela válvula limitadora, não por um ajuste próprio da bomba.",
+      "answer": true,
+      "explanation": "A bomba de engrenagens desloca um volume quase constante por rotação, portanto o caudal depende essencialmente da velocidade de acionamento. A pressão só sobe quando esse caudal encontra resistência: um cilindro em carga, um orifício ou uma válvula fechada. Quem impõe o teto é a limitadora de pressão, que abre para o tanque quando o valor de taragem é atingido. Confundir a bomba com uma fonte de pressão leva a dead-head, aquecimento rápido do óleo e ruína da bomba se a limitadora falhar ou estiver mal afinada.",
+      "tags": [
+        "bomba de engrenagens",
+        "cilindrada",
+        "limitadora"
+      ]
+    },
+    {
+      "id": "fluidos-limitadora-021",
+      "level": 6,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Válvulas de pressão",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Qual é a função da válvula representada, ligada entre a linha de pressão e o tanque?",
+      "options": [
+        "Limitar a pressão máxima, descarregando o excedente para o tanque",
+        "Regular o caudal que entra no cilindro",
+        "Impedir o retorno do óleo ao reservatório em caso de falha da bomba",
+        "Inverter o sentido de rotação da bomba"
+      ],
+      "answer": 0,
+      "explanation": "A limitadora de pressão permanece fechada enquanto a pressão do sistema fica abaixo da taragem da mola. Quando a carga exige mais, ou quando o cilindro chega ao fim de curso e o caudal não tem para onde ir, a válvula abre e devolve óleo ao tanque, convertendo o excesso em calor. Não doseia a velocidade, papel do regulador de caudal, nem faz de retenção na aspiração. Sem ela, uma bomba de cilindrada fixa contra um atuador parado sobe a pressão até romper o ponto mais fraco do circuito.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Válvula limitadora de pressão entre a linha de pressão P e o tanque T, com seta de descarga e mola de taragem",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M36 78 H250'/><rect x='128' y='58' width='44' height='44'/><path d='M150 96 V150'/><path d='M132 150 H168'/><path d='M138 156 H162'/><path d='M144 162 H156'/><path d='M172 80 l16 14 H156 Z'/><path d='M176 66 V80'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13'><text x='36' y='68'>P</text><text x='176' y='146'>T</text></g></svg>"
+      },
+      "tags": [
+        "limitadora",
+        "segurança",
+        "tanque"
+      ]
+    },
+    {
+      "id": "fluidos-bomba-pressao-022",
+      "level": 6,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Bombas",
+      "mode": "teorico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "Uma bomba hidráulica gera pressão mesmo a descarregar livremente para o tanque, porque a pressão é uma propriedade intrínseca da bomba.",
+      "answer": false,
+      "explanation": "A bomba gera caudal, isto é, desloca volume por unidade de tempo. A pressão é a consequência de esse caudal encontrar resistência, pela relação entre o caudal e as perdas do circuito. A descarregar livremente para o tanque por uma linha larga, a pressão na boca de saída cai para pouco mais do que as perdas da tubagem, muitas vezes poucos bar. É exatamente este o princípio dos circuitos de centro aberto e das bombas com compensação de pressão: quando não há carga, não se paga pressão. Tratar a bomba como fonte de pressão constante conduz a cálculos de força que não se verificam em vazio.",
+      "tags": [
+        "caudal",
+        "pressão",
+        "centro aberto"
+      ]
+    },
+    {
+      "id": "fluidos-centro-023",
+      "level": 6,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Válvulas direcionais",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Numa instalação com bomba de cilindrada fixa, qual é a vantagem de uma válvula direcional de centro aberto na posição de repouso?",
+      "options": [
+        "O caudal disponível para o avanço duplica",
+        "A pressão de taragem da limitadora sobe automaticamente",
+        "O cilindro fica hidraulicamente bloqueado sob uma carga suspensa",
+        "O caudal da bomba volta ao tanque a baixa pressão e o óleo aquece menos"
+      ],
+      "answer": 3,
+      "explanation": "Em centro aberto, a posição central liga a boca da bomba ao tanque. O caudal continua a circular, mas quase sem pressão, e a potência dissipada — produto do caudal pela queda de pressão — mantém-se baixa. Um centro fechado, pelo contrário, obriga todo o caudal a sair pela limitadora à pressão máxima sempre que o atuador está parado, e o reservatório aquece depressa. A contrapartida é que o centro aberto não bloqueia as câmaras do cilindro, por isso não serve para sustentar uma carga: aí usa-se centro fechado ou, melhor, retenções pilotadas. Nem a taragem nem o caudal da bomba mudam com o tipo de centro.",
+      "tags": [
+        "centro aberto",
+        "aquecimento",
+        "repouso"
+      ]
+    },
+    {
+      "id": "fluidos-viscosidade-024",
+      "level": 6,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Fluido hidráulico",
+      "mode": "teorico",
+      "profiles": [
+        "mecanica",
+        "automacao"
+      ],
+      "question": "Num circuito hidráulico, o que acontece se a viscosidade do óleo descer muito abaixo do recomendado pelo fabricante da bomba?",
+      "options": [
+        "Desaparece o risco de cavitação na aspiração",
+        "O óleo passa a ser tratado como compressível",
+        "A limitadora de pressão deixa de ser necessária",
+        "Aumentam as fugas internas e cai o rendimento volumétrico"
+      ],
+      "answer": 3,
+      "explanation": "A viscosidade é o que limita o escoamento pelas folgas entre engrenagens, pistões e corpo da bomba. Óleo demasiado fluido aumenta essas fugas internas, o caudal útil desce e as peças perdem a película lubrificante, acelerando o desgaste. O risco de cavitação na aspiração agrava-se é com óleo demasiado espesso ou frio, não com óleo fino. A limitadora continua a ser indispensável e a compressibilidade do óleo depende do módulo de bulk, não da viscosidade. No arranque a frio o problema inverte-se, e é por isso que o índice de viscosidade do óleo escolhido importa tanto como o grau ISO VG à temperatura nominal.",
+      "tags": [
+        "viscosidade",
+        "fugas internas",
+        "ISO VG"
+      ]
+    },
+    {
+      "id": "fluidos-pre-carga-025",
+      "level": 7,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Acumuladores",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "Um acumulador de bexiga serve um circuito cuja pressão de trabalho varia entre 120 e 200 bar. Qual é a pré-carga de azoto mais adequada?",
+      "options": [
+        "200 bar, igual à pressão máxima",
+        "Cerca de 110 bar",
+        "160 bar, a média das duas pressões",
+        "20 bar, para aproveitar todo o volume da bexiga"
+      ],
+      "answer": 1,
+      "explanation": "A pré-carga referencia-se à pressão mínima do ciclo, em regra 80 a 90% desse valor, para que no ponto baixo ainda reste gás a amparar a bexiga e esta não seja esmagada contra a válvula de óleo. Com Pmin = 120 bar, cerca de 110 bar é a escolha típica. Igualar a pré-carga à pressão máxima impede o óleo de entrar, e 20 bar deixa a bexiga expandir-se demais e sofrer extrusão. A média aritmética não tem significado físico neste dimensionamento: o que conta é o extremo inferior do ciclo.",
+      "hint": "A pré-carga compara-se com a pressão mínima de trabalho, não com a máxima.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Acumulador de bexiga com azoto na parte superior, óleo na inferior e a pré-carga P0 por definir, entre pressões de sistema de 120 e 200 bar",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M160 24 C214 24 214 150 160 162 C106 150 106 24 160 24 Z'/><path d='M112 78 H208' stroke-dasharray='5 4'/><path d='M160 162 V178'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13'><text x='160' y='58' text-anchor='middle' fill='var(--sv-accent,#4cc9f0)'>N2</text><text x='160' y='112' text-anchor='middle'>óleo</text><text x='228' y='74'>P0 = ?</text><text x='44' y='150'>120 a 200 bar</text></g></svg>"
+      },
+      "tags": [
+        "acumulador",
+        "pré-carga",
+        "azoto"
+      ],
+      "ref": "ISO 4413"
+    },
+    {
+      "id": "fluidos-carga-suspensa-026",
+      "level": 7,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Segurança de carga",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "No circuito representado, a válvula direcional em centro aberto basta para sustentar a carga quando a bomba para.",
+      "answer": false,
+      "explanation": "Na posição desenhada as duas câmaras comunicam com o tanque, pelo que não há coluna de óleo retida debaixo do êmbolo e a carga desce, limitada apenas pelo atrito e pelos estrangulamentos acidentais da tubagem. Sustentar uma carga suspensa exige uma retenção pilotada, ou uma válvula de contrabalanço, na linha da câmara que suporta o peso, de modo que o óleo só saia quando houver pressão de pilotagem deliberada. Um centro fechado também não chega por si: as fugas internas do corrediça deixam a carga descer lentamente ao longo de minutos. É uma distinção que em aula parece um pormenor de símbolo e em máquina é a diferença entre um elevador parado e um elevador que cai.",
+      "hint": "Olha para onde vai o óleo da câmara inferior quando o distribuidor está em repouso.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Cilindro vertical com carga na haste e distribuidor em posição central a ligar ambas as câmaras ao tanque",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='70' y='28' width='40' height='70' rx='2'/><path d='M90 98 V124'/><path d='M78 124 H102'/><path d='M90 56 V98'/><path d='M70 42 H48 V150 H250'/><path d='M110 78 H250'/><rect x='168' y='132' width='64' height='28'/><path d='M200 132 V118'/></g><path d='M90 140 l-6 -9 h12 Z' fill='var(--sv-warn,#f4a261)' stroke='none'/><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='214' y='114'>centro aberto</text><text x='248' y='166'>T</text></g></svg>"
+      },
+      "tags": [
+        "carga suspensa",
+        "centro aberto",
+        "retenção pilotada"
+      ]
+    },
+    {
+      "id": "fluidos-recuo-027",
+      "level": 7,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Dimensionamento",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "Um cilindro hidráulico de Ø 80 mm com haste de Ø 40 mm trabalha a 100 bar. Qual é a força teórica de recuo?",
+      "options": [
+        "50,3 kN",
+        "25,1 kN",
+        "37,7 kN",
+        "12,6 kN"
+      ],
+      "answer": 2,
+      "explanation": "No recuo a área útil é a do êmbolo menos a da haste: π/4 × (80² − 40²) = 3 770 mm². A 100 bar a pressão é 10 N/mm², logo F = 37,7 kN. Os 50,3 kN são a força de avanço, calculada com a área cheia, e os 12,6 kN são a força correspondente apenas à secção da haste. Usar a média das duas áreas, ou metade da força de avanço, dá valores próximos de 25 kN e não tem justificação. Em projeto, a este valor descontam-se ainda o rendimento mecânico, da ordem de 0,90 a 0,95, e qualquer contrapressão deixada na câmara oposta.",
+      "hint": "No recuo a haste ocupa parte da face do êmbolo; a pressão de 100 bar equivale a 10 N/mm².",
+      "tags": [
+        "força de recuo",
+        "haste",
+        "100 bar"
+      ]
+    },
+    {
+      "id": "fluidos-regenerativo-028",
+      "level": 7,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Circuitos diferenciais",
+      "mode": "teorico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "No circuito regenerativo representado, o avanço fica mais rápido do que no comando convencional, mas a força disponível cai para a pressão multiplicada apenas pela área da haste.",
+      "answer": true,
+      "explanation": "Ao ligar as duas câmaras entre si durante o avanço, a pressão é a mesma dos dois lados e as forças sobre o êmbolo anulam-se na área da coroa. Sobra apenas a força sobre a secção da haste, P × πd²/4. Em troca, o caudal que sai da câmara da haste soma-se ao caudal da bomba na entrada da câmara grande, e a velocidade passa a ser Qbomba dividido pela área da haste, várias vezes superior. É uma forma económica de ter aproximação rápida e depois, comutando o circuito, força plena para o trabalho. O diagrama mostra precisamente essa ligação cruzada que torna as duas pressões iguais.",
+      "hint": "Com a mesma pressão nos dois lados do êmbolo, que área é que não fica equilibrada?",
+      "visual": {
+        "kind": "svg",
+        "alt": "Circuito regenerativo em que a câmara da haste está ligada à câmara do êmbolo e ambas recebem o caudal da bomba durante o avanço",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='150' y='40' width='92' height='40' rx='2'/><path d='M196 60 H268'/><path d='M150 52 H70 V130 H268'/><path d='M150 68 H104 V150 H196 V80'/><path d='M40 130 H70'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='40' y='122'>bomba</text><text x='214' y='34'>haste</text><text x='78' y='168'>ligação regenerativa</text></g></svg>"
+      },
+      "tags": [
+        "regenerativo",
+        "diferencial",
+        "velocidade"
+      ]
+    },
+    {
+      "id": "fluidos-iso4406-029",
+      "level": 8,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Contaminação do óleo",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "Qual destes códigos ISO 4406 descreve o óleo mais limpo?",
+      "options": [
+        "20/18/15",
+        "22/20/17",
+        "15/13/10",
+        "18/16/13"
+      ],
+      "answer": 2,
+      "explanation": "Cada algarismo do código conta partículas acima de um calibre, hoje 4 µm, 6 µm e 14 µm, numa escala em que subir um número duplica aproximadamente a contagem. O código mais baixo é portanto o óleo com menos partículas, aqui 15/13/10. Uma bomba de engrenagens tolera códigos na casa dos 20/18/15, mas uma servoválvula, com folgas de poucos micrómetros, exige tipicamente 16/14/11 ou melhor. Montar uma servo num circuito filtrado apenas para uma bomba de engrenagens é a forma habitual de a gripar em poucas centenas de horas.",
+      "hint": "No código ISO 4406, um número mais baixo significa menos partículas, não mais.",
+      "tags": [
+        "ISO 4406",
+        "filtração",
+        "servoválvula"
+      ],
+      "ref": "ISO 4406"
+    },
+    {
+      "id": "fluidos-cavitacao-030",
+      "level": 8,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Aspiração da bomba",
+      "mode": "teorico",
+      "profiles": [
+        "mecanica",
+        "automacao"
+      ],
+      "question": "Cavitação e aeração numa bomba hidráulica são dois nomes para o mesmo fenómeno: bolhas de ar arrastadas desde o reservatório.",
+      "answer": false,
+      "explanation": "A aeração é a entrada de ar não dissolvido, por um vedante de aspiração defeituoso, nível baixo ou retorno mal afogado, e o óleo fica compressível, espumoso e ruidoso. A cavitação é a vaporização do próprio óleo quando a pressão na aspiração cai abaixo da pressão de vapor: as bolhas implodem à entrada dos dentes ou dos pistões e erodem o metal. As duas fazem barulho, mas a cavitação destrói superfícies endurecidas e a aeração oxida e aquece o fluido. O remédio também difere: na aeração procuram-se entradas de ar, na cavitação alivia-se a perda de carga da aspiração.",
+      "hint": "Uma das duas não precisa de ar presente; o líquido vaporiza-se sozinho.",
+      "tags": [
+        "cavitação",
+        "aeração",
+        "NPSH"
+      ]
+    },
+    {
+      "id": "fluidos-ariete-031",
+      "level": 8,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Transitórios de pressão",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "O registo de pressão mostra um pico breve muito acima da taragem no instante em que uma válvula de corte fecha. Qual é a mitigação mais eficaz?",
+      "options": [
+        "Fechar mais devagar ou absorver o pico com um acumulador junto à válvula",
+        "Subir a taragem da limitadora acima do valor do pico",
+        "Reduzir o diâmetro da tubagem para diminuir a massa de óleo",
+        "Aumentar a viscosidade do óleo"
+      ],
+      "answer": 0,
+      "explanation": "O golpe de aríete vem da desaceleração brusca da coluna de óleo: a sobrepressão é da ordem de ρ × c × Δv, em que c, a velocidade do som no fluido entubado, anda por 1 000 a 1 400 m/s. Uma limitadora clássica reage demasiado devagar para aparar um pico de poucos milissegundos, e subir-lhe a taragem só desprotege o resto do circuito. Uma tubagem mais estreita, à mesma velocidade, não reduz a sobrepressão e ainda aumenta as perdas. Alongar o tempo de fecho, ou pôr um acumulador que ofereça um volume compressível perto do ponto de corte, baixa Δv no tempo em que a onda se forma.",
+      "hint": "O pico depende de quão depressa a coluna de óleo é obrigada a parar.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Registo de pressão no tempo, estável na taragem e com um pico estreito no instante do fecho da válvula",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-dim,#5a6b7d)' stroke-width='1.25'><path d='M40 150 H292'/><path d='M40 28 V150'/><path d='M40 78 H286' stroke-dasharray='4 4'/></g><path d='M40 78 H150 L166 40 L182 78 H286' fill='none' stroke='var(--sv-warn,#f4a261)' stroke-width='2' stroke-linejoin='round'/><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='44' y='24'>p</text><text x='286' y='166' text-anchor='end'>t</text><text x='286' y='70' text-anchor='end'>taragem</text><text x='174' y='36'>pico</text></g></svg>"
+      },
+      "tags": [
+        "golpe de aríete",
+        "acumulador",
+        "transitório"
+      ]
+    },
+    {
+      "id": "fluidos-aspiracao-032",
+      "level": 8,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Aspiração da bomba",
+      "mode": "pratico",
+      "profiles": [
+        "mecanica",
+        "automacao"
+      ],
+      "question": "Aumentar o diâmetro da tubagem de aspiração e encurtá-la reduz o risco de cavitação da bomba.",
+      "answer": true,
+      "explanation": "A bomba não aspira empurrando; a pressão atmosférica sobre o reservatório é que empurra o óleo, e tudo o que se perde pelo caminho — comprimento, cotovelos, filtro colmatado, velocidade alta — desce a pressão à entrada. Uma secção maior baixa a velocidade e portanto as perdas, e deixa mais margem acima da pressão de vapor. É também por isto que o reservatório se coloca acima da bomba sempre que possível e que o filtro de aspiração se escolhe com perda muito baixa, ou se substitui por um filtro de retorno e um filtro de respiro bem dimensionado. Numa instalação já cavitante, trocar a bomba por outra maior sem mexer na aspiração agrava o problema.",
+      "hint": "Quem empurra o óleo para dentro da bomba é a pressão atmosférica, não a própria bomba.",
+      "tags": [
+        "aspiração",
+        "cavitação",
+        "perda de carga"
+      ]
+    },
+    {
+      "id": "fluidos-fuga-033",
+      "level": 9,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Custo do ar comprimido",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Uma fuga obriga um compressor de 7,5 kW a trabalhar mais 2 horas por dia. Que energia se desperdiça num mês de 22 dias úteis?",
+      "options": [
+        "3 300 kWh",
+        "330 kWh",
+        "165 kWh",
+        "15 kWh"
+      ],
+      "answer": 1,
+      "explanation": "A energia é potência vezes tempo: 7,5 kW × 2 h × 22 dias = 330 kWh, que à tarifa industrial pesa dezenas de euros por mês numa única fuga. Esquecer as horas dá 165 kWh, esquecer os dias dá 15 kWh, e um zero a mais dá 3 300 kWh. O ar comprimido é dos utilitários mais caros de uma fábrica precisamente porque o compressor converte a maior parte da eletricidade em calor, e uma fuga mantém esse custo mesmo com as máquinas paradas. A deteção por ultrassons em ronda periódica paga-se depressa.",
+      "hint": "Multiplica a potência pelas horas extra e pelos dias do mês.",
+      "tags": [
+        "fugas",
+        "compressor",
+        "energia"
+      ]
+    },
+    {
+      "id": "fluidos-orvalho-034",
+      "level": 9,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Secagem do ar",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Numa rede de ar que corre no exterior, secar o ar até um ponto de orvalho abaixo da temperatura mínima de inverno é um exagero sem efeito prático.",
+      "answer": false,
+      "explanation": "O ponto de orvalho à pressão da rede é exatamente a temperatura à qual a água começa a condensar dentro do tubo. Se uma noite de janeiro desce aos −5 °C e o secador só garante +3 °C, a condensação e o gelo aparecem nos troços exteriores, independentemente de o ar parecer seco dentro da oficina. A especificação correta do secador parte da temperatura mais baixa que a instalação alguma vez vê, com margem, e não da temperatura da sala do compressor. Secadores de adsorção, e não apenas frigoríficos, existem precisamente para pontos de orvalho negativos.",
+      "hint": "Compara o ponto de orvalho com a temperatura do sítio mais frio por onde o tubo passa.",
+      "tags": [
+        "ponto de orvalho",
+        "secador",
+        "inverno"
+      ]
+    },
+    {
+      "id": "fluidos-servo-035",
+      "level": 9,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Válvulas de comando",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Porque é que uma servoválvula raramente se justifica numa prensa que só precisa de avançar, parar e recuar?",
+      "options": [
+        "Não permite parar o cilindro a meio do curso",
+        "Exige óleo muito mais limpo e custa mais, sem usar a banda de resposta que a distingue",
+        "Só funciona com ar comprimido, não com óleo",
+        "Não consegue comutar caudais superiores a 10 L/min"
+      ],
+      "answer": 1,
+      "explanation": "A servoválvula, com andar piloto de tubeira ou tubo injetor e realimentação mecânica, foi feita para malhas fechadas de posição ou força com resposta de dezenas de hertz. As folgas desse andar exigem filtração fina, muitas vezes 3 µm com código ISO 4406 exigente, e o preço é uma ordem de grandeza acima de uma direcional vulgar. Uma prensa de três posições fica bem servida com uma proporcional, ou mesmo com uma direcional clássica, e ganha fiabilidade. As servoválvulas existem em caudais de centenas de litros por minuto e são, por natureza, capazes de parar a meio; nenhuma dessas limitações é real.",
+      "hint": "Pensa no que a servoválvula sabe fazer a mais do que esta máquina alguma vez lhe pede.",
+      "tags": [
+        "servoválvula",
+        "proporcional",
+        "filtração"
+      ]
+    },
+    {
+      "id": "fluidos-bulk-036",
+      "level": 9,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Compressibilidade do óleo",
+      "mode": "teorico",
+      "profiles": [
+        "mecanica",
+        "automacao"
+      ],
+      "question": "Mesmo o óleo hidráulico, habitualmente tratado como incompressível, perde da ordem de 1% do seu volume quando comprimido a cerca de 200 bar.",
+      "answer": true,
+      "explanation": "Com um módulo de compressibilidade próximo de 1 500 MPa, a variação relativa de volume é ΔV/V = ΔP/K. A 200 bar, isto é 20 MPa, obtém-se 20/1 500 ≈ 1,3%. Em posicionamento grosseiro ignora-se; num servossistema, num acumulador ou numa coluna de óleo longa, esse 1% é a mola que atrasa a resposta e armazena energia suficiente para produzir um salto quando a carga cede. Ar emulsionado baixa o módulo de forma drástica, e é por isso que um circuito arejado perde rigidez muito antes de a bomba dar sinal de avaria.",
+      "hint": "Divide a variação de pressão pelo módulo de compressibilidade.",
+      "tags": [
+        "módulo de compressibilidade",
+        "rigidez"
+      ]
+    },
+    {
+      "id": "fluidos-velocidade-reg-037",
+      "level": 10,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Circuitos diferenciais",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "No avanço regenerativo do cilindro representado, a bomba debita 20 L/min. Qual é a velocidade aproximada da haste?",
+      "options": [
+        "20 m/min",
+        "41 m/min",
+        "2,5 m/min",
+        "10 m/min"
+      ],
+      "answer": 1,
+      "explanation": "Em regenerativo o caudal da bomba só tem de preencher o volume da haste, porque o que sai da câmara anelar volta a entrar na câmara grande. A área da haste de Ø 25 mm é 4,91 cm² e 20 L/min são 20 000 cm³/min, logo v = 20 000/4,91 ≈ 4 070 cm/min, cerca de 41 m/min. Os 10 m/min são a velocidade de um avanço convencional, em que os mesmos 20 L/min enchem a área cheia do êmbolo de Ø 50 mm. Dividir outra vez por quatro, ou tratar 20 L/min como 20 m/min, são os outros dois erros. A força disponível, em contrapartida, cai para um quarto da força de avanço normal.",
+      "hint": "Em regenerativo a velocidade é o caudal da bomba a dividir pela área da haste, não pela área do êmbolo.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Cilindro de 50 mm de diâmetro e haste de 25 mm em ligação regenerativa, alimentado por uma bomba de 20 L/min",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='118' y='58' width='110' height='46' rx='2'/><path d='M172 81 H252'/><path d='M118 70 H78 V150 H210 V104'/><path d='M118 92 H96 V150'/><path d='M40 150 H78'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='12'><text x='173' y='50' text-anchor='middle'>Ø 50 / haste Ø 25</text><text x='40' y='142'>20 L/min</text></g></svg>"
+      },
+      "tags": [
+        "regenerativo",
+        "velocidade",
+        "caudal"
+      ]
+    },
+    {
+      "id": "fluidos-limpeza-038",
+      "level": 10,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Contaminação do óleo",
+      "mode": "pratico",
+      "profiles": [
+        "automacao"
+      ],
+      "question": "Uma servoválvula trabalha de forma fiável com o mesmo nível de contaminação do óleo que uma válvula de retenção ordinária.",
+      "answer": false,
+      "explanation": "Uma retenção ordinária tem assentos e cursos da ordem do milímetro e tolera partículas que uma servoválvula não admite. O andar piloto desta trabalha com folgas de poucos micrómetros entre a corrediça e a camisa, e uma partícula dessa dimensão gripa o conjunto ou erode a aresta de controlo, alterando o ganho e o zero. Por isso o fabricante especifica filtração de pressão dedicada, muitas vezes com indicador de colmatagem, imediatamente a montante da servo, mesmo que o resto da máquina viva com um filtro de retorno modesto. Reutilizar o óleo de um circuito de engrenagens num eixo servo, sem reanálise ISO 4406, é uma causa recorrente de avaria precoce.",
+      "hint": "Compara as folgas internas de uma corrediça de servo com as de um assento de retenção.",
+      "tags": [
+        "servoválvula",
+        "ISO 4406",
+        "folgas"
+      ]
+    },
+    {
+      "id": "fluidos-pilotagem-039",
+      "level": 10,
+      "type": "mc",
+      "topic": "fluidos",
+      "subtopic": "Retenções pilotadas",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "A retenção pilotada do diagrama tem razão de pilotagem 4:1 e retém 200 bar, com a saída ao tanque e a mola desprezada. Que pressão mínima de pilotagem a abre?",
+      "options": [
+        "50 bar",
+        "200 bar",
+        "800 bar",
+        "12,5 bar"
+      ],
+      "answer": 0,
+      "explanation": "A razão de pilotagem é o quociente entre a área do pistão de pilotagem e a área de assento que a pressão retida vê. Para vencer 200 bar com uma área quatro vezes maior basta 200/4 = 50 bar. Multiplicar, em vez de dividir, produz os 800 bar, e dividir duas vezes produz 12,5 bar. Este valor é um mínimo teórico: a mola de fecho, a contrapressão na saída e o atrito da vedação exigem mais, e é por isso que uma pilotagem aparentemente suficiente deixa a carga presa quando a linha de saída não está realmente descarregada.",
+      "hint": "A razão de pilotagem diz quantas vezes a área do piloto é maior do que a área retida.",
+      "visual": {
+        "kind": "svg",
+        "alt": "Retenção pilotada com 200 bar retidos na via de carga, saída para o tanque e pistão de pilotagem com razão 4 para 1",
+        "svg": "<svg viewBox='0 0 320 190' role='img'><g fill='none' stroke='var(--sv-line,#e8eef5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='120' y='70' width='80' height='52' rx='3'/><path d='M40 96 H120'/><path d='M200 96 H280'/><path d='M160 70 V40 H250'/><path d='M148 96 l24 -14 v28 Z'/></g><g fill='var(--sv-text,#9fb3c6)' stroke='none' font-family='system-ui,sans-serif' font-size='13'><text x='40' y='84'>200 bar</text><text x='280' y='86' text-anchor='end'>tanque</text><text x='160' y='30' text-anchor='middle'>pilotagem 4:1</text></g></svg>"
+      },
+      "tags": [
+        "retenção pilotada",
+        "razão de pilotagem"
+      ]
+    },
+    {
+      "id": "fluidos-verificar-precarga-040",
+      "level": 10,
+      "type": "tf",
+      "topic": "fluidos",
+      "subtopic": "Manutenção de acumuladores",
+      "mode": "pratico",
+      "profiles": [
+        "automacao",
+        "mecanica"
+      ],
+      "question": "A pré-carga de azoto de um acumulador de bexiga só se mede corretamente com o acumulador isolado do circuito e o lado do óleo descarregado à pressão atmosférica.",
+      "answer": true,
+      "explanation": "Com o circuito em pressão, o manómetro da válvula de gás não vê a pré-carga: vê uma pressão de gás já comprimida pelo óleo que entrou, próxima da pressão do sistema. Para ler P0 é preciso fechar o bloqueio, descarregar o óleo pelo dreno até o lado líquido ficar à atmosfera e só então medir, idealmente à temperatura a que a pré-carga foi especificada, porque o azoto segue aproximadamente a lei dos gases. Verificar com a máquina a trabalhar é a razão pela qual tantas pré-cargas se dão por boas enquanto a bexiga trabalha fora da gama e acaba por romper. A descarga tem de ser feita por válvula própria, nunca desapertando uma ligação sob pressão.",
+      "hint": "Enquanto houver óleo em pressão, o gás está comprimido acima do valor de pré-carga.",
+      "tags": [
+        "acumulador",
+        "pré-carga",
+        "manutenção"
+      ],
+      "ref": "ISO 4413"
+    }
+  ]
+}
